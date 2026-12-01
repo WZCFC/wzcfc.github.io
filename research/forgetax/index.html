@@ -6,17 +6,23 @@
 <title>ForgeTax 游戏设计拆解｜DESIGN RIG</title>
 <link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
 <link rel="stylesheet" href="/assets/atlas/research-article.css">
-<link rel="stylesheet" href="/assets/atlas/forgetax.css">
+<link rel="stylesheet" href="/assets/atlas/forgetax.css?v=official-cover-flow">
 <script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script>
 </head>
 <body class="forge-case-page">
 <a href="#report-top" class="skip-article">跳到正文</a>
 <header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="page" href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
 <main>
-<article class="forge-report" id="report-top"><header class="article-cover forge-report-cover"><a class="forge-back" href="/systems.html#forgetax-case">← 返回研究</a><h1>ForgeTax 游戏设计拆解</h1><p class="forge-disclosure">本文由 Codex 复用我总结的 Skill 和「游戏设计拆解」插件管线后，以 one-shot 方式生成。</p><h2>今天的贡品已经够了，我还敲不敲？</h2><p><strong>作者与平台</strong> GraveYardDev · Steam<br/>
+<article class="forge-report" id="report-top"><header class="article-cover forge-report-cover">
+<div class="forge-intro"><a class="forge-back" href="/systems.html#forgetax-case">← 返回研究</a><h1>ForgeTax 游戏设计拆解</h1><p class="forge-disclosure">本文由 Codex 复用我总结的 Skill 和「游戏设计拆解」插件管线后，以 one-shot 方式生成。</p><h2>今天的贡品已经够了，我还敲不敲？</h2><p><strong>作者与平台</strong> GraveYardDev · Steam<br/>
 <strong>分析版本</strong> 2026 年 11 月的 24 天契约，结合 11 月 17 日平衡与战斗更新<br/>
 <strong>阅读对象</strong> 没玩过 ForgeTax 的读者、玩法与系统策划<br/>
-<strong>证据口径</strong> 官方规则与开发日志、Steam 官方实机预告逐帧观察、明确标注的假设模型。本文含最后一天的屠龙玩法剧透。</p></header>
+<strong>证据口径</strong> 官方规则与开发日志、Steam 官方实机预告逐帧观察、明确标注的假设模型。本文含最后一天的屠龙玩法剧透。</p></div>
+<figure class="forge-key-art">
+  <img src="official-cover.webp" width="460" height="215" alt="ForgeTax 官方封面：长剑放在贡台上，铁栏后露出龙的红眼。">
+  <figcaption>GraveYardDev · <a href="https://store.steampowered.com/app/5245810/ForgeTax/">Steam 官方商店图</a></figcaption>
+</figure>
+</header>
 <h2>目录</h2>
 <nav aria-label="目录"><ol>
 <li><a href="#overview">游戏概览和设计参照</a></li>
@@ -186,7 +192,7 @@
 </table></div>
 <p>这就是<strong>停手决策</strong>。玩家先看眼前的东西能解决哪个问题，再问如果失去它，下一个选择还剩几个。若只给玩家期望值，100 到 120 很好解释，却不能解释第一行和第二行为什么该做不同动作。</p>
 <p>专业一点，设当前有其他贡品 B，当日贡额 Q，继续一锤可能进入多个结果，每种结果概率为 p，结算时该剑可贡献的价值为 v。若下一步直接结算，当日达标概率是所有满足 B 加 v 至少为 Q 的结果的概率之和。用这个思路可以分别画出「贡额过线率」「仍有可用剑的概率」和「剑价期望」。继续敲多次时，还要把等级、入神、保护次数和剩余库存当作状态，每锤重新计算。把首锤概率一直套到最后，会漏掉风险更新和触发效果。本文没有对正式版的签池公式作拟合。</p>
-<figure aria-labelledby="forge-chart-title" class="forge-chart">
+<figure id="tribute-odds" aria-labelledby="forge-chart-title" class="forge-chart">
 <h3 id="forge-chart-title">同一把剑，两种贡额</h3>
 <div class="forge-chart-scales">
 <div>
@@ -200,13 +206,23 @@
 <div class="forge-bar is-risk" style="--rate:50%"><span>再敲一锤</span><b>50%</b></div>
 </div>
 </div>
-<figcaption>教学算例。柱长表示当日达标概率，当前剑值固定为 100 G，两组共用同一组假定的强化概率。</figcaption>
+<figcaption>按这组假设，一把 100 G 的剑交 90 G 已经够了，再敲有两成可能交不齐。要交 130 G，再敲才有一半机会凑够。</figcaption>
 </figure><h3>入神让安全时间本身也值钱</h3>
 <p>你面前有一把剑，离入神只差一点。继续敲一下的回报，除了可能涨价，还有机会进入一小段不会碎剑的时间。此时玩家是在比较眼前的碎剑风险，与接下来几锤可获得的增长。约 00:32 的官方视频里同时出现倒计时、结果列和 0.0% 的破坏率。入神期间仍显示其他结果，所以「不会碎」与「每下都赚钱」是两个不同判断。 <a href="https://store.steampowered.com/app/5245810/ForgeTax/">S1</a></p>
 <p>这里有个可检验的分歧。入神可以让「快到安全期了」成为值得分别评估的路线，也可能让「一定要敲进入神」压过所有普通敲击。前一种情况，玩家会在低库存时停手，在有备用品时冲进窗口。后一种情况，玩家可以几乎无视贡品和剑，按固定节奏打满就好。两者都有可能在一个高光视频里看起来很精彩。要分辨它们，得记录一批日常局面里玩家在哪里收手，特别是离入神还有一步和还差几步的两组。开发者 10 月也明确提到，希望入神前的普通强化有自己的选择价值。 <a href="https://steamcommunity.com/app/5245810/allnews/">S4 开发日志</a></p>
 <p><a id="build"></a></p>
 <h2>五、遗物为何要用剑买</h2>
 <p>回到工坊。你有三把剑，准备拿两把应付今天。遗物机器想要一把。你可以把第三把交给它，换明天的锻造条件，也可以留下来防止下一天起手太差。麻烦在于：有些遗物拿到后需要大量锻打才回本。若买完手里已经没有能敲的剑，你同时买到了更好的规则和更少的使用机会。开发者 10 月把「投资遗物后缺少用来锻打的剑」列为要改善的具体问题。 <a href="https://store.steampowered.com/app/5245810/ForgeTax/">S1</a>、<a href="https://steamcommunity.com/app/5245810/allnews/">S4</a></p>
+<figure class="forge-flow" aria-labelledby="sword-flow-title">
+  <figcaption id="sword-flow-title">这把剑给谁？</figcaption>
+  <p class="flow-start">一把刚从铁砧上拿下来的剑</p>
+  <ul class="flow-paths">
+    <li><strong>放上贡台</strong><span>剑价计入今天的贡额。敲钟交出去，手里就少一把剑。</span></li>
+    <li><strong>留在工坊</strong><span>下次还能拿它交贡，也能放回砧上，冒着碎剑的风险再敲。</span></li>
+    <li><strong>交给遗物机器</strong><span>花掉这把剑。有的遗物能挡一次损伤，但要有下一把剑可敲，才用得上。</span></li>
+  </ul>
+  <p class="flow-return">下一次交贡前，再看手里还剩几把剑、值多少、值不值得再敲。</p>
+</figure>
 <p>11 月版本还给幽灵商人添加本局持续生效的结果签商品。这里可以把「签」先理解成几类写着结果的纸票。一类票多了，抽签结果的比例可能改变，最终还得看概率板和当下生效的效果。官方更新里的 Fate-Carving Knife 能移除基础结果签。另一个有辨识度的例子是 11 月 17 日调整后的 Sealed Heart，入神中出现 Hold 时会延长这次入神。前者直接动抽签条件，后者改变原本一次维持结果随后能带来的时间。两种工具都能影响下一锤，但作用在不同环节。 <a href="https://store.steampowered.com/news/app/5245810/view/670633736808694118">S2</a>、<a href="https://store.steampowered.com/news/app/5245810/view/675137971401261057">S3</a></p>
 <div aria-label="可横向滚动的对照表" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
