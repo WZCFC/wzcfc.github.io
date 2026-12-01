@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 156" fill="none">
+  <title>同一次弹射的三个瞬间</title>
+  <desc>蓝色忍者球从下方瞄准红色敌人。松手后它沿虚线方向飞出，命中时敌人的血条变短。</desc>
+  <defs>
+    <g id="arena">
+      <rect x="27" y="4" width="106" height="148" rx="50" fill="#f1f5fa" stroke="#b1c0d5" stroke-width="1.5"/>
+      <path d="M31 78h98" stroke="#d5deea" stroke-dasharray="3 4"/>
+    </g>
+    <g id="player">
+      <circle r="11.5" fill="#2d52aa" stroke="#183875" stroke-width="1.5"/>
+      <path d="m-8 -2 16 -3 -1 5 -14 3Z" fill="#f3f7ff"/>
+      <path d="m1 -1 4 -1" stroke="#183875" stroke-width="2.1"/>
+    </g>
+    <g id="enemy">
+      <path d="M-11 -6 -8 -13 -2 -10 3 -10 9 -13 11 -5 10 5 4 11 -4 11 -10 5Z" fill="#b54d42" stroke="#793830" stroke-width="1.5"/>
+      <path d="m-7 -2 5 2m4 0 5 -2" stroke="#fff4e9" stroke-width="2.3"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#arena"/>
+    <path d="M59 107 93 53" stroke="#4977bd" stroke-width="2.4" stroke-dasharray="3 4"/>
+    <path d="m87 56 7 -5 -1 9" stroke="#4977bd" stroke-width="2"/>
+    <circle cx="53" cy="117" r="18" stroke="#7c9dde" stroke-dasharray="3 3"/>
+    <use href="#player" x="53" y="117"/>
+    <use href="#enemy" x="99" y="43"/>
+    <rect x="85" y="21" width="28" height="4" rx="2" fill="#ad453b"/>
+  </g>
+  <g transform="translate(160)">
+    <use href="#arena"/>
+    <circle cx="53" cy="117" r="11" stroke="#97accb" stroke-dasharray="3 3"/>
+    <path d="m58 109 12 -19m-4 18 6 -10m4 -25 11 -17" stroke="#7295ce" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="m82 59 7 -5 -1 9" stroke="#4977bd" stroke-width="2"/>
+    <use href="#player" x="77" y="80"/>
+    <use href="#enemy" x="99" y="43"/>
+    <rect x="85" y="21" width="28" height="4" rx="2" fill="#ad453b"/>
+  </g>
+  <g transform="translate(320)">
+    <use href="#arena"/>
+    <circle cx="53" cy="117" r="11" stroke="#97accb" stroke-dasharray="3 3"/>
+    <path d="m59 107 23 -37" stroke="#7295ce" stroke-width="2.2" stroke-dasharray="3 4"/>
+    <use href="#player" x="91" y="57"/>
+    <use href="#enemy" x="104" y="37"/>
+    <path d="m85 39 -5 -5m18 19 4 7m-16 -15 -8 -1" stroke="#b54d42" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="87" y="17" width="28" height="4" rx="2" fill="#dfccc9"/>
+    <rect x="87" y="17" width="16" height="4" rx="2" fill="#ad453b"/>
+  </g>
+</svg>
