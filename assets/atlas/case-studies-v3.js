@@ -41,7 +41,7 @@
     const slots = Object.fromEntries([...root.querySelectorAll('[data-st-slot]')].map(el=>[el.dataset.stSlot,el]));
     const write = values => Object.entries(values).forEach(([key,value])=>{ slots[key].textContent=value });
     const state = {team:0,relic:0,word:[false,false],combined:false,record:0,moment:0,
-      recipe:1,resource:1,scene:0,rule:1,counter:1,shot:1,ball:[false,false,false],cue:0};
+      scene:0,rule:1,counter:1,shot:1,ball:[false,false,false],cue:0};
     const make = (tag,text='') => {const el=document.createElement(tag);el.textContent=text;return el};
     function jam() {
       const [title,src,href,first,second,third,line]=handoffs[state.team];
@@ -81,24 +81,6 @@
       zoom.style.backgroundSize=(10000/w)+'% auto';
       zoom.style.backgroundPosition=(100*x/(100-w))+'% '+(100*y/(100-h))+'%';
       return line;
-    }
-    function oak() {
-      const gate=!!state.recipe,rod=!!state.resource;
-      const boards=(gate?1:4)+Number(!rod);
-      const rods=(gate?4:1)+Number(rod);
-      for(const [name,count,extra] of [['boards',boards,!rod],['rods',rods,rod]]) {
-        const host=query('[data-st-parts="'+name+'"]');
-        const parts=Array.from({length:count},(_,i)=>{
-          const icon=make('i');icon.classList.toggle('st-extra-unit',extra&&i===count-1);return icon;
-        });
-        host.replaceChildren(...parts);
-      }
-      const good=boards>=2&&rods>=2;
-      const product=good?(gate?'做出 1 扇门':'做出 4 段栅栏'):(gate?'还缺 1 块木板':'还缺 1 根木棍');
-      write({boards:boards+' 块',rods:rods+' 根',start:gate?'起始 1 板 4 棍':'起始 4 板 1 棍',product});
-      root.classList.toggle('has-result',good);
-      return good ? '扣掉 2 块木板和 2 根木棍，剩下'+(gate?' 2 根木棍':' 2 块木板')+'。保留补法，切换上面的目标，结果会变。':
-        '背包里共有 6 件材料，'+(gate?'木板':'木棍')+'却只有 1 件，合成失败且没有扣料。再试着只换补进来的那件。';
     }
     function shield() {
       const dual=!!state.scene;
@@ -141,7 +123,7 @@
         '橡胶更耐撞，可三颗全拿满也只能再赚 108 点。点任意一颗换成钢珠，看看上限够不够。';
       return mode?'第二颗没有带钱出来。先前的 60 点还在，这时我想看玩家会怎样选剩下三颗球。':'上层和下层都只改变待结金额。等钢珠过了井口的齿轮，60 点才算到手。';
     }
-    const draw={jam,ninja,words,record,billiards:focus,oak,shield,well,riff:focus}[type];
+    const draw={jam,ninja,words,record,billiards:focus,shield,well,riff:focus}[type];
     if(!draw)return;
     function render() {
       controls.forEach(btn=>{

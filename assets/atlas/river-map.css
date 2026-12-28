@@ -1,0 +1,93 @@
+.lab-job p.river-label{color:var(--rig-action);font-size:clamp(20px,2vw,26px);font-weight:750;line-height:1.35;margin-bottom:13px}
+.river-lab,.river-costs,.river-verdict,.river-diagnosis{font:400 16px/1.75 var(--rig-sans);color:var(--rig-ink);margin-top:30px}
+.river-lab [hidden],.river-costs [hidden]{display:none!important}
+.river-lab{border-block:2px solid var(--rig-blue);padding:24px 0 0}
+.river-setup,.river-board,.river-verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:4%;align-items:center}
+.river-setup h3,.river-calc h3,.river-verdict b{font:750 clamp(21px,1.85vw,26px)/1.45 var(--rig-sans);margin:0;letter-spacing:-.02em}
+.river-setup p,.river-calc p,.river-verdict p,.river-tail,.river-result p{margin:0;font:400 16px/1.85 var(--rig-sans);color:inherit}
+.river-knobs,.river-options,.river-tabs,.river-choices [role=group]{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.river-knobs{justify-content:space-between;margin:20px 0 14px}
+.river-options{gap:2px 18px}
+.river-options label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:44px;font-weight:560;font-size:15px}
+.river-options input{margin:0;width:18px;height:18px;accent-color:var(--rig-blue);cursor:pointer}
+.river-lab button,.river-choices button{appearance:none;cursor:pointer;border:1px solid #adb3aa;border-radius:0;text-align:center;min-height:44px;font:650 15px/1.4 var(--rig-sans);padding:9px 16px;color:var(--rig-ink);background:transparent}
+.river-lab button:hover,.river-choices button:hover{border-color:var(--rig-blue);color:var(--rig-blue)}
+.river-lab button[aria-pressed=true],.river-choices button[aria-pressed=true]{background:var(--rig-blue);color:white;border-color:var(--rig-blue)}
+:is(.river-lab,.river-calc,.river-diagnosis) :focus-visible{outline:3px solid #1264c9;outline-offset:3px}
+.river-board{min-height:234px;padding:24px clamp(18px,3vw,44px);background:#213bc6;color:white;isolation:isolate;position:relative}
+.river-board::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(120deg,transparent 0 142px,#fff1 143px 209px,transparent 210px 311px)}
+.river-routes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.river-routes>span{display:grid;place-items:center;background:var(--rig-action);color:var(--rig-ink);font-weight:800;font-size:17px;width:56px;height:56px;box-shadow:4px 5px 0 #112487;transform:rotate(-4deg)}
+.river-routes>span:last-child{transform:rotate(4deg)}
+.river-line{position:relative;border-bottom:3px dashed #fff9;color:white;text-align:center;padding:4px 0;font-size:14px}
+.river-line+.river-line{margin-top:12px}
+.river-line:before{content:"";position:absolute;width:10px;height:10px;left:1px;bottom:-7px;border-style:solid;border-width:0 0 3px 3px;transform:rotate(45deg)}
+.river-line+.river-line:before{left:auto;right:1px;transform:rotate(-135deg)}
+.river-line[data-fast=yes]{border-bottom:3px solid;color:var(--rig-action)}
+.river-result small{font:600 14px/1.6 var(--rig-sans);color:var(--rig-action)}
+.river-result h4{font:750 clamp(20px,2vw,26px)/1.45 var(--rig-sans);color:white;margin:7px 0}
+.river-list summary,.river-calc summary,.river-diagnosis summary{min-height:46px;cursor:pointer;list-style:none;font:650 16px/1.6 var(--rig-sans);padding:15px 2px;color:var(--rig-blue)}
+:is(.river-list,.river-calc,.river-diagnosis) summary::-webkit-details-marker{display:none}
+:is(.river-list,.river-calc,.river-diagnosis) summary:after{content:"＋";float:right}
+:is(.river-list,.river-calc,.river-diagnosis) details[open] summary:after,.river-list[open] summary:after{content:"−"}
+.river-list dl{display:grid;grid-template-columns:6em 1fr;gap:15px;margin:5px 0 24px}
+.river-list dt{font-weight:bold}
+.river-list dd{margin:0}
+.river-verdict{align-items:start}
+.river-verdict p+p{margin-top:12px}
+.river-costs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4%}
+.river-calc{padding:22px 0 0;border-top:2px solid var(--rig-blue);border-bottom:1px solid var(--rig-rule)}
+.river-calc p{margin:10px 0 14px}
+.river-choices [role=group]{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.river-choices button{padding:5px 1px;font-size:14px}
+.river-bars{margin:16px 0 10px}
+.river-bars div{display:grid;align-items:center;grid-template-columns:6em minmax(0,1fr) 4.5em;font:500 15px/2 var(--rig-sans)}
+.river-bars span{text-align:right;font-variant-numeric:tabular-nums}
+.river-bars i{height:11px;background:#adb9c4}
+.river-bars .quicker i{background:var(--rig-blue)}
+.river-choices output{display:block;margin:10px 0;color:var(--rig-blue);font-weight:650;min-height:3.5em}
+.river-calc table{width:100%;font-size:14px;text-align:left;margin-bottom:20px;border-collapse:collapse}
+.river-calc :is(th,td){padding:5px 0;border-bottom:1px solid var(--rig-rule)}
+.river-tail{max-width:44em;margin:22px 0 0 auto}
+.river-diagnosis{margin:14px 0}
+.river-diagnosis details{border-bottom:1px solid var(--rig-rule)}
+.decision-body .river-diagnosis p{font-size:16px;padding-bottom:16px}
+.river-disclaimer{color:var(--rig-muted);font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .river-bars i{transition:width .27s ease,background .24s}
+ .river-choices button,.river-tabs button{transition:color .16s,background-color .16s}
+}
+@media(max-width:850px){
+ .river-setup,.river-board,.river-verdict,.river-costs{grid-template-columns:minmax(0,1fr);gap:14px}
+ .river-routes{max-width:490px;width:100%;margin:0 auto}
+ .river-board{gap:24px}
+ .river-costs{gap:26px}
+ .river-choices output{min-height:0}
+ .river-setup p,.river-calc p,.river-verdict p,.river-tail,.river-result p{line-height:1.76}
+ .river-knobs{gap:7px}
+}
+@media(max-width:550px){
+ .river-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+ .river-lab button{padding:8px 0}
+ .river-options{gap:0 10px}
+ .river-options label{font-size:14px}
+ .river-list dl{display:block}
+ .river-list dd{margin:4px 0 14px}
+ .river-routes{gap:6px}
+ .river-routes>span{width:42px;height:44px;font-size:15px}
+ .river-line{font-size:13px}
+ .river-board{padding:18px 16px 22px}
+ .river-choices [role=group]{gap:4px}
+ .river-choices button{font-size:13px}
+ .river-diagnosis summary{font-size:15px}
+}
+@media print{
+ .river-knobs,.river-choices{display:none!important}
+ .river-costs{display:block}
+ .river-calc,.river-board{break-inside:avoid}
+ .river-list>dl,.river-calc table{display:revert}
+}
+
+@media(min-width:851px){
+ .river-calc{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-items:start}
+}

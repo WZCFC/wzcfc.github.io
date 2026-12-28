@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>河湾两岸，一条从营地到矿口的探路记录</title>
+<defs>
+ <pattern id="land" width="32" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+  <rect width="32" height="20" fill="#a7db53"/><path d="M3 4h9m9 9h7" stroke="#98d145" stroke-width="4"/>
+ </pattern>
+ <pattern id="dirt" width="32" height="24" patternUnits="userSpaceOnUse">
+  <rect width="32" height="24" fill="#a0664a"/><path d="M3 4h14v9H3zM20 15h8v7h-8z" fill="#754738"/>
+ </pattern>
+ <clipPath id="edge"><path d="m28 204 279-109 209 91-282 126Z"/></clipPath>
+ <g id="pine" stroke="#162a38" stroke-width="2.8">
+  <path d="m-4 0 1-21h8L4 0z" fill="#864934"/>
+  <path d="m-20-17 10-16h-5l10-17h-4L0-67l10 17H6l10 17h-5l10 16L0-10z" fill="#138867"/>
+  <path d="m-20-17 10-16h-5l10-17h-4L0-67v57z" fill="#52bc60" stroke="none"/>
+  <path d="m-14-34 14 5 15-5m-24-16 9 4 9-4" stroke-width="2"/>
+ </g>
+ <g id="stone" stroke="#182b3d" stroke-width="2">
+  <path d="M0 0 12-4l11 5v12l-12 5-11-5Z" fill="#78899c"/><path d="M0 0 11 5l12-4-11-5Z" fill="#efefdb"/><path d="M11 5v13l12-5V1Z" fill="#425065"/>
+ </g>
+ <g id="spark" fill="#fffcd4"><path d="M0-13 3-3 11 0 3 3 0 13-3 3-11 0-3-3Z"/></g>
+</defs>
+<circle cx="263" cy="182" r="156" fill="#f0fa4e"/>
+<path d="M129 269 305 193l201 56-270 116Z" fill="#112b84" opacity=".55"/>
+<g stroke="#162a38" stroke-width="4">
+ <path d="m28 204 279-109 209 91v39L234 352 28 244z" fill="url(#dirt)"/>
+ <path d="m234 312 282-126v39L234 352z" fill="#281d3d" fill-opacity=".34"/>
+ <path d="M28 204v15l206 109v-16M516 186v16L234 328" fill="#528949"/>
+ <path d="m28 204 279-109 209 91-282 126Z" fill="url(#land)"/>
+</g>
+<g clip-path="url(#edge)">
+ <path d="m149 112 134 67-51 19 169 71" stroke="#f5dfa2" stroke-width="61" stroke-linejoin="miter"/>
+ <path d="m149 112 134 67-51 19 169 71" stroke="#2183d8" stroke-width="46" stroke-linejoin="miter"/>
+ <path d="m142 116 131 65-51 19 169 71" stroke="#47d2ee" stroke-width="35" stroke-linejoin="miter"/>
+ <path d="m199 151 17 9m18 2 12 6m35 39 20 9m-3 10 12 5m20-1 14 6" stroke="white" stroke-width="3"/>
+ <path d="M110 199 169 224 203 212 261 237 313 211 355 225 432 189" stroke="#f8cd7c" stroke-width="18"/>
+ <path d="m298 126 33 12-14 9 51 21-86 11-26-25zm-226 74 52-27 48 17-45 27zm311-4-63-23 94-39 51 23z" fill="#245850" opacity=".33"/>
+</g>
+<path d="m319 275 48-22v40l-48 21z" fill="#187ebf" stroke="#192d3a" stroke-width="3"/>
+<path d="M330 275v21m18-31v22m10-24v10" stroke="#60d3ff" stroke-width="4"/>
+<use href="#pine" transform="translate(187 175) scale(.82)"/><use href="#pine" transform="translate(270 141) scale(.8)"/><use href="#pine" transform="translate(305 146) scale(1.15)"/>
+<g stroke="#192a31" stroke-width="3.6">
+ <path d="m98 148 34-32 37 38v39l-35 16-36-16z" fill="#ffe3a1"/>
+ <path d="m134 168 35-14v39l-35 16z" fill="#f4af58"/>
+ <path d="m90 151 27-36 37-14 26 52-43 18-20-42-18 26z" fill="#ed6746"/>
+ <path d="m90 151 27-36 20 42v14l-20-42-18 26z" fill="#a44437"/>
+ <path d="m107 197 1-24 14 6v24z" fill="#754338"/>
+ <path d="m144 177 15-6v13l-15 7z" fill="#fff94a"/>
+ <path d="M126 119 155 108m-23 23 29-11m-23 24 28-11" stroke="#ffad64" stroke-width="3"/>
+</g>
+<g stroke="#1b293b" stroke-width="3.5">
+ <path d="m323 157 12-18v-17l18-6v-16l35-13 31 14v17l20 9v18l17 7v19l-43 20z" fill="#788799"/>
+ <path d="m353 100 35-13 31 14-34 14ZM335 122l18-6 32 13-19 7Z" fill="#eff0db"/>
+ <path d="m385 115 34-14v17l20 9v18l17 7v19l-43 20v-18l-14-7v-17l-14-7z" fill="#425469"/>
+ <path d="M344 166v-17l10-4v-9l29 13v11l9 4v18z" fill="#121d2e"/>
+ <path d="M398 186v-22" stroke="#7f3e2e" stroke-width="5"/><path d="M394 163v-9l5-7 4 8v8z" fill="#ffec51" stroke="#fc6a26"/>
+</g>
+<use href="#stone" x="441" y="183"/><use href="#stone" x="196" y="257"/><use href="#stone" transform="translate(176 249) scale(.65)"/>
+<use href="#pine" transform="translate(79 209) scale(.72)"/><use href="#pine" transform="translate(454 157) scale(.8)"/>
+<g stroke="#182831" stroke-width="2.4" fill="#c37c45">
+ <path d="m230 236 70-31 26 13-71 32z"/><path d="m235 241 26 13 70-31-5-5-71 32-25-14z" fill="#784332"/>
+ <path d="m242 232 24 13m-12-18 24 13m-12-18 24 13m-12-18 24 13m-12-18 24 13"/>
+</g>
+<path d="M123 210Q183 260 247 232T352 209Q393 200 368 170" stroke="#112535" stroke-width="4" stroke-dasharray="5 9"/>
+<g stroke="#192934" stroke-width="4"><circle cx="123" cy="210" r="7" fill="white"/>
+ <path d="M368 167c-6-15-32-37-32-62a32 32 0 0 1 64 0c0 25-25 48-32 62Z" fill="#ff603d"/><circle cx="368" cy="105" r="13" fill="#fffbd9"/>
+</g>
+<use href="#spark" x="86" y="78"/><use href="#spark" x="469" y="256"/><use href="#spark" x="428" y="64"/><use href="#spark" x="235" y="82"/>
+<use href="#stone" transform="translate(82 279) rotate(16) scale(.77)"/><use href="#stone" transform="translate(472 102) rotate(-15) scale(.72)"/>
+</svg>

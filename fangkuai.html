@@ -1,7 +1,7 @@
 <!doctype html>
 <html class="page-field" lang="zh-CN"><head><meta charset="utf-8"/>
 <style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
-<meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#eeeee8" name="theme-color"/><title>方块世界 · 橡木栅栏的两种补法｜DESIGN RIG</title><link href="./assets/atlas/navigation.css?v=3519a9437d41" rel="stylesheet"/><script defer="" src="./assets/atlas/navigation.js"></script><link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
+<meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#eeeee8" name="theme-color"/><title>方块世界 · 地图传送设计提案｜DESIGN RIG</title><link href="./assets/atlas/navigation.css?v=3519a9437d41" rel="stylesheet"/><script defer="" src="./assets/atlas/navigation.js"></script><link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
 <script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link rel="stylesheet" href="./assets/atlas/cover-illustrations.css?v=13751519d436"><link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
 <script defer src="./assets/atlas/portfolio-motion.js"></script>
 <link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
@@ -9,93 +9,98 @@
 <link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
 <script defer src="/assets/atlas/decision-path.js"></script>
 <link rel="stylesheet" href="/assets/atlas/decision-lab.css"/>
-<script src="/assets/atlas/recipe-review.js" defer></script>
-<link rel="stylesheet" href="/assets/atlas/oak-review.css"/>
-<script defer src="/assets/atlas/oak-review.js"></script>
-<link rel="stylesheet" href="/assets/atlas/case-studies-v3.css"/>
-<script src="/assets/atlas/case-studies-v3.js" defer></script>
+<link rel="stylesheet" href="/assets/atlas/river-map.css"/>
+<script defer src="/assets/atlas/river-map.js"></script>
 </head><body><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="./index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="./index.html">总览</a><a href="./projects.html">作品</a><a href="./systems.html">研究</a><a aria-current="page" href="./field.html">我的其他履历</a></nav><a class="cv" href="./resume.html">简历档案 <span>↗</span></a></div></header><main id="main"><header class="d-job lab-job"><div class="d-width"><div><a href="/field.html#metaapp">← 我的其他履历　/　MetaApp</a>
-<h1>方块世界</h1><p>同样带着五件材料回到工作台，一包能做出四段橡木栅栏，另一包却还得补料。改完配方，我想知道玩家能不能在出门前看出差在哪儿。</p><p class="d-role">MetaApp · AI 游戏产品实习生 · 我负责内容改版和验收。</p><div class="lab-actions"><a class="lab-button" href="#case-03">对照两种补法 ↓</a><a href="./design-decisions.html#test">看我打算怎么验证 ↗</a></div></div>
-<figure aria-label="我核对了改版前的 94 组备料"><img alt="" height="360" src="/assets/atlas/design-workbench.svg" width="500"/><figcaption>合成系统 · 设计示意</figcaption></figure></div></header>
+<h1>方块世界</h1>
+<p class="river-label">地图传送　/　设计提案 02</p>
+<p>右上角已经有一张免费的小地图了。<br/>我凭什么再让玩家花材料，自己画一张？</p>
+<p class="d-role">我在 MetaApp 实习，负责内容改版和验收。<br/>提案评审中。地图传送尚未开发，未做玩家测试。</p>
+<div class="lab-actions"><a class="lab-button" href="#case-03">对照四种规则 ↓</a><a href="#case-05">修桥会改变什么 ↓</a></div></div>
+<figure><img alt="河湾营地通往对岸矿口，中间架着一座便桥" height="380" src="/assets/atlas/river-map.svg" width="540"/><figcaption>河湾矿口　/　场景示意</figcaption></figure></div></header>
 <nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav><article class="decision-body d-independent">
-<svg class="oak-symbols" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="oak-board" viewBox="0 0 42 38"><g stroke="#232b38" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17 26 5 39 11 16 23Z" fill="#ffdc88"/><path d="M3 17V26L16 33V23Z" fill="#ce6c32"/><path d="M16 23 39 11V20L16 33Z" fill="#ffab4a"/><path d="m12 16 10-5m0 4 7-4m-8 14 10-5m-24 3 6 3" stroke-width="1.25" fill="none" stroke="#82381b"/></g></symbol>
-<symbol id="oak-stick" viewBox="0 0 42 38"><g stroke="#232b38" stroke-width="1.8" stroke-linejoin="round"><path d="M6 26 28 4 36 7 14 30Z" fill="#ffdb80"/><path d="M14 30 36 7V12L14 35 6 31V26Z" fill="#c06d32"/><path d="m13 24 9-9" stroke-width="1.25" stroke="#9c5029"/></g></symbol>
-</defs></svg>
 <section aria-labelledby="case-head-01" class="d-scene" id="case-01">
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>体验目标</p>
-<h2 id="case-head-01">出门补料前，先想好拿什么</h2></header>
-<div class="d-copy"><p>我先考虑习惯凭记忆备料的老玩家。院子还差一截围栏，他只想做一批栅栏。手里的材料够不够？如果要跑一趟，该带什么回来？</p><figure class="oak-compare"><figcaption>橡木栅栏　/　两份背包的合成结果</figcaption><div class="oak-pair"><div aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-stick"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-stick"/></svg></div>
-<span>3 块木板 ＋ 2 根木棍</span><strong>做出 4 段栅栏</strong></div><div class="oak-pair"><div aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-stick"/></svg></div>
-<span>4 块木板 ＋ 1 根木棍</span><strong>缺料，无法合成</strong></div></figure><p>我从旧配方的 4 块木板和 2 根木棍里，每次拿掉一件。少一块板还有余量，少一根棍却做不成。我希望他能在工作台前就看清这个差别。</p></div></div>
+<h2 id="case-head-01">矿洞才探了一半，今天能先走吗？</h2></header>
+<div class="d-copy"><p>设想一下。你刚学会造船，沿河走了很远，终于在对岸找到一个矿洞。快天黑了，背包塞得满满的，火把也不够了。偏偏就在这时，洞里又出现一条岔路。</p>
+<p>我希望那些喜欢在同一个世界里慢慢探索的玩家，能放心地在这里停下来。下次进游戏，翻到那张图，能想起<strong>“上回左边还没走，今天得多带些火把。”</strong></p></div></div>
 </section>
-<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02"><span class="d-anchor" id="oak-board" aria-hidden="true"></span><span class="d-anchor" id="oak-stick" aria-hidden="true"></span><span class="d-anchor" id="old-inputs" aria-hidden="true"></span><span class="d-anchor" id="read-enough" aria-hidden="true"></span><span class="d-anchor" id="read-missing" aria-hidden="true"></span><span class="d-anchor" id="read-gone" aria-hidden="true"></span>
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>设计依据</p>
-<h2 id="case-head-02">为什么从这 94 组里选栅栏？</h2></header>
-<div class="d-copy"><p class="oak-status">已完成 · 历史版本离线复测</p><p>按改版时的比对记录，与《我的世界》严格匹配的配方从 94 条降到 0 条。但配方变了，原来攒的材料就用不上了吗？我把旧背包放回新版，发现还有 <strong>50 组</strong>能做出目标物。</p>
-<p>我从这 50 组出发，轮流把每种材料减一件，每次都先还原背包。得到的 71 份库存里，53 份还能做，18 份缺料。有 8 组的结果取决于减掉的是哪一种，橡木栅栏就在其中。</p>
-<p>我选它，是因为两包东西总数相同，下一步却不同。这些记录能说明配方怎么结算。多少玩家会照旧备料、会不会因此放弃建造，我还没有行为数据。</p></div></div><details class="d-source oak-archive"><summary>展开 94 组旧备料的去向　/　50 组够用，41 组缺料，3 组未找到旧编号</summary>
-<p>旧版 94 组都能做出目标物。新版有 3 个旧编号查不到，我把它们单列。剩余 91 组各跑一次手动取料和自动取料，结果逐组相同。</p><figure class="lab-audit" id="old-inputs">
-<figcaption><strong>同一批旧备料，三种结果</strong><span>每格代表 1 组旧备料</span></figcaption>
-<div aria-hidden="true" class="lab-grid"><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="enough"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="missing"></i><i data-bin="gone"></i><i data-bin="gone"></i><i data-bin="gone"></i></div>
-<div aria-label="查看各类结果的意义" class="lab-bins" role="group">
-<button aria-controls="read-enough" aria-pressed="true" data-filter="enough" type="button"><b>50<small> 组</small></b> 材料够用</button>
-<button aria-controls="read-missing" aria-pressed="false" data-filter="missing" type="button"><b>41<small> 组</small></b> 需要补料</button>
-<button aria-controls="read-gone" aria-pressed="false" data-filter="gone" type="button"><b>3<small> 组</small></b> 未找到旧编号</button></div>
-<div aria-live="polite" class="lab-readout">
-<p id="read-enough"><b>我会先查玩家能否找到做法。</b>　这 50 组能产出目标物。我还不知道初次看到新配方的人能不能独立做出来。</p>
-<p id="read-missing"><b>我会查玩家知不知道还缺什么。</b>　这 41 组现有材料不足，光换摆法没用。是否要重新出门采集，还得看其他库存和获取方式。</p>
-<p id="read-gone"><b>我会先核对替代途径。</b>　这 3 个旧编号在新版里找不到，不能算作合成失败，也不能据此判断目标物已经消失。</p></div>
-<p class="lab-fine">我在改版前后的两个历史版本中离线调用合成函数，设施、阶段和供电条件都已满足。以能否产出目标物为准，允许余料和产量不同。这些数统计的是备料组合，不能换算成玩家成功率。</p></figure></details>
+<h2 id="case-head-02">记不住地方，还是不想再走一遍？</h2></header>
+<div class="d-copy"><p>起初我想把手绘地图和地图夹放到一起。小地图照旧用，纸图留着记地点、记要带的东西。可一个认得路的玩家，明天照样得再划一趟船。把图画得再清楚，也省不了这段路。</p>
+<p>于是我换了个问题。<strong>能不能让玩家亲手画过的地方，变成下一次出发的起点？</strong>我提议一张纸图只记一个亲自到过的地点，想多记一处，就再画一张。再去时，可以顺着图走，也可以花一件物品直接过去。</p>
+<aside class="d-reference"><b>我给这张图留了一条界线</b><p>现有纸图只画走过的地表，进了地下就停笔。提案里，图上能记下洞口和火把图标。洞里那条路通向哪儿，仍得玩家自己进去看。</p></aside></div></div>
 </section>
-<section aria-labelledby="case-head-03" class="d-scene" id="case-03">
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03"><span class="d-anchor" id="replenish" aria-hidden="true"></span><span class="d-anchor" id="oak-b-result" aria-hidden="true"></span><span class="d-anchor" id="oak-s-result" aria-hidden="true"></span>
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>03</span>关键决策</p>
-<h2 id="case-head-03">同一份背包，两种补法</h2></header>
-<div class="d-copy"><p class="oak-status">已完成 · 橡木栅栏合成对照</p><p>我固定在 <strong>4 块木板、1 根木棍</strong> 的局面，只改补进来的那一件。做一批栅栏要 2 块木板和 2 根木棍，这张配方不限摆法。</p><div class="oak-replay" id="replenish">
-<div class="oak-heading"><strong>还差一件，补什么？</strong><span>两次独立复测 · 切换查看结果</span></div>
-<div class="oak-options" role="group" aria-label="从四块木板一根木棍出发，切换查看补料结果">
-<button type="button" aria-controls="oak-b-result" data-oak="b" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-board"/></svg>补 1 块木板</button>
-<button type="button" aria-controls="oak-s-result" data-oak="s" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 42 38"><use href="#oak-stick"/></svg>补 1 根木棍</button></div>
-<div class="oak-results" aria-live="polite" aria-atomic="true">
-<div id="oak-b-result" class="oak-outcome"><span>补木板后　/　5 块木板 ＋ 1 根木棍</span><strong>仍然缺料</strong><span>木棍还是只有 1 根，材料都没扣。</span></div><div id="oak-s-result" class="oak-outcome"><span>补木棍后　/　4 块木板 ＋ 2 根木棍</span><strong>做出 4 段栅栏</strong><span>用掉 2 块木板和 2 根木棍，还剩 2 块木板。</span></div></div></div><p>补木板再试一次，仍然做不成。补木棍就能接着修院子。所以我想把提示放在选定目标之后、离开工作台之前。打开工作台时，玩家可能还没决定做什么。等他回来才说，又已经多跑了一趟。</p><aside class="d-probe"><b>待验证的设计</b><p>我想试一句“还差 1 根木棍”。上面两种补法展示的是已记录的合成结果。提示能不能帮玩家少走一趟，还得靠试玩。</p></aside><a class="oak-link" href="./design-decisions.html#test">看我准备怎样换一道题来验证 ↗</a></div></div>
+<h2 id="case-head-03">只画一张家的地图，能回到矿口吗？</h2></header>
+<div class="d-copy"><p>我让 AI 把几种做法放到同一个晚上推演。评审稿把消耗品暂叫作“路引”。先别给玩家矿口的图，看看谁还能直接回来。</p></div></div><div class="river-lab" id="river-lab">
+<div class="river-setup"><h3>同一个矿口，换一条规则</h3><p>起初只画了家。今晚回家补给，明早再来。有传送的方案都给一张路引，途中不再制作，也不用免费回家或指令。</p></div>
+<div class="river-knobs" hidden>
+<div class="river-tabs" role="group" aria-label="选择地图规则">
+<button type="button" aria-pressed="false" data-policy="walk">只导航</button>
+<button type="button" aria-pressed="true" data-policy="any">通用路引</button>
+<button type="button" aria-pressed="false" data-policy="bound">定向路引</button>
+<button type="button" aria-pressed="false" data-policy="back">免费折返</button>
+</div>
+<div class="river-options"><label><input type="checkbox" id="mine-page"/>也画下矿口</label><label><input type="checkbox" id="save-pass"/>今晚划船，留着路引</label></div></div>
+<div class="river-board">
+<div class="river-routes" aria-hidden="true"><span>家</span><div><div class="river-line" data-fast="yes"><b>今晚 · 传回家</b></div><div class="river-line" data-fast="no"><b>明早 · 划船去</b></div></div><span>矿口</span></div>
+<div class="river-result" aria-live="polite" aria-atomic="true"><small>通用路引　/　只画了家</small><h4>今晚传回家，明早划船去</h4><p>路引可以去任一画过的地点。今晚用完了，明早就得划船。哪怕留着它，没画矿口也去不了。</p></div>
+</div>
+<details class="river-list" open><summary>四种规则各自换来了什么？</summary>
+<dl><dt>只导航</dt><dd>合并纸图和地图夹，标记、认路都免费。船、桥和沿途采集都有用，但每次得重走熟路。</dd>
+<dt>通用路引</dt><dd>用的时候再选一张画过的图。路引花掉，图留下。能临时改主意，材料一旦太充裕，连短路也可能没人走。</dd>
+<dt>定向路引</dt><dd>制作时就把路引绑到一处，方便给每个据点分开备货。可同样的材料，去向却锁死了。临时改去矿口，家用的那张就闲着。</dd>
+<dt>免费折返</dt><dd>花一张路引传回家，额外送一次返回出发点的机会。读档保留，死亡清除，下一次传送会覆盖它。补给最方便，也最容易绕过制图。</dd></dl></details>
+</div>
+<aside class="river-verdict"><b>我先拿哪两种规则做比较？</b><div><p>我最在意的是第二张图。试着只画家，选「免费折返」。我在任何一个新洞口都能回家卸货，再原地回来。连矿口都不用记了。要解决临时补给，这很合适。可我想让每次远行都给下一次留下一个去处。</p>
+<p>所以我先选消耗物品传送的方向。评审稿建议先拿通用路引和纯导航比。定向路引多了一次提前选地点的麻烦，我还没找到让人愿意为它放弃灵活性的好处。</p></div></aside>
 </section>
 <section aria-labelledby="case-head-04" class="d-scene" id="case-04">
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>验证与埋点</p>
-<h2 id="case-head-04">一句提示能省下一趟吗？</h2></header>
-<div class="d-copy"><p class="oak-status">待验证 · 真人对照试玩</p><p>我会先检查现有界面。如果缺口已经够清楚，就没必要再加字。否则，我会把熟悉旧配方的玩家随机分组，一组用原界面，另一组只多一行材料提示。两组的配方、库存和补料距离相同。</p>
-<p>我会分开看两种首题。缺料时，第一步去补木棍的人有没有变多？材料够时，能直接做成的人有没有变少？玩家离台后，我会问一句“刚才打算用带回来的材料做什么？”顺路为下一批囤货，有可能是笔划算的买卖。</p><aside class="d-probe"><b>我会怎样记录</b><p>按版本、组别、初始库存和匿名试次，记录可用操作、提示是否可见、第一次行动、结算与下一步。只比较有机会独立选择的首次尝试，另记未选择和操作受阻。能看见提示，不等于理解了它。</p></aside></div></div>
+<h2 id="case-head-04">回到洞口之后，他做了什么？</h2></header>
+<div class="d-copy"><p>只看传送次数，很容易把一个来回搬矿石的人当成最爱探索的人。我想测的是，少走一趟熟路，会不会让更多人真的往前走。</p>
+<p>我会在玩家第一次到达岔口、还没决定画不画图时随机分组。两组用一样的图夹和标记，只有一组能花通用路引传送。不要求制图，也不给回访奖励。</p>
+<aside class="d-reference"><b>计划观察 · 还没有结果</b><p>入组后七天内，有多少人在下次打开同一存档时越过原先没走过的岔口，继续深入、采集或放置方块？分母包括所有入组玩家，没做图和没再打开的人都算。另记谁自己画了第二张图，把它用在家以外的地方，后来又靠它回去。赠图单列。</p></aside>
+<p>即使更多人走进了岔路，也只能说明这趟冒险更容易接着玩。要说它提高了留存，我还得另看两组有多少人重新打开游戏。</p></div></div>
 </section>
 <section aria-labelledby="case-head-05" class="d-scene" id="case-05">
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>取舍与成本</p>
-<h2 id="case-head-05">材料已经够了，还要提醒吗？</h2></header>
-<div class="d-copy"><p class="oak-status">设计取舍 · 待比较</p><p>“本批材料已齐”能让人放心点下合成，也可能每次都挡着他看材料。我会单独拿掉这句，保留缺料提示，对比足料时直接做成的比例、白跑次数和完成用时。</p><p>还有一笔维护成本。换目标、取走材料，或换成另一种可用的木板，提示都得跟着结算规则更新。只要提示和实际扣料对不上，我就先撤回提示。</p></div></div>
+<h2 id="case-head-05">一座桥，能不能改变我用路引的时机？</h2></header>
+<div class="d-copy"><p>假如从林场到矿口要绕路走 180 秒，我会把路引留到这一段。但要是昨天搭好的桥把这段路缩到 15 秒，今天我就会先传去林场。<strong>这样一来，昨天造的东西，今天还在影响我的决定。</strong></p>
+<p>这里还有个漏洞。要是一次就能做出一大把路引，谁还需要选？我用插件算了两笔账。下面的秒数都是假设，只比行程时间，没把煤炭用来做火把的价值算进去。</p></div></div><div class="river-costs"><section class="river-calc"><h3>只有一张，该用在哪一段？</h3><p>从营地走到林场要 45 秒，取了木头再去矿口。两地都画过，传送一次假设用 5 秒，途中不能补路引。出门前就知道第二段有没有桥。</p>
+ <div class="river-choices" hidden><b>第二段步行用时</b><div role="group" aria-label="第二段步行用时"><button type="button" data-seconds="15" aria-pressed="false">15 秒</button><button type="button" data-seconds="30" aria-pressed="false">30 秒</button><button type="button" data-seconds="45" aria-pressed="false">45 秒</button><button type="button" data-seconds="90" aria-pressed="false">90 秒</button><button type="button" data-seconds="180" aria-pressed="true">180 秒</button></div>
+ <div class="river-bars" aria-hidden="true"><div>传到林场<i></i><span></span></div><div>传到矿口<i></i><span></span></div></div>
+ <output aria-live="polite"></output></div>
+ <details open><summary>查看全部五组试算</summary><table><thead><tr><th scope="col">第二段步行用时</th><th scope="col">先用</th><th scope="col">后用</th></tr></thead><tbody><tr><th scope="row">15 秒</th><td>20 秒</td><td>50 秒</td></tr><tr><th scope="row">30 秒</th><td>35 秒</td><td>50 秒</td></tr><tr><th scope="row">45 秒</th><td>50 秒</td><td>50 秒</td></tr><tr><th scope="row">90 秒</th><td>95 秒</td><td>50 秒</td></tr><tr><th scope="row">180 秒</th><td>185 秒</td><td>50 秒</td></tr></tbody></table></details></section><section class="river-calc"><h3>用完再做一张，来得及吗？</h3><p>换一趟路。路引已经用完，去目的地走路要 45 秒，传送只要 5 秒。可我得先找材料、绕回工作台。补做一张的时间也得算进去。</p>
+ <div class="river-choices" hidden><b>额外制作用时</b><div role="group" aria-label="额外制作用时"><button type="button" data-seconds="0" aria-pressed="false">0 秒</button><button type="button" data-seconds="10" aria-pressed="true">10 秒</button><button type="button" data-seconds="40" aria-pressed="false">40 秒</button><button type="button" data-seconds="60" aria-pressed="false">60 秒</button><button type="button" data-seconds="90" aria-pressed="false">90 秒</button></div>
+ <div class="river-bars" aria-hidden="true"><div>先做再传<i></i><span></span></div><div>直接步行<i></i><span></span></div></div>
+ <output aria-live="polite"></output></div>
+ <details open><summary>查看全部五组试算</summary><table><thead><tr><th scope="col">额外制作用时</th><th scope="col">补一张再传</th><th scope="col">直接走</th></tr></thead><tbody><tr><th scope="row">0 秒</th><td>5 秒</td><td>45 秒</td></tr><tr><th scope="row">10 秒</th><td>15 秒</td><td>45 秒</td></tr><tr><th scope="row">40 秒</th><td>45 秒</td><td>45 秒</td></tr><tr><th scope="row">60 秒</th><td>65 秒</td><td>45 秒</td></tr><tr><th scope="row">90 秒</th><td>95 秒</td><td>45 秒</td></tr></tbody></table></details></section></div><p class="river-tail">如果玩家两段路都传，我会先看库存和补做的时间。只有路引确实不够用，玩家也知道哪段更远，“把它留到什么时候”才值得想。</p>
 </section>
 <section aria-labelledby="case-head-06" class="d-scene" id="case-06">
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小原型</p>
-<h2 id="case-head-06">让一次错误有机会被纠正</h2></header>
-<div class="d-copy"><p class="oak-status">计划 · 尚未制作真人试玩原型</p><p>我会保留工作台、可重置的背包、真实扣料和失败反馈，放两个等距补料点。为了看清第一次选择，我会把每趟限制为取一件。这个限制只用于试验。</p><p>从接到一批栅栏的任务开始，做到完成、放弃或明确卡住。补错后先让玩家自己读反馈，再还原背包试另一种补法。我会把这次纠错和首次选择分开记录。</p></div></div>
+<h2 id="case-head-06">先做一条河，让人能走回来</h2></header>
+<div class="d-copy"><p>第一版我只想做营地、船、林场、矿口和那条岔路。请人自由探索一次，允许他不做图。下次打开存档，先不提醒，看看他还记不记得那条路。再换一份备好图的存档，单独看他能不能预判花费、换条路走。</p>
+<p>开图只看上次存下的画面。真的出发时，再检查目的地。山顶和洞底可能在同一块地上，所以我会连高度一起记。要是洞口被堵住，就让人留在原地，保留路引，解释原因，还能改走导航。</p>
+<aside class="d-reference"><b>老存档怎么处理</b><p>提案建议保留旧物品、地点和原来的回家设置。老世界默认不开地图传送，想用再开。开发前还要定新世界的默认设置、材料用量和产量。</p></aside></div></div>
 </section>
-<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
-<div class="d-line st-intro"><header class="d-side"><p class="d-tag"><span>07</span>问题诊断与复验</p>
-<h2 id="case-head-07">换成栅栏门，这次该拿什么？</h2></header>
-<div class="d-copy"><p class="oak-status">配方已复测，还没请玩家试玩</p><p>我找了一道缺口刚好反过来的题。做橡木栅栏门，背包里有 <strong>1 块木板和 4 根木棍</strong>。再加一根棍，合成仍然失败。补一块板，做出 1 扇门，还剩 2 根棍。</p>
-<p>我会撤掉新增提示，让玩家第一次做这道题。若他还去拿木棍，我会先请他解释刚才看到了什么。没看见提示，我就试着挪位置。把“差 1”看成“有 1”，就只改措辞。能说对却找不到木板，就先查采集路线。</p><p>每轮只改一处，再找没见过题目的人复验。如果只在原题上有帮助，我会把提示当作临时辅助，继续验证玩家能否独立判断。</p></div></div>
-<section class="st-lesson st-oak" id="study-oak" data-study="oak" aria-labelledby="study-oak-title" hidden>
-<div class="st-heading"><div><small>历史配方  /  离线复测</small><h3 id="study-oak-title">同样补一件，换个目标会怎样？</h3></div><div role="group" aria-label="合成目标" class="st-switch"><button type="button" data-st-action="recipe" data-st-value="0" aria-pressed="false">橡木栅栏</button><button type="button" data-st-action="recipe" data-st-value="1" aria-pressed="true">橡木栅栏门</button></div></div>
-
-<div class="st-bag"><div class="st-stock">
-<div class="st-bundle"><b>木板</b><div data-st-parts="boards"></div><span data-st-slot="boards"></span></div>
-<div class="st-bundle"><b>木棍</b><div data-st-parts="rods"></div><span data-st-slot="rods"></span></div>
-<small>每次从原背包重算，黄色为补进的一件</small></div>
-<div class="st-goods"><span data-st-slot="start"></span><div role="group" aria-label="选择补进背包的一件材料" class="st-switch"><button type="button" data-st-action="resource" data-st-value="0" aria-pressed="false">补木板</button><button type="button" data-st-action="resource" data-st-value="1" aria-pressed="true">补木棍</button></div><b data-st-slot="product"></b></div></div>
-<div class="st-caption"><div data-st-result="" role="status" aria-atomic="true">补木棍还是缺木板。换一种补法，或者保留这次选择，切回栅栏看结果。</div><a href="#oak-records">看库存原表 ↓</a></div>
-</section>
-<details id="oak-records" class="d-source oak-archive"><summary>核对栅栏与栅栏门的 16 份库存结果</summary><p>我在同一改版后的历史构建中，每次还原库存，分别关闭和开启自动取料。每张配方测 8 份库存，两种取料方式的产量和余料逐项相同。下表中的“板”指橡木木板，“棍”指木棍。</p><div class="oak-tables"><table><caption>橡木栅栏</caption><thead><tr><th scope="col">起始库存</th><th scope="col">合成</th><th scope="col">剩余库存</th></tr></thead><tbody><tr><td>4 板 2 棍</td><td>4 段</td><td>2 板 0 棍</td></tr><tr><td>3 板 2 棍</td><td>4 段</td><td>1 板 0 棍</td></tr><tr><td>4 板 1 棍</td><td>缺料</td><td>4 板 1 棍</td></tr><tr><td>5 板 1 棍</td><td>缺料</td><td>5 板 1 棍</td></tr><tr><td>3 板 3 棍</td><td>4 段</td><td>1 板 1 棍</td></tr><tr><td>2 板 2 棍</td><td>4 段</td><td>0 板 0 棍</td></tr><tr><td>2 板 1 棍</td><td>缺料</td><td>2 板 1 棍</td></tr><tr><td>1 板 2 棍</td><td>缺料</td><td>1 板 2 棍</td></tr></tbody></table><table><caption>橡木栅栏门</caption><thead><tr><th scope="col">起始库存</th><th scope="col">合成</th><th scope="col">剩余库存</th></tr></thead><tbody><tr><td>2 板 4 棍</td><td>1 扇</td><td>0 板 2 棍</td></tr><tr><td>1 板 4 棍</td><td>缺料</td><td>1 板 4 棍</td></tr><tr><td>2 板 3 棍</td><td>1 扇</td><td>0 板 1 棍</td></tr><tr><td>3 板 3 棍</td><td>1 扇</td><td>1 板 1 棍</td></tr><tr><td>1 板 5 棍</td><td>缺料</td><td>1 板 5 棍</td></tr><tr><td>2 板 2 棍</td><td>1 扇</td><td>0 板 0 棍</td></tr><tr><td>2 板 1 棍</td><td>缺料</td><td>2 板 1 棍</td></tr><tr><td>1 板 2 棍</td><td>缺料</td><td>1 板 2 棍</td></tr></tbody></table></div></details>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07"><span class="d-anchor" id="study-oak" aria-hidden="true"></span><span class="d-anchor" id="study-oak-title" aria-hidden="true"></span><span class="d-anchor" id="oak-records" aria-hidden="true"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>问题诊断与复验</p>
+<h2 id="case-head-07">没再回来，我先改哪里？</h2></header>
+<div class="d-copy"><p>我会先问他还记不记得那个洞。下面是三种可能的回答，也是我会分开查的三个问题。</p>
+<div class="river-diagnosis">
+<details open><summary>“我都忘了上次走到哪了。”</summary><p>让他翻图，说说当时还想干什么。如果地点认得，任务却忘了，我会只改图上的备忘标记，换一个新洞口再试一次。</p></details>
+<details><summary>“我知道在哪，就是不想再划了。”</summary><p>先确认他能说对落点和花费。要是会用却嫌补做路引更远，我会给同样的传送去掉费用再比一次，看是距离挡住了他，还是制图和制作本身太麻烦。</p></details>
+<details><summary>“我拿完箱子就走了，还回去干吗？”</summary><p>让他在路程一样、还有岔路没探的地点再选一次。如果只有没做完的事情能让他回来，我会把精力放到地点内容上，暂停扩充传送规则。</p></details></div>
+<small class="river-disclaimer">以上是诊断假设，还没有访谈记录。</small></div></div>
 </section>
 <section aria-labelledby="case-head-08" class="d-scene" id="case-08">
 <div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>经验与边界</p>
-<h2 id="case-head-08">先找一对结算不同的背包</h2></header>
-<div class="d-copy"><p>下次改配方，我会先留一套旧备料，再找两包总数相同、结果却不同的材料。把它们摆在一起，我才知道哪条信息可能改变玩家的下一步。</p>
-<p>这个办法只回答“做一批够不够”。如果玩家想一口气围好院子，栅栏和门要共用库存，我就得重新算一次，多跑一趟到底值不值。</p></div></div><aside class="lab-note"><h3>怎么区分记住答案和学会判断？</h3><p>做完改版后，我用自己的策划插件复盘了离线结果。栅栏缺木棍，栅栏门缺木板。我想在第二题撤掉提示，看看玩家会不会跟着换一种补法。</p><a href="./design-decisions.html#archive">看这次复盘的完整记录 ↗</a></aside>
+<h2 id="case-head-08">我想省下熟路，留住探路</h2></header>
+<div class="d-copy"><p>下次设计一个能让人走捷径的功能，我会先问，省下这段路之后，玩家多做了哪件原本想做的事？</p>
+<p>如果只加标记，就有同样多的人回来继续探洞，我会停在导航这一步。如果传送确实有用，我还要看他们是否照样造船、修路、去没到过的地方。要是整片河湾最后只剩几个传送点，我就得重新想想，究竟哪一段路值得省。</p></div></div><aside class="lab-note"><h3>我怎么用插件推敲这个提案</h3><p>保留小地图、实地留图、先试消耗传送，是我给出的方向。路引规则、反例和试验条件来自我和 AI 的两轮评审。插件完成了四案对照和两组试算，最终参数仍待决定。</p><div class="lab-actions"><a class="lab-button" href="./design-decisions.html#archive">看八问评审记录 ↗</a><a href="/downloads/decision-example.txt?v=map02" download>下载地图提案与试算 ↓</a></div></aside>
 </section>
 <p class="d-links"><a href="/field.html#metaapp">回到实习经历 ↑</a><a href="/projects.html">继续看游戏作品 ↗</a><a href="./design-decisions.html">我的游戏设计思考流程 ↗</a></p></article></main><footer><div class="wrap footing"><a class="word" href="./index.html">DESIGN RIG</a><a href="./index.html">作品集总览 <span>→</span></a><a href="./resume.html">简历档案 ↗</a></div></footer><div class="rig-pending" role="status" aria-live="polite" hidden></div></body></html>
