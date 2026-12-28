@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183f37">
+<title>林泉冒险手记 · 林地接应</title>
+<link rel="stylesheet" href="./assets/atlas/linquan-play.css">
+<script defer src="./assets/atlas/linquan-play.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><small>林泉冒险手记　/　H5 简化战棋</small><h1 id="title">林地接应</h1></div>
+    <nav aria-label="切换战棋题">
+      <button data-level="0" aria-label="第一关 余盾">01</button>
+      <button data-level="1" aria-label="第二关 抢先一步">02</button>
+      <button data-level="2" aria-label="第三关 两面来袭">03</button>
+    </nav>
+  </header>
+  <div class="game">
+    <section class="field" aria-label="林地棋盘">
+      <div id="board">
+        <canvas width="504" height="360" aria-hidden="true"></canvas>
+        <div id="tiles" role="group" aria-label="点击箭头走一格，点击相邻林兽锤击"></div>
+      </div>
+      <div class="legend"><b>你是绿衣队长</b><span>走一格 1 AP · 邻格锤击 6 伤</span></div>
+    </section>
+    <section class="panel" aria-label="战术指令">
+      <div class="stats">
+        <div>队长 <b id="captain">30</b><meter id="hp1" aria-label="队长生命" max="30" value="30"></meter></div>
+        <div>同伴 <b id="ally">9</b><meter id="hp2" aria-label="同伴生命" max="18" value="9"></meter></div>
+        <div>行动点 <b><span id="ap">2</span> AP</b><div id="pips" aria-hidden="true"></div></div>
+      </div>
+      <div id="objective"></div>
+      <div id="actions">
+        <label><input type="checkbox" checked id="rule">装入接应条款</label>
+        <span id="cost">贴近同伴举盾，留 1 AP 分担 3 点伤害。</span>
+        <div class="commands">
+          <button id="guard">举盾 <small>1 AP</small></button>
+          <button id="strike">锤击 <small>1 AP</small></button>
+          <button id="end">结束回合</button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true" id="report">
+        <strong id="status"></strong><p id="hint"></p>
+      </div>
+      <div class="bottom">
+        <button id="restart">↺ 重来</button>
+        <button id="undo">撤销一步</button>
+        <button id="next" hidden>下一关 →</button>
+      </div>
+      <noscript>需要启用 JavaScript 才能操作棋盘。</noscript>
+    </section>
+  </div>
+  <footer>每题只打一个回合。接应与锤击取自原作，关卡、敌人配置和目标为本次试玩设计。条款在行动前可切换。</footer>
+</main>
+</body>
+</html>

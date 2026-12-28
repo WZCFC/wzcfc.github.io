@@ -1,36 +1,62 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2639bc"><title>设计意图与原理迁移｜DESIGN RIG</title>
 <link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
 <link rel="stylesheet" href="/assets/atlas/research-article.css">
 <script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<link rel="stylesheet" href="/assets/atlas/research-v3.css"/>
+<script defer src="/assets/atlas/research-v3.js"></script>
 </head>
-<body><a class="skip-article" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="location" href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<body class="rs-page"><a class="skip-article" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="location" href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
 <main id="main">
 <article>
 <header class="article-cover skill-cover"><div class="article-wrap">
 <a href="/systems.html#game-design-intent">← 返回设计意图与原理迁移</a>
-<h1>六级 · 设计意图建模、逆推与原理迁移</h1>
-<a class="download" href="./SKILL.md" download="game-design-intent-SKILL.md">下载 SKILL.md ↓</a>
+<h1><span class="rs-level">六级 <i>· </i></span>设计意图建模、逆推与原理迁移</h1>
+<a class="download" download="game-design-intent-SKILL.md" href="./SKILL.md">下载 SKILL.md ↓</a>
 </div></header>
-<div class="skill-text">
+<aside class="d-method"><p>我会先找一个能推翻自己解释的局面。对手能堵住我时，我还会只算方块的单价吗？</p><p class="d-links"><a href="/fangcun.html#case-04">相关案例 · 方寸棋间 ↗</a></p></aside>
+<div class="rs-study rs-intent" id="study" data-study="intent" role="group" aria-labelledby="study-title">
+<div class="rs-heading"><div><small>方寸棋间　/　固定落点，切换一条规则</small><h3 id="study-title">我堵这两格，到底图什么？</h3></div>
+<div class="rs-picks" role="group" aria-label="我堵这两格，到底图什么？"><button type="button" data-pick="0" aria-pressed="true" aria-controls="study-view-0">横放作参照</button><button type="button" data-pick="1" aria-pressed="false" aria-controls="study-view-1">改为回堵</button><button type="button" data-pick="2" aria-pressed="false" aria-controls="study-view-2">回堵，关返还</button></div></div>
+<div class="rs-views" aria-live="polite" aria-atomic="true">
+<div class="rs-frame" id="study-view-0" data-frame="0">
+<div class="rs-fallback">横放作参照</div>
+<div class="rs-board"><div><small>局部 · 按指定回应，双方各占 18 格</small><div class="rs-grid rs-across"><div class="rs-row"><b>蓝</b><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B rs-added"></i><i class="rs-tile rs-B rs-added"></i></div><div class="rs-row"><b>橙</b><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O rs-added"></i><i class="rs-tile rs-O rs-added"></i></div></div></div><div class="rs-meter"><small>横放后每方余额</small><b>4 点</b><span>5 − 2 ＋ 1</span></div></div>
+<div class="rs-answer"><strong>两人都能拿回 1 点。</strong><p>每人起手 5 点，各花 2 点。按图回应，双方都补齐整行，还能各买一块 4 点图形。</p></div>
+</div>
+<div class="rs-frame" id="study-view-1" data-frame="1">
+<div class="rs-fallback">改为回堵</div>
+<div class="rs-board"><div><small>局部 · 按指定回应，双方各占 18 格</small><div class="rs-grid rs-down"><div class="rs-row"><b>蓝</b><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B rs-added"></i><i class="rs-tile rs-O rs-added"></i></div><div class="rs-row"><b>橙</b><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-B rs-added"></i><i class="rs-tile rs-O rs-added"></i></div></div></div><div class="rs-meter"><small>竖放后每方余额</small><b>3 点</b><span>5 − 2</span></div></div>
+<div class="rs-answer"><strong>这一步既堵了路，也拦住了返还。</strong><p>蓝方竖放，橙方按图回堵。只看这一次落子，分不清玩家是看中了位置，还是想让对手买不起大块。</p></div>
+</div>
+<div class="rs-frame" id="study-view-2" data-frame="2">
+<div class="rs-fallback">回堵，关返还</div>
+<div class="rs-board"><div><small>局部 · 按指定回应，双方各占 18 格</small><div class="rs-grid rs-down-off"><div class="rs-row"><b>蓝</b><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B"></i><i class="rs-tile rs-B rs-added"></i><i class="rs-tile rs-O rs-added"></i></div><div class="rs-row"><b>橙</b><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-O"></i><i class="rs-tile rs-B rs-added"></i><i class="rs-tile rs-O rs-added"></i></div></div></div><div class="rs-meter"><small>横竖两路每方均剩</small><b>3 点</b><span>5 − 2</span></div></div>
+<div class="rs-answer"><strong>我只关掉返还，再给玩家一次选择。</strong><p>这是对照设想。横放和竖放现在都只剩 3 点。图上保留原走法便于比较，玩家会不会改选，还要换局面看并追问理由。</p></div>
+</div>
+</div></div>
+<div class="rs-manual"><nav aria-label="方法说明目录" class="rs-guide"><strong>方法说明</strong><a href="#study">回到图解 ↑</a><a href="#method-1">还原实际决策</a><a href="#method-2">对齐明确目标、规则效果和玩家结果</a><a href="#method-3">可选方法 · TMV</a><a href="#method-4">给竞争解释安排一次会分出结果的检验</a><a href="#method-5">判断原理能否迁移，再做最小对照</a><a href="#method-6">交付</a><a href="#method-7">图示与图表</a></nav><div class="skill-text">
 <p><strong>成稿格式。</strong> 用一张 Markdown 表或证据图对齐来源、已录事实、意图初判与待验观察。竞争解释同时写入同一对照。在成稿中实际给出图或表，哪怕只有两三行。正文解释图表能支持的取舍。</p>
 <p>写完整拆解案时，先交付「游戏概览与可比作品」，用一句话介绍品类和玩家目标，用短流程说明一次典型游玩，再用小表给出有依据的可比对象、共同点、关键差异及其与本案的关系，最后限定版本、样本与主问题。单局部或已有上下文的续拆只补会影响判断的背景。</p>
 <p>说明设计者在怎样的局面里倾向保住什么、愿付什么代价。可以从一项规则开始，也可以接着机制、系统联动和全局结构往下查。用原作的真实选择检验意图模型，用目标项目里的玩家选择检验原理能否迁移。</p>
-<h2>1. 还原实际决策</h2>
+<h2 id="method-1">1. 还原实际决策</h2>
 <p>写清作品、版本、团队或个人、分析的决策范围。个人归因以明确的负责范围和记录为依据。找引发改动的局面、当时实际考虑的选项、已知约束、最终选择和付出的代价。优先查原型、评审、改版与有意维持的规则。把实际考虑过的方案和分析时提出的反事实分开记录。</p>
 <p>有相关取舍时，核对同一优先级是否在不同决策里重复出现。只有单次决策时，先交付该决策的局部解释。模型的适用范围随记录覆盖的团队、时期和决策类型而定。</p>
-<h2>2. 对齐明确目标、规则效果和玩家结果</h2>
+<h2 id="method-2">2. 对齐明确目标、规则效果和玩家结果</h2>
 <ul>
 <li><strong>设计记录。</strong> 写清谁在何时说过什么，针对哪次决策。同期记录、后来的复盘和宣传表述按各自语境理解。主创已明确的目标直接记录。若仍有竞争解释，把问题落在尚有分歧的优先级、例外条件或实际效果上。</li>
 <li><strong>实际规则与变化。</strong> 对照版本和关键状态，说明实际改了什么、保住了什么、付出了什么。公式、源码和可复现结算支撑具体的规则结果。把多人反馈、实现成本、工期和技术要求中与决策有关的约束一并纳入。</li>
 <li><strong>玩家结果。</strong> 试玩、行为记录和自述分别核对玩家有没有读懂、是否改选、为何改选。要判断一项改动是否影响整体结果，优先找能隔离该变量的对照。</li>
 </ul>
 <p>让每项主要判断能对应到它的证据。同一访谈的摘引、截图和转载按同一来源。材料不足时，直接写「我的初判是……，依据是……，我会用……复核」。</p>
-<h2>可选方法 · TMV</h2>
+<h2 id="method-3">可选方法 · TMV</h2>
 <p>要从已还原的机制推回目标并安排验证时，用 <strong>TMV（Target、Mechanics、Verification）</strong>。用户明确要求 TMV 时，用三列表呈现。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -49,23 +75,23 @@
 </tbody>
 </table></div>
 <p>可以先从 M 还原规则，再提出 T，用 V 检查。用户同时要求 MDA 时，可用一张「T 目标｜M 规则｜D/A 行为与体验｜V 证据和验证」表，设计目标与观察到的体验分别标记。</p>
-<h2>3. 给竞争解释安排一次会分出结果的检验</h2>
+<h2 id="method-4">3. 给竞争解释安排一次会分出结果的检验</h2>
 <p>将意图判断写成「在某类处境和约束下，团队倾向保住 X，也愿为此接受 Y」。选一个真正可能改变结论的竞争解释。说明两种解释对哪项具体选择给出不同预期，尽量对齐成本、时点和可用方案。</p>
 <ul>
 <li><strong>要查团队优先保什么。</strong> 先写两种解释各自预测团队会选什么，再查未用于建模的一次独立决策。已经知道结局时，写为回看对照。遇到反例先查时点、团队和约束，再更新判断或收窄范围。</li>
 <li><strong>要查玩家会怎么选。</strong> 明确同一个局面里固定什么、单独改什么、在哪一步观察。涉及对手干预、资源门槛或状态继承时，先按当前规则核对对照两侧的关键动作与后果。记录什么结果支持体验假设，什么结果会促使改提示、改规则或停掉这条方案。</li>
 </ul>
 <p>两种解释对新材料预期一致时，写清它们共同支持的结论和下一项更有区分力的观察。更新时保留原判、新证据和改判理由。</p>
-<h2>4. 判断原理能否迁移，再做最小对照</h2>
+<h2 id="method-5">4. 判断原理能否迁移，再做最小对照</h2>
 <p>先把原理写成一条玩家决策链。「什么信息或约束 → 玩家在哪些选项之间权衡 → 选择带来的后果在哪一步兑现」。分出支撑这条链的必要条件、可以替换的实现，以及同时想保留的次要体验。逐项检查目标项目里的信息时点、决策周期、对手能否介入、后果是否保留和补救路径。</p>
 <p>条件齐全时，在目标项目用自己的规则实现同类取舍。缺少必要条件时，写清可以保住其中哪一层、哪一层要接受变化。如果可行的替代只能实现一部分目标，标成「部分迁移」，并把改变范围纳入验收。关键体验需要改动项目硬约束才能成立时，把该原理留作后续候选。</p>
 <p>选一个局面和两条真正可选的路线。先用相同条件核对规则结果，再让玩家选择，观察是否读懂、何时改选，以及能否解释理由。信息读不懂先调整呈现。信息清楚、路线可比仍始终选同一项时，检查优势是否压过其他考虑，重新评估迁移实现。分开记录拟定参数、规则试算和实际试玩。</p>
-<h2>交付</h2>
+<h2 id="method-6">交付</h2>
 <p>给一条有范围的意图判断，列直接依据和仍有分歧的优先级，并给一个能改判的核查。问原理迁移时，补源作条件、目标项目对应实现、保留与变化的决策、最小验收用例。</p>
 <p>整项目复现交给第七级 game-reproduction-planning。交接时提供优先保住的玩家取舍、对应来源和版本、必要条件、一个代表性局面、待核假设，以及移植时允许变化的范围。</p>
-<h2>图示与图表</h2>
+<h2 id="method-7">图示与图表</h2>
 <p>用「来源 → 已录事实 → 意图初判」证据图或两种解释的对照表。把已知规则、设计者表述、推断和改判观察落到各自对应的行。涉及系统、玩法或设计判断的段落应配能说明关系的图或表。一个简单表或流程足以表达时直接用它。图示表达同一组证据和判断，推演与待验证的连接标明状态。</p>
-</div></article>
+</div></div></article>
 </main>
 <footer class="article-end"><a href="/systems.html#game-design-intent">← 返回设计意图与原理迁移</a><a href="/systems.html#teardown-skills">全部拆解方法 ↑</a></footer>
 <div class="rig-pending" role="status" aria-live="polite" hidden></div>

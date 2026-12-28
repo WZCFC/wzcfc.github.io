@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101921">
+<meta name="robots" content="noindex,nofollow">
+<title>深井弹珠机 · 撞大运了｜H5 简化试玩</title>
+<link rel="stylesheet" href="./assets/atlas/luck-play.css">
+<script defer src="./assets/atlas/luck-play.js"></script>
+</head>
+<body>
+<main aria-labelledby="title">
+  <header>
+    <div><p class="edition">撞大运了　 /　 H5 简化挑战</p>
+      <h1 id="title">深井弹珠机</h1></div>
+    <button id="restart" title="重新开始">↻ 重开</button>
+  </header>
+  <section class="meters" aria-label="本局进度">
+    <div><span>已入账</span> <strong id="money">0</strong><small> / 180</small></div>
+    <div><span>待结算</span> <strong id="pending">0</strong></div>
+    <div><span>余球</span> <strong id="balls">5</strong></div>
+    <progress id="progress" value="0" max="180" aria-label="目标 180"></progress>
+  </section>
+  <div class="cabinet">
+    <canvas id="well" width="840" height="1120" aria-label="弹珠台，点按或拖动瞄准。两层倍率相加，撞红齿轮扣耐久。可用下方角度滑块和发射键操作。"></canvas>
+    <noscript>请启用 JavaScript 体验弹珠机。</noscript>
+  </div>
+  <section class="panel" aria-label="发球控制">
+    <p class="instructions">拖动瞄准，穿过两层倍率槽。<br>碰红齿轮损耗耐久，到底才入账。</p>
+    <div class="choice" role="group" aria-label="弹珠材质">
+      <button data-kind="steel" aria-pressed="true"><i></i><b>钢珠</b><span>价值 10 · 耐久 2</span></button>
+      <button data-kind="rubber" aria-pressed="false"><i></i><b>橡胶</b><span>价值 6 · 耐久 4</span></button>
+    </div>
+    <div class="status" role="status" aria-atomic="true" id="status">5 颗球冲 180，避开红齿轮。</div>
+    <div class="inputs">
+      <label class="aim">角度 <output for="angle" id="degrees">0°</output>
+        <input type="range" id="angle" min="-48" max="48" value="0" step="1" aria-label="发射角度">
+      </label>
+      <button id="fire">挥锤发射</button>
+    </div>
+    <p class="footnote">简化版限定 5 球，材质参数与台面为本次试玩配置。</p>
+  </section>
+</main>
+</body>
+</html>

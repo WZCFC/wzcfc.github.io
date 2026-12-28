@@ -1,0 +1,208 @@
+/* DESIGN RIG • small, self-contained decision diagrams in the case reader */
+.decision-body .d-scene .st-lesson {
+  --st-line: #ffffff5c;
+  --st-muted: #e0e9ff;
+  --st-accent:var(--rig-action);
+  --st-gap:clamp(18px,2.65vw,36px);
+  position:relative; isolation:isolate; box-sizing:border-box;
+  display:block; color:white; background:var(--rig-blue);
+  margin:clamp(22px,2.8vw,38px) 0 0; padding:var(--st-gap);
+  width:100%; max-width:100%; border:0; font:400 16px/1.7 var(--rig-sans);
+  scroll-margin-top:15px; text-align:left; letter-spacing:normal;
+}
+.decision-body .d-scene .st-lesson[hidden],.decision-body .st-lesson [hidden],
+.decision-body .st-riff:not([hidden]) + .riff-shot {display:none!important}
+.decision-body .st-lesson *, .decision-body .st-lesson *::after,.decision-body .st-lesson *::before {box-sizing:border-box;min-width:0}
+.decision-body .st-lesson .st-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin:0 0 24px}
+.decision-body .st-lesson .st-heading h3 {font:800 clamp(21px,2.05vw,29px)/1.4 var(--rig-sans);letter-spacing:-.035em;margin:4px 0 0;max-width:none;color:#fff;text-wrap:balance;padding:0;border:0}
+.decision-body .st-lesson small {display:block;font:500 14px/1.6 var(--rig-sans);color:var(--st-muted)}
+.decision-body .st-lesson .st-heading small {font-weight:650;color:var(--st-accent);letter-spacing:.04em;font-size:13px}
+.decision-body .st-lesson .st-switch {display:flex;align-items:stretch;justify-content:flex-start;gap:3px;max-width:100%;flex-wrap:wrap}
+.decision-body .st-lesson button {
+  appearance:none;position:relative;display:inline-flex;gap:6px;
+  flex:1 0 auto;justify-content:center;align-items:center;
+  cursor:pointer;border:1px solid var(--st-line);border-radius:0;margin:0;
+  background:transparent;box-shadow:none;padding:8px 16px;min-height:43px;
+  font:650 15px/1.45 var(--rig-sans);color:white;touch-action:manipulation;
+}
+.decision-body .st-lesson button:hover {border-color:white;background:#ffffff15}
+.decision-body .st-lesson button[aria-pressed=true] {background:var(--st-accent);color:var(--rig-ink);border-color:var(--st-accent)}
+.decision-body .st-lesson button:focus-visible,.decision-body .st-lesson a:focus-visible {outline:2px solid #fff;outline-offset:4px;z-index:2}
+.decision-body .st-lesson .st-button {flex:none}
+.decision-body .st-lesson .st-caption {border-top:1px solid var(--st-line);display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;margin:22px 0 0;padding:17px 0 0}
+.decision-body .st-caption [data-st-result] {color:white;font:450 clamp(15px,1.18vw,17px)/1.75 var(--rig-sans);max-width:52em;text-wrap:pretty}
+.decision-body .st-caption a {font:650 15px/1.6 var(--rig-sans);color:var(--st-accent);flex:none;text-decoration:none;white-space:nowrap}
+.decision-body .st-caption a:hover {text-decoration:underline;text-underline-offset:4px}
+.decision-body .st-lesson .st-frame {margin:0;position:relative;overflow:hidden;min-width:0;background:#122588}
+.decision-body .st-lesson .st-frame img {display:block;max-width:100%;width:100%;height:auto;max-height:none;margin:0;border-radius:0;box-shadow:none}
+.decision-body .st-lesson :is(.st-focus,.st-handoff,.st-strike,.st-ap-grid,.st-bag,.st-book) {display:grid;align-items:center;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:var(--st-gap)}
+.decision-body .st-lesson :is(.st-strike,.st-bag,.st-ap-grid,.st-book) {border-top:1px solid var(--st-line);padding-top:20px}
+@media(min-width:781px) {
+  .decision-body .d-scene .st-intro {grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:4vw}
+  .decision-body .d-scene .st-intro h2 {text-wrap:balance}
+}
+/* 48h teams */
+.decision-body .st-lesson .st-handoff {grid-template-columns:minmax(0,.94fr) minmax(0,1.1fr)}
+.decision-body .st-handoff .st-frame {height:clamp(220px,21vw,330px);background:repeating-linear-gradient(120deg,#2132ac 0 72px,#2236b9 72px 128px)}
+.decision-body .st-handoff .st-frame img {object-fit:contain;height:100%}
+.decision-body .st-lesson .st-chain {list-style:none;display:grid;margin:0;padding:0}
+.decision-body .st-lesson .st-chain li {position:relative;display:block;list-style:none;margin:0;padding:11px 0 11px 26px;background:transparent;border:0;border-bottom:1px solid var(--st-line)}
+.decision-body .st-lesson .st-chain li:last-child {border:0;padding-bottom:0}
+.decision-body .st-lesson .st-chain li:first-child {padding-top:0}
+.decision-body .st-chain li::before {content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border:2px solid var(--st-accent);border-radius:50%}
+.decision-body .st-chain li:first-child::before {top:7px}
+.decision-body .st-chain li:nth-child(2)::before {background:var(--st-accent)}
+.decision-body .st-chain span {display:block;color:var(--st-accent);font:650 14px/1.6 var(--rig-sans)}
+.decision-body .st-chain b {display:block;font:500 clamp(15px,1.17vw,17px)/1.65 var(--rig-sans);margin-top:3px;color:#fff}
+/* Relic comparison */
+.decision-body .st-diagram svg {display:block;width:100%;height:auto;overflow:visible}
+.decision-body .st-lesson .st-deltas {display:grid;gap:0;color:inherit;padding:0;margin:0}
+.decision-body .st-deltas div {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
+.decision-body .st-deltas div+div {border-top:1px solid var(--st-line)}
+.decision-body .st-lesson .st-deltas :is(dt,dd) {display:block;font:500 clamp(15px,1.4vw,19px)/1.5 var(--rig-sans);padding:0;margin:0;color:white}
+.decision-body .st-lesson .st-deltas dd {font-weight:750;color:var(--st-accent)}
+.st-ninja .st-hitline {transform-origin:275px 112px}
+.st-ninja .st-streak {transform-origin:54px 112px}
+.st-ninja[data-view="1"] .st-hitline {transform:scaleX(.46)}
+.st-ninja[data-view="1"] .st-push {transform:translateX(-55px)}
+.st-ninja[data-view="1"] .st-streak {transform:scaleX(2.2)}
+/* Contral */
+.decision-body .st-words-work {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:var(--st-gap);align-items:center}
+.decision-body .st-keys,.decision-body .st-word-slots {display:flex;gap:10px;align-items:center}
+.decision-body .st-lesson .st-keys button {display:flex;flex:none;font:700 35px/1 var(--rig-serif);width:72px;height:75px;transform:rotate(-3deg);background:var(--rig-paper);color:var(--rig-ink);margin:16px 0 6px}
+.decision-body .st-lesson .st-keys button+button {transform:rotate(3deg)}
+.decision-body .st-lesson .st-keys [aria-pressed=true] {transform:translateY(-6px);background:var(--st-accent)}
+.decision-body .st-lesson .st-keys [aria-pressed=true]::after {content:"✓";position:absolute;right:3px;top:3px;color:var(--rig-blue);font:700 14px/1 Arial,sans-serif}
+.decision-body .st-recipe {display:flex;align-items:center;flex-direction:column;gap:12px}
+.decision-body .st-word-slots span {display:grid;place-items:center;width:52px;height:53px;border:1px dashed var(--st-line);font:500 15px/1 var(--rig-sans);color:var(--st-muted)}
+.decision-body .st-word-slots .has-word {color:#fff;border:1px solid white;font:700 26px/1 var(--rig-serif)}
+.decision-body .st-word-card {display:grid;align-content:center;gap:15px;justify-items:center;text-align:center;min-height:150px;background:#172b9b;border:1px solid var(--st-line)}
+.decision-body .st-word-card b {font:800 clamp(21px,2.1vw,30px)/1.35 var(--rig-serif);color:var(--st-accent)}
+.decision-body .st-words.has-result .st-word-card {background:var(--st-accent);transform:rotate(1.8deg)}
+.decision-body .st-words.has-result .st-word-card :is(small,b) {color:var(--rig-ink)}
+/* Two routes, one destination */
+.decision-body .st-route {display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:0;padding:8px 0}
+.decision-body .st-route :is(.st-track,.st-endpoint) {display:grid;align-content:center;justify-items:center;gap:4px;padding:14px;line-height:1.4;min-height:82px;text-align:center}
+.decision-body .st-route b {font-size:clamp(16px,1.5vw,21px)}
+.decision-body .st-route span {font-size:14px}
+.decision-body .st-endpoint {border:1px solid #fff}
+.decision-body .st-route .st-branches {display:grid;gap:18px}
+.decision-body .st-route .st-track {position:relative;width:58%;justify-self:center;background:#172b9b;--route-line:#8a98dc}
+.decision-body .st-track::before,.decision-body .st-track::after {content:"";position:absolute;top:50%;width:36.2%;height:calc(50% + 10px);border:solid var(--route-line);border-width:2px 0 0 2px}
+.decision-body .st-track::before {right:100%}
+.decision-body .st-track::after {left:100%;border-width:2px 2px 0 0}
+.decision-body .st-track:nth-child(2)::before,.decision-body .st-track:nth-child(2)::after {top:auto;bottom:50%;transform:scaleY(-1)}
+.decision-body .st-lesson.st-record[data-view="0"] .st-track:first-child,.decision-body .st-lesson.st-record[data-view="1"] .st-track:last-child {color:var(--rig-ink);background:var(--st-accent);--route-line:var(--st-accent);z-index:1}
+/* Reading the same frame at two scales */
+.decision-body .st-lesson .st-focus {grid-template-columns:minmax(0,1.92fr) minmax(0,1fr)}
+.decision-body .st-lesson .st-mark {position:absolute;display:block;pointer-events:none;border:3px solid var(--st-accent);box-shadow:0 0 0 200vw #0006,0 0 0 2px #23317c}
+.decision-body .st-lesson .st-inset {display:grid;gap:6px;align-items:start}
+.decision-body .st-inset .st-zoom {display:block;background-repeat:no-repeat;justify-self:center;aspect-ratio:var(--crop-ratio);max-width:calc(158px * var(--crop-ratio));width:100%;outline:2px solid var(--st-accent);margin:0 auto 10px;background-color:#101622}
+.decision-body .st-inset .st-focus-key {font-size:14px;font-weight:700;color:var(--st-accent)}
+.decision-body .st-inset b {font-size:clamp(17px,1.5vw,21px);color:#fff;line-height:1.5}
+.decision-body .st-inset span:last-child {font-size:15px;line-height:1.6;color:var(--st-muted)}
+/* Inventory */
+.decision-body .st-lesson .st-bag {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.decision-body .st-stock,.decision-body .st-goods {display:grid;gap:15px}
+.decision-body .st-bundle {display:grid;grid-template-columns:3.1em 1fr 3em;align-items:center;gap:12px}
+.decision-body .st-bundle>div {display:flex;align-items:center;gap:8px;min-height:38px}
+.decision-body .st-bundle i {display:block;width:clamp(18px,3.1vw,44px);height:30px;border-radius:2px;background:repeating-linear-gradient(0deg,#efae6e 0 7px,#ba7846 7px 9px);border:2px solid #201d35;box-shadow:0 4px #8c552f;transform:skewY(-7deg)}
+.decision-body .st-bundle [data-st-parts=rods] i {width:11px;transform:rotate(23deg);margin:0 5px;height:36px;background:#e7b281;box-shadow:inset 3px 0 #ac6f3f}
+.decision-body .st-bundle i.st-extra-unit {outline:3px solid var(--st-accent);outline-offset:2px}
+.decision-body .st-bundle>span {font:650 16px/1.5 var(--rig-sans);white-space:nowrap}
+.decision-body .st-goods {justify-items:start;border-inline-start:1px solid var(--st-line);padding-left:var(--st-gap)}
+.decision-body .st-goods b {font:700 clamp(19px,1.8vw,25px)/1.3 var(--rig-sans)}
+.decision-body .st-oak.has-result .st-goods b {color:var(--st-accent)}
+/* Action points and team damage */
+.decision-body .st-lesson .st-ap-grid {grid-template-columns:1fr 1.08fr;align-items:start}
+.decision-body .st-ap-actions,.decision-body .st-health {display:grid;gap:15px}
+.decision-body .st-ap-actions strong {font-size:17px}
+.decision-body .st-ap-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.decision-body .st-ap-steps span {background:#fff;color:var(--rig-ink);font-weight:650;padding:6px;text-align:center;font-size:15px}
+.decision-body .st-vital {display:grid;grid-template-columns:2.6em 1fr 5.1em;gap:10px;align-items:center}
+.decision-body .st-vital div {background:#162987;height:16px}
+.decision-body .st-vital i {display:block;height:100%;background:var(--st-accent)}
+.decision-body .st-vital b {font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:white}
+.decision-body .st-vital>span {font-weight:650}
+.decision-body .st-health {align-self:center}
+/* Shot ledger */
+.decision-body .st-lesson .st-book {grid-template-columns:1.35fr 1fr}
+.decision-body .st-rail {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0 14px}
+.decision-body .st-rail div {display:grid;gap:5px;position:relative;justify-content:center;justify-items:center;padding:8px}
+.decision-body .st-rail div+div::before {content:"→";position:absolute;left:-.5em;top:40%;font-size:20px}
+.decision-body .st-rail b {font:750 clamp(23px,2.2vw,35px)/1.18 var(--rig-sans);color:var(--st-accent)}
+.decision-body .st-rail span {font:500 15px/1.55 var(--rig-sans)}
+.decision-body .st-goal {display:grid;gap:11px}
+.decision-body .st-goal strong {font-size:27px;line-height:1.1;color:var(--st-accent);font-weight:750}
+.decision-body .st-meter {position:relative;display:flex;background:#162987;height:16px}
+.decision-body .st-meter b {position:absolute;left:75%;top:-4px;width:2px;height:24px;background:#fff;box-shadow:0 0 0 1px #152376}
+.decision-body .st-meter i {width:25%;background:#8edbff}
+.decision-body .st-meter i+i {width:var(--added);background:var(--st-accent)}
+.decision-body .st-balls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.decision-body .st-lesson .st-balls button {display:grid;justify-items:center;padding:8px 4px;background:#172b9b;color:white;font-size:14px;border-color:#b9c7ff}
+.decision-body .st-lesson .st-balls button[aria-pressed=true] {border-color:var(--st-accent);background:#142275}
+.decision-body .st-balls i {display:block;height:29px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 22%,#ffdec4,#f3804f 42%,#b03931 85%);box-shadow:1px 3px 0 #122575}
+.decision-body .st-balls button[aria-pressed=true] i {background:radial-gradient(circle at 32% 22%,#fff,#b5d5e3 42%,#3c536c 86%)}
+@media (prefers-reduced-motion:no-preference) {
+  .st-lesson :is(.st-track,.st-word-card,.st-hitline,.st-push,.st-streak,button,.st-mark),.st-lesson .st-track::before,.st-lesson .st-track::after {transition:transform .22s ease,background-color .16s ease,color .15s ease,border-color .18s ease,left .24s ease,top .24s ease,height .24s ease,width .24s ease}
+  .st-lesson :is(.st-meter,.st-vital) i {transition:width .23s ease}
+}
+@media(max-width:790px) {
+ .decision-body .st-lesson :is(.st-focus,.st-handoff,.st-ap-grid,.st-bag,.st-book) {grid-template-columns:minmax(0,1fr)}
+ .decision-body .st-lesson .st-handoff {grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr)}
+ .decision-body .st-lesson .st-heading {margin-bottom:18px}
+ .decision-body .st-lesson .st-caption {display:grid;grid-template-columns:minmax(0,1fr);margin-top:16px;padding-top:13px}
+ .decision-body .st-lesson .st-caption a {justify-self:start}
+ .decision-body .st-lesson .st-inset {grid-template-columns:32% minmax(0,1fr);column-gap:16px;row-gap:3px;align-items:center}
+ .decision-body .st-inset .st-zoom {grid-row:1 / 4;margin:0}
+ .decision-body .st-goods {border:none;border-top:1px solid var(--st-line);padding:13px 0 0;gap:10px}
+ .decision-body .st-words-work {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .decision-body .st-words-work .st-word-card {grid-column:1/-1;min-height:85px;gap:5px}
+ .decision-body .st-lesson .st-button,.decision-body .st-lesson button {font-size:14px;padding:8px 12px}
+ .decision-body .st-bundle i {width:34px}
+}
+@media(max-width:600px) {
+ .decision-body .d-scene .st-lesson {--st-gap:16px;margin-top:18px}
+ .decision-body .st-lesson .st-handoff,.decision-body .st-lesson .st-strike {grid-template-columns:minmax(0,1fr)}
+ .decision-body .st-handoff .st-frame {height:170px}
+ .decision-body .st-lesson .st-switch {width:100%}
+ .decision-body .st-lesson .st-switch button {font-size:14px;padding:8px 9px}
+ .decision-body .st-lesson .st-heading h3 {font-size:20px}
+ .decision-body .st-lesson .st-heading small {font-size:12px}
+ .decision-body .st-lesson .st-deltas {grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+ .decision-body .st-deltas div {display:grid;gap:3px;justify-content:center;padding:5px}
+ .decision-body .st-deltas div+div {border-top:none;border-left:1px solid var(--st-line)}
+ .decision-body .st-lesson .st-deltas :is(dt,dd) {font-size:14px}
+ .decision-body .st-route {grid-template-columns:minmax(0,1fr);gap:22px}
+ .decision-body .st-route .st-branches {grid-template-columns:1fr 1fr;gap:14px}
+ .decision-body .st-route .st-track {width:100%;padding:8px 3px}
+ .decision-body .st-route .st-endpoint {flex-wrap:wrap;display:flex;justify-content:center;align-items:center;min-height:46px;gap:4px 12px;padding:8px}
+ .decision-body .st-track::before,.decision-body .st-track::after,.decision-body .st-track:nth-child(2)::before,.decision-body .st-track:nth-child(2)::after {
+   height:22px;left:50%;width:2px;top:auto;bottom:100%;border-width:0 0 0 2px;transform:none;
+ }
+ .decision-body .st-track::after,.decision-body .st-track:nth-child(2)::after {top:100%;bottom:auto}
+ .decision-body .st-words-work {gap:14px}
+ .decision-body .st-lesson .st-keys button {width:47px;height:49px;font-size:23px}
+ .decision-body .st-word-slots {gap:6px}
+ .decision-body .st-word-slots span {width:38px;height:40px}
+ .decision-body .st-lesson .st-inset {grid-template-columns:38% minmax(0,1fr);gap:3px 12px}
+ .decision-body .st-inset b {font-size:16px}
+ .decision-body .st-inset .st-focus-key,.decision-body .st-inset span:last-child {font-size:13px}
+ .decision-body .st-rail span {font-size:13px}
+ .decision-body .st-rail div {padding:6px 1px}
+ .decision-body .st-meter {height:13px}
+ .decision-body .st-meter b {height:21px}
+ .decision-body .st-bundle {gap:6px;grid-template-columns:2.6em 1fr 2.8em}
+ .decision-body .st-bundle [data-st-parts=rods] i {margin:0 3px;width:8px}
+ .decision-body .st-bundle i {width:24px;height:24px}
+ .decision-body .st-lesson .st-balls button {font-size:13px}
+ .decision-body .st-vital {gap:6px}
+}
+@media(max-width:370px) {
+ .decision-body .st-lesson .st-switch button {font-size:13px;padding-inline:6px}
+ .decision-body .st-lesson .st-ap-steps span {font-size:14px}
+ .decision-body .st-lesson .st-balls button {letter-spacing:-.03em;font-size:12px}
+ .decision-body .st-lesson small {font-size:13px}
+ .decision-body .st-lesson .st-button {white-space:nowrap;font-size:13px;padding-inline:9px}
+ .decision-body .st-jam .st-switch button {font-size:12px}
+}

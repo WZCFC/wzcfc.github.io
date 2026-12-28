@@ -1,0 +1,172 @@
+/* Movement follows the artwork already used by each DESIGN RIG section. */
+:root {--edition-ease:cubic-bezier(.18,.77,.21,1)}
+.cover:is(.cover-field,.cover-systems) .quiet {color:white}
+.cover:is(.cover-field,.cover-systems) .act:focus-visible {outline-color:white}
+.cover-field .cover-type h1 {font-size:clamp(42px,6.55vw,98px);white-space:nowrap}
+.cover:is(.cover-systems,.cover-field) .plate {pointer-events:auto}
+.plate-projects .project-sky {pointer-events:auto}
+.plate-field .smile-moon {position:relative}
+.page-field .body-copy .plain + .plain {margin-left:18px}
+.page-field .body-copy p + h3 {margin-top:25px}
+.page-field .grouped aside .eyebrow {color:var(--rig-blue);letter-spacing:.075em}
+.page-field .grouped aside h2 {font:700 clamp(23px,2.2vw,36px)/1.18 var(--rig-sans);letter-spacing:-.035em;text-wrap:balance}
+.page-field .body-copy h3 {text-wrap:pretty}
+.page-field .body-copy p {text-wrap:pretty}
+.recipe-audit {margin:22px 0;padding:15px 0 12px;border-block:1px solid var(--rig-rule);--kept:#273abc;--extra:#87a4ed;--gone:#565e56}
+.recipe-audit figcaption {display:flex;justify-content:space-between;align-items:center;font:650 15px/1.4 var(--rig-sans);color:var(--rig-ink)}
+.recipe-audit figcaption span {font:500 13px/1 var(--rig-sans);color:var(--rig-muted)}
+.recipe-strip {display:flex;gap:2px;height:25px;margin:14px 0 12px}
+.recipe-strip i {display:block;flex:var(--n);background:var(--segment);transform-origin:left center;mask:linear-gradient(90deg,black calc(100% - 1px),transparent 0) 0 0/calc(100% / var(--n)) 100%}
+.recipe-strip i:first-child,.recipe-key li:first-child {--segment:var(--kept)}
+.recipe-strip i:nth-child(2),.recipe-key li:nth-child(2) {--segment:var(--extra)}
+.recipe-strip i:last-child,.recipe-key li:last-child {--segment:var(--gone)}
+.recipe-key {display:flex;justify-content:space-between;list-style:none;gap:8px;padding:0;margin:0;color:var(--rig-muted);font:14px/1.5 var(--rig-sans)}
+.recipe-key li::before {display:inline-block;content:"";width:8px;height:8px;margin-right:6px;background:var(--segment)}
+.recipe-key b {margin-right:5px;color:var(--rig-ink);font-weight:700}
+.section-art {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none}
+.meteor-name {
+  position:absolute;bottom:16%;left:50%;z-index:1;translate:-50% 0;pointer-events:none;opacity:0;
+  background:#18201f;color:var(--rig-action);padding:6px 20px;white-space:nowrap;
+  font:650 clamp(13px,1.25vw,18px)/1.5 var(--rig-sans);clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);
+}
+.targeted .meteor-name {opacity:1}
+@media(max-width:880px) {
+  .cover-field .cover-type h1 {font-size:6.45vw}
+  .cover:is(.cover-systems,.cover-field) .hero-actions {gap:18px}
+  .cover:is(.cover-systems,.cover-field) .hero-actions .act {font-size:14px}
+  .cover:is(.cover-systems,.cover-field) .hero-actions .primary {padding-inline:13px}
+  .cover:is(.cover-systems,.cover-field) .deck {text-wrap:pretty}
+}
+@media(max-width:700px) {
+  .page-field .rail-inner,.page-systems .rail-inner {width:90%;justify-content:space-between;gap:0}
+  .page-field .rail-label,.page-systems .rail-label {display:none}
+}
+@media(max-width:620px) {
+  .cover-field .cover-type h1 {font-size:clamp(38px,11.7vw,63px)}
+  .cover:is(.cover-field,.cover-systems) .plate {height:clamp(202px,55vw,258px)}
+  .cover:is(.cover-field,.cover-systems) .deck br {display:block}
+  .cover:is(.cover-field,.cover-systems) .hero-actions {margin-top:14px}
+  .cover-field .smile-moon {width:min(76cqw,76cqh)}
+  .cover-systems .research-moon {width:min(58cqw,78cqh)}
+  .page-field .body-copy .plain + .plain {margin-left:10px}
+  .recipe-key {font-size:13px;gap:4px}
+  .recipe-key b {margin:0}
+  .recipe-key li::before {margin-right:4px}
+  .recipe-key li {display:block}
+  .recipe-key b::after {content:' ';display:block}
+  .recipe-audit figcaption {font-size:14px}
+  .recipe-strip {height:22px}
+}
+@media(max-width:359px) {
+  .cover:is(.cover-field,.cover-systems) .deck {font-size:14px}
+  .cover:is(.cover-field,.cover-systems) .deck br {display:none}
+  .cover:is(.cover-field,.cover-systems) .hero-actions {gap:12px}
+  .page-field .section-rail a,.page-systems .section-rail a {font-size:12px}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .section-art {display:block}
+  .plate.art-paused *, .plate.art-paused *::before, .plate.art-paused *::after {animation-play-state:paused!important}
+  .plate-projects .route-map {stroke:#bbcfff;stroke-width:1.1}
+  .route-map .join-line {stroke:#b9deff;stroke-opacity:.37}
+  .on-entry .route-map .join-line {animation:chart-route 1.14s .03s var(--edition-ease) backwards;stroke-dasharray:1}
+  @keyframes chart-route {from{stroke-dashoffset:1}}
+  .route-map :is(.target-ray,.target-arc) {opacity:0;stroke:var(--rig-action);stroke-width:2;transition:opacity .16s ease}
+  .targeted .route-map :is(.target-ray,.target-arc) {opacity:1}
+  .target-ray {stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .28s var(--edition-ease)}
+  .targeted .target-ray {stroke-dashoffset:0}
+  .target-arc {transform-box:fill-box;transform-origin:center}
+  .targeted .target-arc {animation:aim .55s var(--edition-ease)}
+  @keyframes aim {from{scale:1.6;rotate:-75deg}}
+  .meteor-name {transform:translateY(6px);transition:opacity .15s,transform .27s var(--edition-ease)}
+  .targeted .meteor-name {transform:none}
+  .project-sky .meteor::before {transition:scale .32s var(--edition-ease),filter .2s,rotate .4s var(--edition-ease)}
+  .project-sky .meteor:is(:hover,:focus-visible)::before {scale:1.28;rotate:21deg}
+  .on-entry .project-sky .meteor::before {animation:orbit-up .66s var(--beat) var(--edition-ease) backwards}
+  @keyframes orbit-up {from{opacity:.15;scale:.4;translate:0 13px;rotate:-95deg}70%{scale:1.16}}
+  .cube-moon picture {translate:calc(var(--lean,0) * 9px) calc(var(--rise,0) * 7px);transition:translate .48s var(--edition-ease)}
+  .plate-projects.art-hit picture {animation:piece-hit .64s var(--edition-ease)}
+  @keyframes piece-hit {40%{scale:1.055;rotate:2deg}}
+  .cube-moon::after {content:"";position:absolute;inset:-3%;border-radius:50%;background:conic-gradient(from 140deg,#efff83 0 9%,transparent 9% 35%,#d4eeff 35% 50%,transparent 50%);mask:radial-gradient(closest-side,transparent 98%,black 98.4% 99.5%,transparent 99.9%);rotate:calc(var(--lean,0) * -22deg);transition:rotate .54s var(--edition-ease)}
+  .plate-research .research-moon {rotate:calc(var(--lean,0) * 6deg);translate:0 calc(var(--rise,0) * 6px);transition:rotate .6s var(--edition-ease),translate .52s var(--edition-ease)}
+  .research-moon .section-art {stroke-width:1.3;stroke:#c1d7ff;transform:rotate(-17deg)}
+  .research-moon .survey-front {z-index:2}
+  .research-moon .survey-back {z-index:0}
+  .research-moon .trace {stroke-width:1.6;stroke-dasharray:1;stroke-opacity:.66}
+  .research-moon .pilot {fill:var(--rig-action);stroke:none;transform-origin:center;transform-box:fill-box}
+  .on-entry .research-moon .trace {animation:chart-route .86s .06s var(--edition-ease) backwards}
+  .on-entry .research-moon .survey-front .trace {animation-delay:.35s}
+  .research-moon .moon-surface {background:radial-gradient(ellipse at 32% 19%,#ffffa090,transparent 48%),var(--lime);overflow:hidden}
+  .research-moon .moon-surface::before {content:"";position:absolute;inset:-3%;background:repeating-radial-gradient(ellipse 45% 86% at center,transparent 0 9%,#324bb21c 9.1% 9.5%,transparent 9.6% 13%);rotate:-17deg;translate:calc(8px * var(--lean,0)) 0;transition:translate .4s}
+  .research-moon .scan-tail {stroke-width:4;stroke:#fff;stroke-dasharray:.11 .89;stroke-linecap:round;opacity:0}
+  .on-entry .survey-front .scan-tail {animation:probe 1.12s .3s ease-in-out}
+  .plate-research.art-hit .survey-front .scan-tail {animation:lens-hit .92s ease-in-out}
+  @keyframes probe {0%{stroke-dashoffset:.12;opacity:0}30%,75%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+  @keyframes lens-hit {0%{stroke-dashoffset:.12;opacity:0}30%,75%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}
+  .plate-research.art-hit .pilot {animation:spark-up .56s .22s var(--edition-ease)}
+  @keyframes spark-up {50%{scale:1.7;rotate:70deg}}
+  .on-entry .smile-moon {animation:stamp-down .73s var(--edition-ease) backwards}
+  @keyframes stamp-down {from{rotate:-22deg;scale:1.18;opacity:.15}43%{rotate:5deg;scale:.91}72%{rotate:-2deg;scale:1.04}}
+  .smile-moon img {transition:rotate .4s var(--edition-ease),translate .42s var(--edition-ease);rotate:calc(7deg * var(--lean,0));translate:calc(8px * var(--lean,0)) calc(6px * var(--rise,0))}
+  .smile-moon .scribble {stroke:#dceaff;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;opacity:.87}
+  .on-entry .smile-moon .scribble {animation:chart-route .86s .19s var(--edition-ease) backwards}
+  .sticker .ink-flash {fill:var(--rig-action)}
+  .sticker .ink-star {stroke:#fff;stroke-width:3.5;stroke-linejoin:round}
+  .on-entry .sticker .ink-flash,.on-entry .sticker .ink-star {animation:pop-ink .58s .24s var(--edition-ease) backwards}
+  .on-entry .sticker .ink-star {animation-delay:.41s}
+  @keyframes pop-ink {from{scale:.6;opacity:0}60%{scale:1.07;opacity:1}}
+  .sticker * {transform-origin:center;transform-box:fill-box}
+  .plate-field.art-hit .sticker {animation:sketch-hit .6s var(--edition-ease)}
+  @keyframes sketch-hit {35%{scale:1.08;rotate:-7deg}73%{rotate:2deg}}
+  .plate-field.art-hit .smile-moon img {animation:smirk .51s ease-out}
+  @keyframes smirk {26%{transform:rotate(7deg) scale(1.04,.94)}60%{transform:rotate(-4deg) scale(.97,1.02)}}
+  .recipe-audit.audit-drawn .recipe-strip {animation:tally .88s .02s var(--edition-ease) backwards}
+  @keyframes tally {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  /* Read the next line without moving the hit area or delaying navigation. */
+  .mast .main-nav a::after {transition:transform .24s var(--edition-ease)}
+  .mast .cv span,.rig-foot a span,.footing a span {transition:translate .23s var(--edition-ease)}
+  :is(.mast .cv,.rig-foot a,.footing a):is(:hover,:focus-visible) span {translate:3px -2px}
+  .section-rail .rig-tracked a:is(:hover,:focus-visible) {color:var(--rig-blue)}
+  .page-projects .row-main,.page-systems .research-step,.page-systems details.experience summary {position:relative;isolation:isolate}
+  .page-projects .row-main::before,.page-systems .research-step::before {
+    content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+    background:linear-gradient(90deg,#e6ebff,transparent);transform-origin:left;scale:0 1;transition:scale .34s var(--edition-ease)
+  }
+  .page-projects .row-main:is(:hover,:focus-visible)::before,.page-systems .research-step:is(:hover,:focus-visible)::before {scale:1}
+  :is(.row-main,.research-step)>h3,.row-main>i,.research-step>span {transition:translate .28s var(--edition-ease),color .22s}
+  :is(.row-main,.research-step):is(:hover,:focus-visible)>h3 {translate:6px 0;color:var(--rig-blue)}
+  .row-main:is(:hover,:focus-visible)>i,.research-step:is(:hover,:focus-visible)>span {translate:2px -3px;color:var(--rig-blue)}
+  .page-systems .eve-feature img,.page-systems .forge-case-link img {transition:scale .69s var(--edition-ease)}
+  .page-systems :is(.eve-feature,.forge-case-link):is(:hover,:focus-visible) img {scale:1.04}
+  .page-systems .eve-feature::after {
+    content:"";position:absolute;inset:0 0 0 55%;pointer-events:none;opacity:0;
+    background:linear-gradient(108deg,transparent 41%,#94e5ff60 49%,#efffffc7 50%,transparent 51%);transform:translateX(-65%)
+  }
+  .page-systems .eve-feature:is(:hover,:focus-visible)::after {animation:star-pass .82s ease-out}
+  @keyframes star-pass {25%{opacity:.85}to{opacity:0;transform:translateX(62%)}}
+  .page-systems details.experience>summary {transition:color .2s,background-color .22s}
+  .page-systems details.experience>summary:is(:hover,:focus-visible) {color:var(--rig-blue);background-color:#2639bc09}
+  .page-systems details.experience[open]>:not(summary),.on-entry :is(.cover-field,.cover-systems) h1 {animation:lift-copy .38s var(--edition-ease) backwards}
+  @keyframes lift-copy {from{opacity:.48;translate:0 7px}}
+  .page-field .grouped aside .eyebrow::after {content:"";display:block;width:36px;height:3px;background:var(--rig-blue);margin-top:10px;transform-origin:left;transition:scale .3s var(--edition-ease);scale:.48 1}
+  .page-field .grouped:is(:target,:hover,:focus-within) .eyebrow::after {scale:1.3 1}
+  .page-field .grouped .plain span {display:inline-block;transition:translate .27s var(--edition-ease)}
+  .page-field .grouped .plain:is(:hover,:focus-visible) span {translate:3px -3px}
+  .chapter-visual .chapter-proof img,.chapter-visual>img,.resume-moon {transition:scale .38s var(--edition-ease),rotate .46s var(--edition-ease)}
+  .chapter-visual .chapter-proof:is(:hover,:focus-within) img {scale:1.024}
+  .chapter-visual:hover>img,.resume-emblem:hover .resume-moon {rotate:-4deg;scale:1.035}
+  .rig-land .chapter-visual::after {animation:chord-draw .6s .04s var(--edition-ease) backwards}
+  @keyframes chord-draw {from{scale:.1 1;opacity:.1}}
+  .article-cover h1,#resume-main .chapter-copy h1 {animation:lift-copy .5s .025s var(--edition-ease) backwards}
+  .article-cover a {transition:color .18s,text-decoration-color .25s}
+  .article-cover .article-wrap>a:is(:hover,:focus-visible) {text-decoration-color:var(--rig-action)}
+  .article-cover,.resume-moon {isolation:isolate}
+  @supports (animation-timeline:scroll()) {
+    body:has(main .article-cover, #resume-main)::before {
+      content:"";position:fixed;z-index:6;inset:0 0 auto;pointer-events:none;height:3px;
+      background:linear-gradient(90deg,#3149f2,#7bbff9 90%,#ddea19);transform-origin:left;
+      animation:article-distance linear both;animation-timeline:scroll(root block)
+    }
+    @keyframes article-distance {from{scale:0 1}to{scale:1 1}}
+  }
+}
+@media print {.section-art,.meteor-name {display:none!important}}

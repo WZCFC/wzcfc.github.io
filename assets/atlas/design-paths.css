@@ -1,0 +1,87 @@
+/* The two catalogues share the same project order and reading actions. */
+:is(#highlights,#selected) [data-project] {min-width:0;display:flex;flex-direction:column}
+:is(#highlights,#selected) [data-project] .case-type {
+  display:flex;flex-wrap:wrap;gap:3px 13px;margin:16px 0 5px;align-items:baseline;min-height:0;
+  font:500 13px/1.55 var(--rig-sans);letter-spacing:0;color:var(--rig-muted)
+}
+:is(#highlights,#selected) .case-type strong {font-weight:700;color:var(--rig-blue);letter-spacing:.035em}
+:is(#highlights,#selected) [data-project] h3 {font:750 clamp(22px,1.88vw,28px)/1.4 var(--rig-sans);letter-spacing:-.025em}
+:is(#highlights,#selected) [data-project] h3 a {min-height:0}
+#selected [data-project] h4 {font:650 clamp(16px,1.25vw,19px)/1.65 var(--rig-sans);margin:10px 0 0;text-wrap:pretty}
+:is(#highlights,#selected) [data-project] .rig-choice {font:400 15px/1.8 var(--rig-sans);margin:6px 0 14px;color:#37423c;text-wrap:pretty}
+#selected [data-project] .role {font:500 13px/1.6 var(--rig-sans);margin:auto 0 12px;color:var(--rig-muted)}
+:is(#highlights,#selected) [data-project] .rowlinks {
+  display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px 10px;
+  border-top:1px solid var(--rig-rule);padding-top:12px;margin:0;min-height:0
+}
+#highlights .rig-pick .rowlinks {margin-top:auto}
+:is(#highlights,#selected) a[data-read] {font-weight:650;color:var(--rig-blue);font-size:15px;min-height:42px}
+:is(#highlights,#selected) a[data-read]:is(:focus-visible,:hover) {text-decoration:underline;text-underline-offset:4px}
+:is(#highlights,#selected) a[data-read][data-ready] {padding-inline:7px;background:var(--rig-action);color:var(--rig-ink)}
+#selected .rig-sources {display:flex;align-items:center;flex-wrap:wrap;gap:0 15px;margin-top:7px}
+#selected .rig-sources a {font-size:13px;color:var(--rig-muted);min-height:34px;font-weight:500}
+#selected .rig-sources a:hover {text-decoration:underline;text-underline-offset:4px}
+#selected [data-project] {scroll-margin-top:12px}
+.chapter-cover .rig-focus {display:inline-block;margin-left:15px;font:650 13px/1.55 var(--rig-sans);color:var(--rig-action);letter-spacing:.04em}
+.chapter-cover .rig-focus::before {content:"/";margin-right:14px;color:#acb9fa}
+.fangcun-page .chapter-actions {gap:6px 16px}
+.rig-jumps {display:none}
+.reading .rig-expand {margin:0}
+.reading .rig-reflection {display:inline-flex;align-items:center;min-height:42px;font:600 14px/1.55 var(--rig-sans);margin:-12px 0 10px}
+.reading .rig-chess-note + .rig-reflection {margin-bottom:0}
+.reading .rig-chess-note {
+  display:grid;max-width:1000px;gap:3px;margin:15px 0 20px;padding:11px 16px;background:#ecefe8;
+  font:450 15px/1.7 var(--rig-sans);border-left:3px solid var(--rig-blue);text-wrap:pretty
+}
+.reading .rig-chess-note strong {font-size:14px;font-weight:700;color:var(--rig-blue)}
+.reading .rig-chess-note[data-ready] {background:#edf2d0}
+.reading .rig-chess-note [data-score] {font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
+.reading .rig-related {padding:30px 0;border-bottom:1px solid var(--rig-rule)}
+.reading .rig-related h2 {font-size:clamp(22px,2vw,29px);margin-bottom:18px}
+.reading .rig-related>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,5vw,76px)}
+.reading .rig-related a {color:var(--rig-ink);display:block;border-top:2px solid var(--rig-blue);padding:14px 0 4px;text-decoration:none}
+.reading .rig-related a span {font:650 13px/1.6 var(--rig-sans);color:var(--rig-blue)}
+.reading .rig-related strong {display:flex;justify-content:space-between;font:650 clamp(17px,1.6vw,22px)/1.5 var(--rig-sans);gap:10px;margin-top:5px;text-wrap:pretty}
+.reading .rig-related a:is(:hover,:focus-visible) strong {color:var(--rig-blue)}
+.reading .rig-related i {font:550 21px/1.3 var(--rig-sans);align-self:center}
+@media(prefers-reduced-motion:no-preference) {
+ .reading .rig-related i {transition:translate .2s ease}
+ .reading .rig-related a:is(:hover,:focus-visible) i {translate:3px -3px}
+}
+@media(max-width:1080px) and (min-width:621px){
+ :is(#highlights,#selected) [data-project] .case-type {display:grid;gap:1px}
+ #selected .rig-sources {display:grid;gap:0;align-content:start;min-height:68px}
+ #selected [data-project] h4 {min-height:3.3em}
+ :is(#highlights,#selected) [data-project] .rig-try {width:auto;padding-inline:11px}
+}
+@media(max-width:820px) and (min-width:621px){
+ :is(#highlights,#selected) [data-project] .rowlinks {display:grid;grid-template-columns:1fr;gap:3px;padding-top:6px}
+ :is(#highlights,#selected) [data-project] .case-type {font-size:12px}
+ :is(#highlights,#selected) [data-project] .rig-choice {font-size:14px}
+}
+@media(max-width:700px){
+ .reading .rig-related>div {grid-template-columns:1fr;gap:18px}
+ .reading .rig-chess-note {font-size:14px;padding:10px 12px}
+}
+@media(max-width:620px) {
+ .rig-jumps {display:flex;gap:4px;justify-content:space-between;align-items:center;border-block:1px solid var(--rig-rule);margin:-6px 0 18px}
+ .rig-jumps a {display:inline-flex;align-items:center;gap:5px;min-height:43px;font:650 clamp(12px,3.6vw,15px)/1.4 var(--rig-sans)}
+ .rig-jumps span {font-size:.88em;color:var(--rig-blue)}
+ .rig-pick .screen-link {scroll-margin-top:8px}
+ .cover-index .hero-actions {gap:7px 17px}
+ .cover-index .hero-actions a.act {font-size:14px;gap:5px}
+ .cover-index .hero-actions a.primary {padding-inline:12px}
+ .fangcun-page .chapter-cover .chapter-actions {gap:0 14px}
+ .fangcun-page .chapter-actions a.rig-try {margin-right:30%;min-height:40px}
+ :is(#highlights,#selected) [data-project] .rig-choice {margin:6px 0 12px}
+ :is(#highlights,#selected) [data-project] .case-type {margin:12px 0 4px;font-size:12px}
+ :is(#highlights,#selected) [data-project] .rowlinks {padding-top:8px}
+ #selected .rig-sources {margin-top:4px}
+ #selected .rig-sources a {min-height:38px}
+}
+@media(max-width:365px) {
+ .cover-index .hero-actions {gap:6px 10px}
+ .cover-index .hero-actions a.act {font-size:13px}
+}
+@media print {.reading .rig-related {display:none}}
+@media(scripting:none) { .reading .rig-chess-note,.reading .nc-result {display:none} }

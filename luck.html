@@ -3,9 +3,12 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<script src="./assets/atlas/art-transition.js"></script>
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
+
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="noindex,nofollow" name="robots"/>
-<meta content="《撞大运了》v0.01：一楼肉鸽经营、二楼史莱姆增量弹珠。全栈制作项目介绍、实机画面与合集及独立试玩包下载。" name="description"/>
+<meta content="《撞大运了》设计案例。用两颗钢珠对照深井的收益与损毁，再看一楼的契约经营与二楼的长期成长。含五球简化 H5 试玩。" name="description"/>
 <title>撞大运了｜两种弹珠玩法 · DESIGN RIG</title>
 <script crossorigin="" src="/assets/modulepreload-polyfill-P2Xu9kJm.js" type="module"></script>
 <script crossorigin="" src="/assets/main-D6G2PHvr.js" type="module"></script>
@@ -16,39 +19,110 @@
 <style>@import url("/assets/main-vMvouqLi.css") layer(archive);
 @import url("/assets/project-case-CUCSfP1Y.css") layer(archive);
 @import url("./assets/luck-CFKfFYEQ.css") layer(archive);</style><link href="/assets/atlas/site.css?v=fa906cc0c37c" rel="stylesheet"/>
-<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/></head>
-<body class="module-body theme-green project-notebook project-case-page luck-page reading-page" data-case-study="true" data-page="luck">
+<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/><link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
+<script defer src="./assets/atlas/portfolio-motion.js"></script>
+<link rel="stylesheet" href="./assets/atlas/try.css"/>
+<script defer src="./assets/atlas/try.js"></script>
+<link rel="stylesheet" href="./assets/atlas/case-notes.css"/>
+<script defer src="./assets/atlas/navigation.js"></script>
+<script defer src="./assets/atlas/case-notes.js"></script>
+<link rel="stylesheet" href="./assets/atlas/design-paths.css"/>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/case-studies-v3.css"/>
+<script src="/assets/atlas/case-studies-v3.js" defer></script>
+</head>
+<body class="module-body theme-green project-notebook project-case-page luck-page reading-page" data-page="luck">
 <a class="rig-skip" href="#main">跳到主要内容</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
-<main class="chapter-main" id="main"><section class="chapter-cover"><div class="chapter-wrap"><div class="chapter-copy"><a class="chapter-parent" href="/projects.html">游戏作品</a><h1>撞大运了</h1><p>一楼经营四种机台，决定投入与撤离；二楼击碎史莱姆，解锁新球种与升级。</p><div class="chapter-actions"><a href="#downloads">下载试玩 ↓</a></div></div><div class="chapter-visual"><img alt="地下室经营实机" fetchpriority="high" src="/assets/luck-v001/basement.png"/></div></div></section><div class="module-main case-main luck-main reading">
-<article class="paper-sheet case-story luck-story" data-sheet="">
-<header class="luck-opening" data-intro="">
-
-<div class="luck-opening-grid">
-<div class="luck-opening-copy">
-<p class="luck-meta"><span>v0.01</span><span>全栈制作</span><span>Windows 合集</span></p>
-
-<p class="luck-lead">弹珠经营 × 增量闯关</p>
-
-<div class="luck-actions"><a class="luck-button luck-button-primary" href="#downloads">下载试玩 <span aria-hidden="true">↓</span></a><a class="luck-text-link" href="#floor-one">了解玩法 <span aria-hidden="true">↘</span></a></div>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<main class="chapter-main case-notes" id="main">
+<section class="chapter-cover">
+<div class="chapter-wrap">
+<div class="chapter-copy">
+<a class="chapter-parent" href="/projects.html#luck">游戏作品</a><span class="rig-focus">03　风险与收益</span>
+<h1>撞大运了</h1>
+<p>一颗钢珠已经攒到 60 点，离井口还差最后一排齿轮。我想让人一路盯着它，等它安全落地，才敢盘算这笔钱怎么花。</p>
+<p class="nc-byline">v0.01 · 全栈制作 · Windows 合集<br/>一楼是弹珠经营，二楼是增量闯关。网页可试玩一楼深井。</p>
+<div class="chapter-actions">
+<a aria-label="试玩撞大运了的简化 H5，深井弹珠机" class="rig-try" data-caption="撞大运了 · 深井弹珠机" data-game="luck" href="./luck-h5.html"><span aria-hidden="true" class="rig-triangle"></span>H5 试玩 · 深井弹珠机</a>
+<a data-recap-jump="" href="#case-03">看两颗球的账 ↓</a>
+<a href="#downloads">下载合集 ↓</a>
 </div>
-<figure class="luck-lobby luck-media">
-<button aria-label="放大合集楼层选择实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 合集入口实机：二楼史莱姆弹珠台、一楼撞大运了，可分别进入游玩" fetchpriority="high" height="711" src="./assets/luck-v001/lobby.png" width="1026"/></button>
-</figure>
 </div>
-</header>
-<nav aria-label="项目内容目录" class="luck-floor-nav"><a href="#floor-one"><span>1F</span> 撞大运了</a><a href="#floor-two"><span>2F</span> 史莱姆弹珠台</a><a href="#downloads">下载 <span aria-hidden="true">↓</span></a></nav>
-<section aria-labelledby="floor-one-title" class="luck-floor" data-block="" id="floor-one">
-<div class="luck-floor-heading"><span class="luck-floor-number">1F</span><h2 id="floor-one-title">撞大运了</h2><span class="luck-genre">肉鸽经营</span></div>
-<p class="luck-prose">用有限的弹珠在四种机台中赚取现金，完成每日契约，争取把收益带出本局。选择契约、机台与弹珠，搭配强化和遗物，在交款与再投资之间分配现金。你可以在撤离节点离场，也可以继续经营至第 30 天，或挑战深井终点通关。</p>
-<figure class="luck-runtime luck-media"><button aria-label="放大撞大运了地下室实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 新局地下室实机：契约锤位于中央，可进入深井弹珠机、推币机、老虎机和弹珠轮盘" height="1000" loading="lazy" src="./assets/luck-v001/basement.png" width="1735"/></button></figure>
-<div class="luck-playthrough">
-<h3>一批弹珠的完整结算过程</h3>
-<ol aria-label="深井弹珠机的操作与结算" class="luck-loop luck-loop-detailed"><li><strong>装填与瞄准</strong><p>选择材质、装入弹珠，调整发射角度后挥锤。发出后由物理碰撞推进，下一批再调整方案。</p></li><li><strong>碰撞与穿层</strong><p>命中槽位会累加倍率，继续向下的收益先暂存；伤害事件和陷阱会消耗弹珠耐久。</p></li><li><strong>出局与入账</strong><p>正常出局才把累积收益转成现金。若中途损毁，这颗球尚未结算的收益会丢失。</p></li></ol>
-<div class="luck-rule-example luck-example-visible"><h4>一颗钢珠的结算例子</h4><p>基础价值 10 ×（槽位倍率 2＋4）＝ 60</p><p>先经过 +2 槽时，20 只是待结收益；再经过 +4 并正常出局，才一次入账 60。继续下探能累积更多倍率，也要承受途中损毁的风险。</p></div>
+<div class="chapter-visual"><img alt="一楼地下室经营实机，四种机台环绕中央的契约锤" fetchpriority="high" src="/assets/luck-v001/basement.png"/></div>
 </div>
+</section>
+<nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav>
+<div class="module-main case-main luck-main reading">
+<article class="paper-sheet case-story luck-story decision-body" data-sheet=""><section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我想让谁玩</p>
+<h2 id="case-head-01">最后一排齿轮</h2></header>
+<div class="d-copy"><p>我想让喜欢看弹珠乱跳、也爱算赚了多少钱的人，在球脱手后还舍不得移开眼。刚过第二个倍率槽，眼看能赚 60，前面却横着一排红齿轮。</p><p>我担心球碎了，玩家只觉得运气差。下一次挥锤前，他得有机会找一条风险更小的路。</p></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>我的设计依据</p>
+<h2 id="case-head-02">推币台还能等下一颗</h2></header>
+<div class="d-copy"><p>同一层楼里，推币台会留下没推下去的钱币，下一颗还有机会把它们送进收集口。深井里的球一旦损毁，攒下的倍率就跟着清零。</p><p>如果每过一层就把钱付给玩家，过完最后一个倍率槽，再撞上齿轮也不会少赚一分。所以我把入账留到出井那一刻。有多少玩家愿意为这份紧张感反复玩，我还没有实测数据。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://store.steampowered.com/app/1296610/Peglin/?l=english">Peglin ↗</a></small><p>Steam 英文评测超过 1 万条。我拿击钉和弹珠构筑作参照。那里的碰撞算的是战斗伤害，我这里还要冒着收益清零的风险。玩家对这两种结果的接受程度可能不同。</p></aside></div></div>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03"><span class="d-anchor" id="floor-one-title"></span><span class="d-anchor" id="floor-one"></span>
+<div class="d-line st-intro"><header class="d-side"><p class="d-tag"><span>03</span>玩家如何选择</p>
+<h2 id="case-head-03">第二颗也到了 60，余额却没动</h2></header>
+<div class="d-copy"><p>我在 H5 新开一局，目标是五颗球赚够 180 点。我选钢珠，保持 0°，等第一颗结算再发第二颗。第一颗从正中出发，基础价值 10。先过加 2 的槽，再过加 4 的槽，倍率相加，待结金额从 20 变成 60。只有安全出井，我才有 60 点能花。</p><p>第二颗从左边出发，同样攒到 60，却在出井前撞碎了。前一颗赚的钱还在，第二颗一分也没挣到。我想让玩家在打第三颗前，把目光从高倍率槽挪到井口的齿轮上。</p></div></div>
+<section class="st-lesson st-well" id="study-well" data-study="well" aria-labelledby="study-well-title" hidden>
+<div class="st-heading"><div><small>五球挑战  /  目标 180 点</small><h3 id="study-well-title">前两颗都到过 60，第三颗选什么？</h3></div><div role="group" aria-label="查看每颗的结果" class="st-switch"><button type="button" data-st-action="shot" data-st-value="0" aria-pressed="false">第一颗</button><button type="button" data-st-action="shot" data-st-value="1" aria-pressed="true">第二颗</button><button type="button" data-st-action="shot" data-st-value="2" aria-pressed="false">余下三颗</button></div></div>
+
+<div class="st-book"><div class="st-shot-steps">
+<div class="st-rail"><div><span>上层 ＋2</span><b>20</b></div><div><span>下层 ＋4</span><b>60</b></div><div><span data-st-slot="exit"></span><b data-st-slot="cash"></b></div></div>
+<small data-st-slot="tip"></small></div>
+<div class="st-material" hidden><small>点选球种　/　每颗都按满倍率、安全出井试算上限</small>
+<div class="st-balls"><button type="button" data-st-action="ball" data-st-value="0"><i></i><span></span></button><button type="button" data-st-action="ball" data-st-value="1"><i></i><span></span></button><button type="button" data-st-action="ball" data-st-value="2"><i></i><span></span></button></div></div>
+<div class="st-goal"><small data-st-slot="status"></small>
+<div><strong data-st-slot="sum"></strong> / 180</div>
+<div class="st-meter"><i></i><i></i><b></b></div>
+<small data-st-slot="meter"></small></div></div>
+<div class="st-caption"><div data-st-result="" role="status" aria-atomic="true">只要球还在井里，待结的 60 点就有可能落空。</div><a href="#h5">去深井试一颗 ↓</a></div>
+</section>
+
+<details class="d-source st-extra"><summary>核对前两颗的流水和出井前的齿轮</summary><div class="d-media"><div class="nc-pair nc-well"><div><table class="nc-ledger">
+<caption>两颗钢珠的流水　·　每颗基础价值 10</caption>
+<thead><tr><th scope="col">经过的位置</th><th scope="col">第一颗</th><th scope="col">第二颗</th></tr></thead>
+<tbody>
+<tr><th scope="row">上层 ＋2</th><td>待结 20</td><td>待结 20</td></tr>
+<tr><th scope="row">下层 ＋4</th><td>待结 60</td><td>待结 60</td></tr>
+<tr><th scope="row">井口前</th><td>安全出井</td><td>途中损毁</td></tr>
+<tr><th scope="row">本球入账</th><td><strong>＋60</strong></td><td><strong>＋0</strong></td></tr>
+<tr><th scope="row">累计余额</th><td>60</td><td>60</td></tr>
+</tbody>
+</table><p class="d-caption">我用两颗 0° 钢珠说明结算。发射位置依次变化，这组画面不能单独证明角度的作用。</p></div><figure class="story-figure">
+<img alt="深井 H5 第一发瞄准局面。上层中央加二，下层中央加四，最后一排红齿轮位于入账口之前。" height="720" src="./assets/atlas/notes-well.png" width="541"/>
+<figcaption>H5 第一发　·　看下层 ＋4 和入账口之间的红齿轮。</figcaption>
+</figure></div></div>
+</details>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04"><span class="d-anchor" id="luck-check"></span><span class="d-anchor" id="verification"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样验证</p>
+<h2 id="case-head-04">不看明细，能说清这笔钱怎么没的吗？</h2></header>
+<div class="d-copy"><p>这两颗球的账能在网页上复现，但第一次玩的人能不能看懂，我还没验证。</p><p>下一轮我打算先让玩家自己打，记下发射位置、材质、角度、过槽、损毁和入账。第二颗结算后，问他注意到了哪个数字，现在能花多少钱。接着看他第三颗怎么瞄，下一局换个发射位置，看他会不会主动找齿轮。</p><aside class="d-probe"><b>下一轮我会单独看</b><p>原位重试时，我会固定发射点和球种，只换角度。如果落点没变，先查物理路径，再谈玩家有没有学会瞄准。</p></aside></div></div>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>我付出的代价</p>
+<h2 id="case-head-05">橡胶更耐撞，怎么还得用钢珠</h2></header>
+<div class="d-copy"><p>这局目标 180 点，两颗打完还差 120，只剩 3 颗。橡胶耐久 4，是钢珠的两倍，可基础价值只有 6。就算颗颗都拿满 6 倍，三颗顺利出井也只得 108。</p><p>这时至少得有一颗钢珠赚到钱。我会检查其他局面里换橡胶值不值。玩家换球要重估弹性，我每改一次钉位，也得重查不同角度的出路。</p></div></div>
+<details class="d-source"><summary>一楼经营 · 交契约和买强化怎样争同一笔钱？</summary><div class="d-original"><section aria-labelledby="luck-spend" data-block="" id="spend">
+<p class="nc-label">1F　/　地下室经营 · Windows 版</p>
+<h2 id="luck-spend">钱够交今天的契约了，还买强化吗？</h2>
+<div class="nc-pair">
+<div>
+<p>我让交款和强化共用一笔现金，这样每次入账都会改变接下来敢花多少钱。四台机器共用一份弹珠库存，在一台多试几发，留给其他机台的机会就少了。</p>
+<p><strong>按首日低杠杆契约算，假设现在正好有 180 现金。</strong>留着，今天的交款够了。先花 60 买第一次付费强化，手里只剩 120，还得拿余下的弹珠补回 60。强化能改初速、重力、弹性或基础价值，能否把这 60 赚回来，要看手里还有多少球、准备用在哪一台。</p>
+<p class="case-scope">这是下载版的算例。首日低杠杆给 40 颗橡胶、8 颗塑料和 1 颗随机宝石。H5 的五球挑战单独计分，分数不会带进这里。</p>
+</div>
+<figure class="luck-runtime luck-media"><button aria-label="放大撞大运了地下室实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 新局地下室实机：契约锤位于中央，可进入深井弹珠机、推币机、老虎机和弹珠轮盘" height="1000" loading="lazy" src="./assets/luck-v001/basement.png" width="1735"/></button><figcaption>1F 实机　·　中央是契约锤，四周是共用库存的机台。</figcaption></figure>
+</div>
+<details>
+<summary>同一份库存，为什么换台也会改变下一发的价值？</summary>
 <div class="luck-mechanics">
-<h3>同一份库存，四种结算方式。</h3>
 <div class="luck-info-grid luck-machine-grid">
 <article><h4>深井弹珠机</h4><p>选择材质与发射角度，让弹珠穿层累积倍率。材质同时影响基础价值、耐久和碰撞特性，需要兼顾收益与存活。</p></article>
 <article><h4>柏青哥＋推币机</h4><p>发球触发机关，把钱币、宝石推入收集口才换成现金。盘面会保留，前一次留下的物体会影响后续发球的局面。</p></article>
@@ -56,9 +130,10 @@
 <article><h4>弹珠轮盘</h4><p>选择材质与颜色，每轮投入一颗弹珠。押中红／蓝色为投入价值的 2 倍，金色为 8 倍；未命中则没有收益。</p></article>
 </div>
 </div>
-<p class="luck-decision-note"><strong>赚到现金后，还有一次分配。</strong>现金既要支付当日目标，也能购买升级。日末购物后进入次日时，余款每 10 现金换成 1 颗橡胶，零头保留；到了撤离节点，则可以支付半数余款，带走另一半。</p>
+<p>比如推币台上已经有钱币挤到边缘，上一发没拿到的回报，下一发还有机会推下来。深井里损毁的钢珠就没有这次机会了。</p>
+</details>
 <details class="luck-details luck-rules">
-<summary>查看构筑与结算规则</summary>
+<summary>查阅契约、强化、遗物和第 5 天起的撤离规则</summary>
 <div class="luck-details-body">
 <h3>契约与强化</h3>
 <p>每天先签订契约，领取弹珠，并确定当天需要交付的金额。首日低杠杆提供 40 颗橡胶、8 颗塑料与 1 颗随机宝石，应付目标为 180。更高杠杆提供更多补给，也要求更高的交款金额。</p>
@@ -72,20 +147,40 @@
 <p>带出的资金用于升级局外契约、口袋、背包和结算装置，再回到新一局的契约与经营循环。</p>
 </div>
 </details>
+</section></div></details>
 </section>
-<section aria-labelledby="floor-two-title" class="luck-floor luck-floor-slime" data-block="" id="floor-two">
-<div class="luck-floor-heading"><span class="luck-floor-number">2F</span><h2 id="floor-two-title">史莱姆弹珠台</h2><span class="luck-genre">增量弹珠</span></div>
-<p class="luck-prose">从一颗玻璃珠起步，击碎史莱姆赚金币，把收入换成更多弹珠、更高耐久和新球种，逐层挑战 Boss。弹珠用完后，带着已购升级再来一轮；遇到更高档的敌人，就去小游戏赚取奖券，解锁能继续推进的球。</p>
-<figure class="luck-runtime luck-media"><button aria-label="放大史莱姆弹珠台实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 史莱姆弹珠台实机：绿色机台内有史莱姆、斜面轨道与右侧发射拉杆" height="800" loading="lazy" src="./assets/luck-v001/slime-gameplay.png" width="1280"/></button></figure>
-<div class="luck-playthrough">
-<h3>先赚到金币，再把下一轮打得更远</h3>
-<ol aria-label="二楼的操作与升级" class="luck-loop luck-loop-detailed">
-<li><strong>蓄力发球</strong><p>按住空格蓄力，松开发射。开局没有挡板，先靠发射强度与台面碰撞命中史莱姆；玻璃珠初始只有 1 点耐久。</p></li>
-<li><strong>击杀与清层</strong><p>撞击史莱姆，击杀后才获得金币。清够本层要求的数量后向下推进，击败区域 Boss 后进入下一场景。</p></li>
-<li><strong>升级后再开一轮</strong><p>把金币投入弹珠数量、耐久或力道。弹珠用完后会重新开局，金币和已购升级保留；新的弹珠数值从下一轮生效。</p></li>
-</ol>
-<div class="luck-rule-example luck-example-visible"><h4>第一枚金币，换来第二次发射机会</h4><p>1 颗玻璃珠 → 赚到 1 金币 → 买一级弹珠袋 → 下一轮带 2 颗</p><p>新增的球在下一轮加入。数量升级增加尝试次数，耐久和力道则改变每颗球能打多久、打多疼。</p></div>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小试玩</p>
+<h2 id="case-head-06">一口井就够做第一轮测试</h2></header>
+<div class="d-copy"><p>初玩者在 H5 里能用两种球，从瞄准一直玩到五球结算。碰撞、耐久、待结和余额都保留，商店和其他机台先拿掉。下一轮我想加上原位重发，让玩家失败后只改角度再试一次。</p><p>如果他能预判哪条路危险，重试时也能有意避开，我再接回经营。五球挑战的 180 点和下载版首日低杠杆契约的 180 现金分开计算。</p></div></div>
+<div class="nc-trial" id="h5">
+<a aria-label="试玩撞大运了的简化 H5，深井弹珠机" class="rig-try" data-caption="撞大运了 · 深井弹珠机" data-game="luck" href="./luck-h5.html"><span aria-hidden="true" class="rig-triangle"></span>H5 试玩 · 深井弹珠机</a>
+<div><strong>先按两次「挥锤发射」，第三颗你会换什么？</strong>
+<p>这一局有 5 颗球，目标 180 点。等上一颗结算再发下一颗。H5 只保留选材、瞄准和出井结算，机台经营和二楼在下载版。</p></div>
+</div><p aria-live="polite" class="nc-result" data-takeaway="">发完一颗球再返回，这里会显示它的结算和你的余额。</p><a class="rig-reflection" data-reflection="" hidden="" href="#floor-one">把这颗球放回两次结算里看 ↑</a>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样改</p>
+<h2 id="case-head-07">碎球后，他丢了什么</h2></header>
+<div class="d-copy"><p>没看见齿轮，就加强危险区的轮廓。把待结也算进余额，就把两个数字分开，碎球时标出损失。没想到换角度，就给一次原位重发。如果早就看懂却怎么瞄都差不多，我先改钉位，再用同一批角度复测。</p></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会带走什么</p>
+<h2 id="case-head-08">损失能改变下一发吗</h2></header>
+<div class="d-copy"><p>待结和入账的区分我会保留。换机台或改了弹性，就重新对照逐层入账和出井入账。如果延迟结算只多了挫败，没让人改变下一发，我就试着保住一部分收益。</p></div></div>
+<details class="d-source"><summary>二楼的另一种反馈 · 从玻璃珠到第一次升级</summary><div class="d-original"><section aria-labelledby="floor-two-title" class="luck-floor luck-floor-slime" data-block="" id="floor-two">
+<p class="nc-label">2F　/　史莱姆弹珠台 · 合集与浏览器独立包</p>
+<h2 id="floor-two-title">二楼的第一枚金币，换来下一轮多发一球</h2>
+<div class="nc-pair nc-slime">
+<figure class="luck-runtime luck-media"><button aria-label="放大史莱姆弹珠台实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 史莱姆弹珠台实机：绿色机台内有史莱姆、斜面轨道与右侧发射拉杆" height="800" loading="lazy" src="./assets/luck-v001/slime-gameplay.png" width="1280"/></button><figcaption>2F 实机　·　按住空格蓄力，松开发射。起初还没有挡板。</figcaption></figure>
+<div>
+<p>一楼紧张在这笔钱能不能带走。二楼开场只有一颗玻璃珠，耐久也只有 1。如果打完就一切归零，第一次碰巧击碎史莱姆，也很难看见下一轮会有什么不同。</p>
+<p class="nc-coins"><strong>1 枚金币</strong><span>买一级弹珠袋</span><strong>下轮 2 颗球</strong></p>
+<p>所以击碎史莱姆赚到的金币、已经买下的升级，在普通重开后都留着。哪怕上一轮很短，这一轮也能亲手多发一次。之后再决定要增加发射次数、让一颗球多撞几下，还是攒奖券解锁更高档的球。</p>
 </div>
+</div>
+<details>
+<summary>继续往下打，什么时候加耐久，什么时候该换球种？</summary>
 <div class="luck-mechanics luck-slime-mechanics">
 <h3>卡住以后，先判断该补哪一种能力</h3>
 <div class="luck-info-grid luck-growth-grid">
@@ -102,6 +197,7 @@
 <p>解锁帮手后，游戏运行时可让帮手接管未在手动操作的小游戏，产出奖券。自动补充小游戏弹珠仍会消耗金币，主台收入因此还要负担补给。</p>
 </div>
 <p class="luck-decision-note"><strong>普通重开保留成长，转生换取永久成长。</strong>弹珠用完只结束这一轮，金币和已购升级保留。解锁转生后，可用本次成长到达的最深位置换取永久点数，同时重置当前金币、购买升级和小游戏进度，再用永久天赋开始新一轮推进。</p>
+</details>
 <details class="luck-details luck-rules">
 <summary>查看按键、升级生效与转生保留规则</summary>
 <div class="luck-details-body">
@@ -115,9 +211,15 @@
 <p>区域从草地、菜园延伸到史莱姆王城，并有夜间变体。普通开局、推进到新区域与主动转生是三个不同层次的进度变化。</p>
 </div>
 </details>
+</section></div></details>
 </section>
 <section aria-labelledby="downloads-title" class="luck-downloads" data-block="" id="downloads">
-<h2 id="downloads-title">下载试玩</h2>
+<div class="nc-pair nc-download">
+<div><p class="nc-label">v0.01　/　下载试玩</p>
+<h2 id="downloads-title">从大楼入口选一层</h2>
+<p>想试试交款和强化怎么取舍，去一楼。想体验从一颗球慢慢打到整张台面，去二楼。完整合集保留楼层入口，也可以只下载其中一款。</p></div>
+<figure class="luck-lobby luck-media">
+<button aria-label="放大合集楼层选择实机画面" class="case-image-button" data-case-enlarge="" type="button"><img alt="v0.01 合集入口实机：二楼史莱姆弹珠台、一楼撞大运了，可分别进入游玩" height="711" loading="lazy" src="./assets/luck-v001/lobby.png" width="1026"/></button><figcaption>v0.01 合集入口　·　两层可分别进入，点击图片可放大。</figcaption></figure></div>
 <div class="luck-download-grid">
 <article class="luck-download-card is-full"><h3>完整合集 <span class="luck-recommended">推荐</span></h3><p>两款游戏＋楼层选择器</p><p class="luck-download-meta">Windows · ZIP · 125.5 MiB</p><a class="luck-button luck-button-primary" download="撞大运了_v0.01_完整合集.zip" href="https://github.com/WZCFC/wzcfc.github.io/releases/download/luck-v0.01/luck-v0.01-full.zip">下载合集 <span aria-hidden="true">↓</span></a></article>
 <article class="luck-download-card"><h3>撞大运了</h3><p>一楼 · 肉鸽经营</p><p class="luck-download-meta">Windows · ZIP · 62.4 MiB</p><a class="luck-button" download="撞大运了_v0.01_Windows独立包.zip" href="https://github.com/WZCFC/wzcfc.github.io/releases/download/luck-v0.01/luck-v0.01-windows.zip">下载独立包 <span aria-hidden="true">↓</span></a></article>
@@ -125,10 +227,18 @@
 </div>
 <p class="luck-download-meta">备用下载 · <a href="https://design-rig-preview-nov23.pages.dev/downloads/luck-v001/luck-v0.01-full.zip">完整合集</a> / <a href="https://design-rig-preview-nov23.pages.dev/downloads/luck-v001/luck-v0.01-windows.zip">Windows 独立包</a></p>
 <details class="luck-details luck-launch-help"><summary>下载与启动说明</summary><div class="luck-details-body"><h3>完整合集</h3><p>完整解压 ZIP，打开其中的“撞大运了”文件夹，双击 <code>撞大运了.exe</code>，再从大楼入口选择游戏。关闭游戏窗口后可回到大楼。二楼请使用 Edge 或 Chrome 游玩。</p><h3>独立包</h3><p>《撞大运了》解压后双击 <code>撞大运了.exe</code>；《史莱姆弹珠台》解压后请保留整套文件，用 Edge 或 Chrome 打开 <code>史莱姆弹珠台.html</code>。</p><p>《史莱姆弹珠台》的进度保存在当前浏览器中。更换浏览器或移动文件夹后，请先确认原进度是否仍可读取。</p></div></details>
-</section>
-<footer class="luck-end"><a class="luck-text-link" href="./projects.html#luck">← 返回项目实验室</a></footer>
-</article>
-</div></main>
-
+</section><nav aria-label="阅读其他代表案例" class="rig-related">
+<h2>换个设计问题</h2>
+<div>
+<a href="./fangcun.html"><span>博弈规则　/　方寸棋间</span><strong>同一块棋，横放和竖放差在哪？<i aria-hidden="true">↗</i></strong></a>
+<a href="./linquan.html"><span>规则共创　/　林泉冒险手记</span><strong>替同伴挡一击，谁来定条件？<i aria-hidden="true">↗</i></strong></a>
+</div>
+</nav><nav aria-label="作品集导航" class="case-next">
+<a href="./index.html#highlights">← 首页代表案例</a>
+<a href="./projects.html#luck">全部游戏作品 ↗</a>
+<a href="./resume.html">查看简历 ↗</a>
+</nav></article>
+</div>
+</main>
 <footer class="rig-foot"><div><a href="/">DESIGN RIG</a><a href="/projects.html">游戏作品</a><a href="/resume.html">简历档案 ↗</a></div></footer><div aria-live="polite" class="rig-pending" hidden="" role="status"></div></body>
 </html>

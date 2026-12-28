@@ -2,27 +2,106 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ForgeTax 游戏设计拆解｜DESIGN RIG</title>
 <link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
 <link rel="stylesheet" href="/assets/atlas/research-article.css">
 <link rel="stylesheet" href="/assets/atlas/forgetax.css?v=official-cover-flow">
 <script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<script defer src="/assets/atlas/navigation.js"></script>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/research-v3.css"/>
+<script defer src="/assets/atlas/research-v3.js"></script>
 </head>
-<body class="forge-case-page">
+<body class="rs-page forge-case-page">
 <a href="#report-top" class="skip-article">跳到正文</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="page" href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="page" href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
 <main>
-<article class="forge-report" id="report-top"><header class="article-cover forge-report-cover">
-<div class="forge-intro"><a class="forge-back" href="/systems.html#forgetax-case">← 返回研究</a><h1>ForgeTax 游戏设计拆解</h1><p class="forge-disclosure">本文由 Codex 复用我总结的 Skill 和「游戏设计拆解」插件管线后，以 one-shot 方式生成。</p><h2>今天的贡品已经够了，我还敲不敲？</h2><p><strong>作者与平台</strong> GraveYardDev · Steam<br/>
+<article class="d-forge forge-report" id="report-top"><header class="article-cover forge-report-cover">
+<div class="forge-intro"><a class="forge-back" href="/systems.html#forgetax-case">← 返回研究</a><h1>ForgeTax 游戏设计拆解</h1><p class="forge-disclosure">研究对象由 GraveYardDev 开发。我整理了拆解方法，Codex 用这套方法生成了下方原始分析。这里是我用来复核它的一组问题。</p><h2>今天的贡品已经够了，我还敲不敲？</h2><p><strong>作者与平台</strong> GraveYardDev · Steam<br/>
 <strong>分析版本</strong> 2026 年 11 月的 24 天契约，结合 11 月 17 日平衡与战斗更新<br/>
 <strong>阅读对象</strong> 没玩过 ForgeTax 的读者、玩法与系统策划<br/>
-<strong>证据口径</strong> 官方规则与开发日志、Steam 官方实机预告逐帧观察、明确标注的假设模型。本文含最后一天的屠龙玩法剧透。</p></div>
+<strong>证据口径</strong> 官方规则与开发日志、Steam 官方实机预告逐帧观察、明确标注的假设模型。本文含最后一天的屠龙玩法剧透。</p><a class="rs-jump" href="#study">切换贡品缺口 ↓</a></div>
 <figure class="forge-key-art">
-  <img src="official-cover.webp" width="460" height="215" alt="ForgeTax 官方封面：长剑放在贡台上，铁栏后露出龙的红眼。">
-  <figcaption>GraveYardDev · <a href="https://store.steampowered.com/app/5245810/ForgeTax/">Steam 官方商店图</a></figcaption>
+<img alt="ForgeTax 官方封面：长剑放在贡台上，铁栏后露出龙的红眼。" height="215" src="official-cover.webp" width="460"/>
+<figcaption>GraveYardDev · <a href="https://store.steampowered.com/app/5245810/ForgeTax/">Steam 官方商店图</a></figcaption>
 </figure>
-</header>
+</header><nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav><div class="decision-body d-independent"><section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我关注的玩家</p>
+<h2 id="case-head-01">手里的剑已经够了，我还敲吗？</h2></header>
+<div class="d-copy"><p>我想弄清愿意冒险、又喜欢规划库存的玩家，会在什么时候主动停手。交贡还差一点时，我盼着剑涨价。手里的剑已经够交了，我反而担心它碎掉后，还得拿原本想换遗物的剑来补。</p></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>我的分析依据</p>
+<h2 id="case-head-02">我为什么盯着停手的那一刻</h2></header>
+<div class="d-copy"><p>从 11 月版规则看，剑既可以交贡，也能用于遗物和后续挑战。涨价不一定抵得过失去一把可用剑的风险。这里我用的是对原作的分析，无法据此还原作者的动机。</p><p>商店评价只能说明有人玩过这款游戏，不能告诉我这些人是不是正为交贡和留剑的冲突而来。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://store.steampowered.com/app/5245810/ForgeTax/">ForgeTax ↗</a></small><p>Steam 英文评测超过 240 条。我打算从这批评论里找提到交贡或囤剑的具体情境。不过发言者有自选偏差，无法据此推算所有玩家的停手理由。</p></aside></div></div>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>03</span>我的对照算例</p>
+<h2 id="case-head-03">先固定这把剑，只改还差多少</h2></header>
+<div class="d-copy"><p>我用一组虚构概率做对照。这把剑值 100，再敲一下，五成涨到 180，三成不变，两成碎掉。假设只剩这一次机会，手里也没有别的剑能补缺口。</p><p>还差 90 时，停手就够。再敲，交得上的机会反而降到八成。还差 130 时，停手一定不够，再敲才有五成机会。下一天能留多少剑，还得另算。</p></div></div>
+
+<div class="rs-study rs-forge" id="study" data-study="forge" role="group" aria-labelledby="study-title">
+<div class="rs-heading"><div><small>假设试算　/　非实机掉率</small><h3 id="study-title">同样值 100 G，只改贡品缺口</h3></div>
+<div class="rs-picks" role="group" aria-label="同样值 100 G，只改贡品缺口"><button type="button" data-pick="0" aria-pressed="true" aria-controls="study-view-0">还差 90 G</button><button type="button" data-pick="1" aria-pressed="false" aria-controls="study-view-1">还差 130 G</button></div></div>
+<div class="rs-views" aria-live="polite" aria-atomic="true">
+<div class="rs-frame" id="study-view-0" data-frame="0">
+<div class="rs-fallback">还差 90 G</div>
+<div class="rs-chart"><div><small>交得上贡品的机会</small><div class="rs-rate"><span>现在停手</span><div><i style="--fill:100%"></i></div><b>100%</b></div><div class="rs-rate"><span>再敲一锤</span><div><i style="--fill:80%"></i></div><b>80%</b></div></div><div><small>再敲一次的三种结果 · 黄色够交</small><div class="rs-chips"><span class="covered" style="--share:5"><b>180 G</b><small>50%</small></span><span class="covered" style="--share:3"><b>100 G</b><small>30%</small></span><span class="missed" style="--share:2"><b>0 G</b><small>20%</small></span></div></div></div>
+<div class="rs-answer"><strong>我现在就能交。再敲，反而有两成可能交不齐。</strong><p>涨到 180 G 和保持 100 G 都够交。碎掉的两成，是这一锤新增的风险。</p></div>
+</div>
+<div class="rs-frame" id="study-view-1" data-frame="1">
+<div class="rs-fallback">还差 130 G</div>
+<div class="rs-chart"><div><small>交得上贡品的机会</small><div class="rs-rate"><span>现在停手</span><div><i style="--fill:0%"></i></div><b>0%</b></div><div class="rs-rate"><span>再敲一锤</span><div><i style="--fill:50%"></i></div><b>50%</b></div></div><div><small>再敲一次的三种结果 · 黄色够交</small><div class="rs-chips"><span class="covered" style="--share:5"><b>180 G</b><small>50%</small></span><span class="missed" style="--share:3"><b>100 G</b><small>30%</small></span><span class="missed" style="--share:2"><b>0 G</b><small>20%</small></span></div></div></div>
+<div class="rs-answer"><strong>我现在交不了。再敲，还有一半机会。</strong><p>缺口变大后，维持 100 G 也不够用了。只有涨到 180 G 的那一半结果能过关。</p></div>
+</div>
+</div></div>
+<details class="d-source rs-data"><summary>并排核对两种贡额的原图</summary><div class="d-media"><figure aria-labelledby="forge-chart-title" class="forge-chart" id="tribute-odds">
+<h3 id="forge-chart-title">纸面算例 · 同一把剑，两种贡额</h3>
+<div class="forge-chart-scales">
+<div>
+<strong>还差 90 G · 现在的剑已经够用</strong>
+<div class="forge-bar" style="--rate:100%"><span>停手交贡</span><b>100%</b></div>
+<div class="forge-bar is-risk" style="--rate:80%"><span>再敲一锤</span><b>80%</b></div>
+</div>
+<div>
+<strong>还差 130 G · 现在的剑交不够</strong>
+<div class="forge-bar" style="--rate:0%"><span>停手交贡</span><b>0%</b></div>
+<div class="forge-bar is-risk" style="--rate:50%"><span>再敲一锤</span><b>50%</b></div>
+</div>
+</div>
+<figcaption>按这组假设，一把 100 G 的剑交 90 G 已经够了，再敲有两成可能交不齐。要交 130 G，再敲才有一半机会凑够。</figcaption>
+</figure></div></details>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样检验</p>
+<h2 id="case-head-04">怎样排除单纯喜欢冒险？</h2></header>
+<div class="d-copy"><p>原分析里有规则和可计算的例子，还没有玩家行为样本。我打算固定结果概率，交叉更换贡额和可用库存。记录缺口是否显示、玩家第一眼看哪里、选敲还是停、交贡结果和第二天的库存。</p><p>接着问他们刚才哪把剑原本打算留给谁，再换一组价格。只有玩家能自己指出什么时候该停，并随缺口改变动作，才算支持这个解释。</p></div></div>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>我看到的代价</p>
+<h2 id="case-head-05">多看一眼贡台，值得吗？</h2></header>
+<div class="d-copy"><p>要是备用剑总够补缺口，玩家只盯着涨价机会就行。反过来，碎一次就必输，安全停手又可能变成唯一合理的动作。我要找的，是同一个玩家会因为库存不同而改主意的范围。</p></div></div>
+</section>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>纸面试验设想</p>
+<h2 id="case-head-06">用两张贡额卡就能先试</h2></header>
+<div class="d-copy"><p>我准备给熟悉概率游戏和第一次接触的人各发一把纸面剑。抽一张贡额卡，先选交贡还是继续，再揭结果。下一轮交换贡额，允许重试。这里只保留一锤、结算和留剑，先不做完整的 24 天。</p><p>等玩家能主动说清前后两次为什么选得不同，再接入遗物和跨日库存。这个纸面试验还没有实施。</p></div></div>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样排查</p>
+<h2 id="case-head-07">他没算清，还是根本不需要算？</h2></header>
+<div class="d-copy"><p>玩家没看见缺口，我就在测试稿里把差额移近剑价。要是把期望价值当成达标机会，就先让他指出哪些结果交得上。都看懂了却始终不改选，再拿掉一把备用剑复验。</p></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会怎样迁移</p>
+<h2 id="case-head-08">先找能让结论反转的条件</h2></header>
+<div class="d-copy"><p>以后拆解概率机制，我会先问玩家此刻必须越过哪条线，再去算平均收益。这个例子只谈最后一次机会，放回多次锻造、遗物和跨日资源后，我要重新验证。</p></div></div>
+<p class="d-links"><a href="/systems.html#teardown-skills">查看我整理的拆解方法 ↗</a></p>
+</section><details class="d-source d-report"><summary>展开 Codex 一次生成的原报告与资料来源（含后期内容）</summary><div class="d-original"><div class="forge-report">
 <h2>目录</h2>
 <nav aria-label="目录"><ol>
 <li><a href="#overview">游戏概览和设计参照</a></li>
@@ -192,36 +271,21 @@
 </table></div>
 <p>这就是<strong>停手决策</strong>。玩家先看眼前的东西能解决哪个问题，再问如果失去它，下一个选择还剩几个。若只给玩家期望值，100 到 120 很好解释，却不能解释第一行和第二行为什么该做不同动作。</p>
 <p>专业一点，设当前有其他贡品 B，当日贡额 Q，继续一锤可能进入多个结果，每种结果概率为 p，结算时该剑可贡献的价值为 v。若下一步直接结算，当日达标概率是所有满足 B 加 v 至少为 Q 的结果的概率之和。用这个思路可以分别画出「贡额过线率」「仍有可用剑的概率」和「剑价期望」。继续敲多次时，还要把等级、入神、保护次数和剩余库存当作状态，每锤重新计算。把首锤概率一直套到最后，会漏掉风险更新和触发效果。本文没有对正式版的签池公式作拟合。</p>
-<figure id="tribute-odds" aria-labelledby="forge-chart-title" class="forge-chart">
-<h3 id="forge-chart-title">同一把剑，两种贡额</h3>
-<div class="forge-chart-scales">
-<div>
-<strong>还差 90 G · 现在的剑已经够用</strong>
-<div class="forge-bar" style="--rate:100%"><span>停手交贡</span><b>100%</b></div>
-<div class="forge-bar is-risk" style="--rate:80%"><span>再敲一锤</span><b>80%</b></div>
-</div>
-<div>
-<strong>还差 130 G · 现在的剑交不够</strong>
-<div class="forge-bar" style="--rate:0%"><span>停手交贡</span><b>0%</b></div>
-<div class="forge-bar is-risk" style="--rate:50%"><span>再敲一锤</span><b>50%</b></div>
-</div>
-</div>
-<figcaption>按这组假设，一把 100 G 的剑交 90 G 已经够了，再敲有两成可能交不齐。要交 130 G，再敲才有一半机会凑够。</figcaption>
-</figure><h3>入神让安全时间本身也值钱</h3>
+<h3>入神让安全时间本身也值钱</h3>
 <p>你面前有一把剑，离入神只差一点。继续敲一下的回报，除了可能涨价，还有机会进入一小段不会碎剑的时间。此时玩家是在比较眼前的碎剑风险，与接下来几锤可获得的增长。约 00:32 的官方视频里同时出现倒计时、结果列和 0.0% 的破坏率。入神期间仍显示其他结果，所以「不会碎」与「每下都赚钱」是两个不同判断。 <a href="https://store.steampowered.com/app/5245810/ForgeTax/">S1</a></p>
 <p>这里有个可检验的分歧。入神可以让「快到安全期了」成为值得分别评估的路线，也可能让「一定要敲进入神」压过所有普通敲击。前一种情况，玩家会在低库存时停手，在有备用品时冲进窗口。后一种情况，玩家可以几乎无视贡品和剑，按固定节奏打满就好。两者都有可能在一个高光视频里看起来很精彩。要分辨它们，得记录一批日常局面里玩家在哪里收手，特别是离入神还有一步和还差几步的两组。开发者 10 月也明确提到，希望入神前的普通强化有自己的选择价值。 <a href="https://steamcommunity.com/app/5245810/allnews/">S4 开发日志</a></p>
 <p><a id="build"></a></p>
 <h2>五、遗物为何要用剑买</h2>
 <p>回到工坊。你有三把剑，准备拿两把应付今天。遗物机器想要一把。你可以把第三把交给它，换明天的锻造条件，也可以留下来防止下一天起手太差。麻烦在于：有些遗物拿到后需要大量锻打才回本。若买完手里已经没有能敲的剑，你同时买到了更好的规则和更少的使用机会。开发者 10 月把「投资遗物后缺少用来锻打的剑」列为要改善的具体问题。 <a href="https://store.steampowered.com/app/5245810/ForgeTax/">S1</a>、<a href="https://steamcommunity.com/app/5245810/allnews/">S4</a></p>
-<figure class="forge-flow" aria-labelledby="sword-flow-title">
-  <figcaption id="sword-flow-title">这把剑给谁？</figcaption>
-  <p class="flow-start">一把刚从铁砧上拿下来的剑</p>
-  <ul class="flow-paths">
-    <li><strong>放上贡台</strong><span>剑价计入今天的贡额。敲钟交出去，手里就少一把剑。</span></li>
-    <li><strong>留在工坊</strong><span>下次还能拿它交贡，也能放回砧上，冒着碎剑的风险再敲。</span></li>
-    <li><strong>交给遗物机器</strong><span>花掉这把剑。有的遗物能挡一次损伤，但要有下一把剑可敲，才用得上。</span></li>
-  </ul>
-  <p class="flow-return">下一次交贡前，再看手里还剩几把剑、值多少、值不值得再敲。</p>
+<figure aria-labelledby="sword-flow-title" class="forge-flow">
+<figcaption id="sword-flow-title">这把剑给谁？</figcaption>
+<p class="flow-start">一把刚从铁砧上拿下来的剑</p>
+<ul class="flow-paths">
+<li><strong>放上贡台</strong><span>剑价计入今天的贡额。敲钟交出去，手里就少一把剑。</span></li>
+<li><strong>留在工坊</strong><span>下次还能拿它交贡，也能放回砧上，冒着碎剑的风险再敲。</span></li>
+<li><strong>交给遗物机器</strong><span>花掉这把剑。有的遗物能挡一次损伤，但要有下一把剑可敲，才用得上。</span></li>
+</ul>
+<p class="flow-return">下一次交贡前，再看手里还剩几把剑、值多少、值不值得再敲。</p>
 </figure>
 <p>11 月版本还给幽灵商人添加本局持续生效的结果签商品。这里可以把「签」先理解成几类写着结果的纸票。一类票多了，抽签结果的比例可能改变，最终还得看概率板和当下生效的效果。官方更新里的 Fate-Carving Knife 能移除基础结果签。另一个有辨识度的例子是 11 月 17 日调整后的 Sealed Heart，入神中出现 Hold 时会延长这次入神。前者直接动抽签条件，后者改变原本一次维持结果随后能带来的时间。两种工具都能影响下一锤，但作用在不同环节。 <a href="https://store.steampowered.com/news/app/5245810/view/670633736808694118">S2</a>、<a href="https://store.steampowered.com/news/app/5245810/view/675137971401261057">S3</a></p>
 <div aria-label="可横向滚动的对照表" class="table-scroll" role="region" tabindex="0"><table>
@@ -460,9 +524,9 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>本次使用的插件方法</strong> 全局玩法结构负责前后阶段的交接，游戏体验快拆负责实机时间线，机制与体验变化负责一锤的条件对照，系统还原与联动负责贡台、库存和遗物的传递，设计意图负责把开发者公开目标与仍需验证的解释对齐。正式版全局未独立实操。第三节的取样属于官方实机画面复核，第四节、第六节的数字模型及第八节验证方案均按其实际证据状态标出。</p></article>
+<p><strong>本次使用的插件方法</strong> 全局玩法结构负责前后阶段的交接，游戏体验快拆负责实机时间线，机制与体验变化负责一锤的条件对照，系统还原与联动负责贡台、库存和遗物的传递，设计意图负责把开发者公开目标与仍需验证的解释对齐。正式版全局未独立实操。第三节的取样属于官方实机画面复核，第四节、第六节的数字模型及第八节验证方案均按其实际证据状态标出。</p></div></div></details></div></article>
 </main>
-<footer class="article-end"><a href="/systems.html#forgetax-case">← 返回研究案例</a><a href="/research/forgetax/#report-top">回到目录 ↑</a></footer>
+<footer class="article-end"><a href="/systems.html#forgetax-case">← 返回研究案例</a><a href="#report-top">回到目录 ↑</a></footer>
 <div class="rig-pending" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

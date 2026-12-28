@@ -7,7 +7,7 @@
   --rig-blue: #2639bc;
   --rig-action: #e8fa54;
   /* Match the cut edge, which shifts 25% of the viewport width over its height. */
-  --rig-cut: linear-gradient(calc(270deg + atan2(25vw, 100vh)), #a1cdff 0%, #6486ee 48%, #2639bc 100%);
+  --rig-cut: linear-gradient(calc(270deg + atan2(25vw, 100vh)), #91bbff, #3a5cdb 38%, #2639bc 38% 58%, #e8fa54 58% 60%, #1c2c9a 60% 63%, #2639bc 63%);
   --rig-sans: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   --rig-serif: "STSong", "Songti SC", "Noto Serif CJK SC", SimSun, serif;
 }
@@ -53,14 +53,14 @@ header.mast {
 @media (prefers-reduced-motion:no-preference) and (scripting:enabled) {
   @view-transition { navigation: auto; }
   ::view-transition { pointer-events: none; }
-  ::view-transition-group(root) { animation-duration: 540ms; }
+  ::view-transition-group(root) { animation-duration: 360ms; }
   ::view-transition-image-pair(root) {
     isolation: isolate;
     background: var(--rig-cut);
   }
   ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
-  ::view-transition-old(root) { animation: rig-depart 176ms steps(4,end) 40ms both; }
-  ::view-transition-new(root) { animation: rig-arrive 240ms steps(6,end) 300ms both; }
+  ::view-transition-old(root) { animation: rig-depart 216ms steps(9,end) both; }
+  ::view-transition-new(root) { animation: rig-arrive 216ms steps(9,end) 144ms both; }
   @keyframes rig-depart {
     from {clip-path:polygon(0 0,125% 0,100% 100%,0 100%);}
     to {clip-path:polygon(0 0,0 0,-25% 100%,0 100%);}
@@ -81,16 +81,14 @@ header.mast {
   .rig-entering::after {
     content:"";position:fixed;z-index:4999;inset:0;pointer-events:none;
     background: var(--rig-cut);
-    animation: rig-sweep 540ms both;
+    animation: rig-sweep 360ms steps(9,end) both;
   }
   @keyframes rig-sweep {
     0% {
       clip-path: polygon(125% 0,125% 0,100% 100%,100% 100%);
-      animation-timing-function: steps(4, end);
     }
-    40%, 56% {
-      clip-path: polygon(0 0,125% 0,100% 100%,-25% 100%);
-      animation-timing-function: steps(6, end);
+    50% {
+      clip-path: polygon(16% 0,109% 0,84% 100%,-9% 100%);
     }
     100% { clip-path: polygon(0 0,0 0,-25% 100%,0 100%); }
   }

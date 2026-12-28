@@ -1,0 +1,107 @@
+/* Personal design essay. Article text and section rail inherit the case reader. */
+.thinking .thought-cover{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(34px,4.3vw,66px)}
+.thinking .thought-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,transparent 55%,#ffffff09 55% 63%,transparent 63% 84%,#0008861a 84%)}
+.thinking .thought-cover .d-width{display:grid;grid-template-columns:1.17fr 1fr;gap:clamp(14px,3vw,52px)}
+.thinking .thought-cover h1{margin:.3em 0 .24em;line-height:1.07;font-size:clamp(40px,6.7vw,88px);letter-spacing:-.06em}
+.thinking .thought-cover h1 span{display:block;color:var(--rig-action)}
+.thinking .thought-cover p{font-size:clamp(16px,1.32vw,19px);line-height:1.78;text-wrap:pretty}
+.thinking .thought-cover figure{display:block;transform:none}
+.thinking .thought-cover img{display:block;width:100%;height:auto;margin:auto}
+.thinking .thought-cover .lab-actions a{text-decoration:none;font-weight:650;font-size:15px}
+.thinking .thought-cover .lab-actions a:hover{text-decoration:underline}
+.thinking .thought-link{display:inline-block;padding-block:10px 5px;margin-top:10px;color:var(--rig-blue);font:650 15px/1.65 var(--rig-sans);text-decoration:none}
+.thinking .thought-link:hover{text-decoration:underline;text-underline-offset:4px}
+.thinking .d-side h2{text-wrap:balance}
+.thinking .d-scene strong{font-weight:700}
+.thinking .d-copy .d-reference p+small{margin:8px 0 0}
+.thinking .d-side .thought-still{display:block;width:100%;margin:28px 0 0}
+.thinking .thought-still img{display:block;width:100%;height:auto;margin:auto}
+.thinking .thought-still figcaption{font:400 13px/1.6 var(--rig-sans);color:var(--rig-muted);margin-top:9px}
+.thinking .d-copy .guard-ledger{margin:22px 0;padding:14px 0;border-block:1px solid var(--rig-rule)}
+.thinking .d-copy .guard-ledger p{display:grid;grid-template-columns:6.6em 1fr;align-items:baseline;font-size:clamp(15px,1.2vw,17px)}
+.thinking .guard-ledger p>span:first-child{color:var(--rig-blue);font-weight:650}
+.thinking .d-copy .guard-ledger p+p{margin-top:6px}
+.thinking .guard-ledger strong{white-space:nowrap}
+.thinking .move-sheet{margin:clamp(22px,3vw,40px) 0 26px;padding:clamp(18px,3.3vw,50px);color:white;background:var(--rig-blue);font:400 16px/1.7 var(--rig-sans)}
+.thinking .move-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.thinking .move-toolbar h3{margin:0;font:800 clamp(22px,2.1vw,30px)/1.4 var(--rig-sans);letter-spacing:-.03em;color:inherit}
+.thinking .move-toggle{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;background:var(--rig-action);color:var(--rig-ink);font:650 15px/1.6 var(--rig-sans);cursor:pointer}
+.thinking .move-toggle input{width:19px;height:19px;margin:0;accent-color:#101f34;cursor:pointer}
+.thinking .move-toggle:focus-within{outline:2px solid #fff;outline-offset:4px}
+.thinking .move-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,5.4vw,90px);margin:25px 0}
+.thinking .move-grid section{min-width:0;display:flex;flex-direction:column;margin:0;padding:0;border:0;background:none}
+.thinking .move-grid h4{font:650 clamp(16px,1.45vw,21px)/1.5 var(--rig-sans);color:inherit;margin:0}
+.thinking .move-grid h4 span{font:italic 800 1.3em/1 Arial,sans-serif;color:var(--rig-action);padding-right:.45em}
+.thinking .move-board{margin:20px 0 16px}
+.thinking .move-board>div{display:grid;grid-template-columns:.62fr repeat(7,1fr);gap:5px;align-items:center}
+.thinking .move-board>div+div{margin-top:5px}
+.thinking .move-board b{font:600 16px/1 Consolas,monospace;color:#fff}
+.thinking .move-board i{position:relative;display:block;aspect-ratio:1.22;background:#64bbff;box-shadow:inset 0 -5px #235ead;border:1.5px solid #122344;border-radius:4px}
+.thinking .move-board i.orange{background:#ff955d;box-shadow:inset 0 -5px #be4827}
+.thinking .move-board .horizontal:nth-last-child(2):after,.thinking .move-board>div:first-child .vertical:after{content:"";position:absolute;inset:-3px auto auto -3px;height:calc(100% + 6px);width:calc(200% + 15px);border:3px solid var(--rig-action);border-radius:5px;z-index:1;box-sizing:border-box}
+.thinking .move-board>div:first-child .vertical:after{width:calc(100% + 6px);height:calc(200% + 15px)}
+.thinking .move-sheet p{font:400 clamp(15px,1.2vw,17px)/1.75 var(--rig-sans);margin:0;color:inherit}
+.thinking .move-grid p{padding-bottom:15px}
+.thinking .move-result{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:12px;border-top:1px solid #ffffff69;font:500 17px/1.45 Consolas,monospace}
+.thinking .move-result strong{font:700 clamp(18px,1.6vw,23px)/1.5 var(--rig-sans)}
+.thinking .move-result.is-on strong{color:var(--rig-action)}
+.thinking .move-sheet .move-reading{padding:14px 18px;background:#122b99}
+.thinking .move-reading strong{color:var(--rig-action)}
+.thinking .move-sheet .is-off,.thinking .move-sheet:has(#refund:not(:checked)) .is-on{display:none}
+.thinking .move-sheet:has(#refund:not(:checked)) .move-result.is-off{display:flex}
+.thinking .move-sheet:has(#refund:not(:checked)) .move-reading.is-off{display:block}
+.thinking .thought-after .thought-link{margin:0;padding-top:2px}
+.thinking .thought-records{padding-top:36px}
+.thinking .thought-records>h2{margin:0;font:750 clamp(24px,2.3vw,32px)/1.4 var(--rig-sans);letter-spacing:-.045em}
+.thinking .thought-records>p{margin:14px 0 24px;max-width:44em;font:400 16px/1.85 var(--rig-sans)}
+.thinking .thought-records>details>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--rig-blue);color:#fff;font:650 16px/1.6 var(--rig-sans);cursor:pointer;list-style:none}
+.thinking .thought-records>details>summary::-webkit-details-marker{display:none}
+.thinking .thought-records>details>summary:after{content:"+";font:700 24px/1 Arial;color:var(--rig-action)}
+.thinking .thought-records>details[open]>summary:after{content:"−"}
+.thinking .thought-records>details>summary:focus-visible{outline:3px solid var(--rig-ink);outline-offset:4px}
+@media (max-width:940px){
+ .thinking .thought-cover .lab-actions{gap:5px 14px}
+ .thinking .thought-cover .lab-actions a{font-size:14px}
+ .thinking .thought-cover .lab-actions a.lab-button{padding-inline:14px}
+}
+@media(max-width:760px){
+ .thinking .thought-cover .d-width{grid-template-columns:minmax(0,1fr);gap:8px}
+ .thinking .thought-cover h1{font-size:clamp(32px,10.7vw,64px)}
+ .thinking .thought-cover figure{grid-row:1;grid-column:1;align-self:start;width:34%;justify-self:end;margin:6% -3% 0 0}
+ .thinking .thought-title{grid-row:1;grid-column:1}
+ .thinking .thought-cover h1{margin:20px 0 16px}
+ .thinking .thought-cover h1 span{margin-top:.08em}
+ .thinking .thought-cover .lab-actions{margin-top:16px;gap:4px 15px}
+ .thinking .thought-cover p br{display:none}
+ .thinking .thought-cover .lab-actions a{font-size:13px}
+ .thinking .thought-cover .lab-actions a.lab-button{padding:9px 12px}
+ .thinking .d-side .thought-still{width:min(100%,400px);margin:18px 0}
+ .thinking #feedback .thought-still{width:min(85%,300px)}
+ .thinking .thought-after .thought-link{margin-bottom:10px}
+ .thinking .move-grid{gap:20px}
+ .thinking .move-grid h4{font-size:15px}
+}
+@media(max-width:660px){
+ .thinking .move-grid{display:block;margin:15px 0}
+ .thinking .move-grid section+section{margin-top:24px}
+ .thinking .move-grid h4{font-size:17px}
+ .thinking .move-toggle{font-size:14px;padding:6px 10px}
+ .thinking .move-toolbar h3{font-size:20px}
+ .thinking .move-board{margin:12px 0 8px}
+ .thinking .move-board i{aspect-ratio:1.45}
+ .thinking .move-grid p{padding-bottom:8px;font-size:14px}
+ .thinking .move-result{font-size:14px;padding-top:6px}
+ .thinking .move-result strong{font-size:17px}
+ .thinking .move-sheet .move-reading{font-size:15px;padding:12px}
+ .thinking .move-sheet{margin-inline:-2vw;padding-inline:4vw}
+ .thinking .d-copy .guard-ledger p{grid-template-columns:6.7em minmax(0,1fr)}
+}
+@media(max-width:360px){
+ .thinking .thought-cover .lab-actions{gap:5px 10px}
+ .thinking .thought-cover .lab-actions a{min-height:34px}
+ .thinking .thought-cover figure{margin-top:10%}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .thinking .thought-cover img{transition:transform .36s ease}
+ .thinking .thought-cover figure:hover img{transform:translateY(-5px) rotate(-2deg)}
+}

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#2639bc">
   <meta name="robots" content="noindex, nofollow">
@@ -9,65 +10,129 @@
   <link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
   <link rel="stylesheet" href="/assets/atlas/research-article.css">
   <script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<script defer src="/assets/atlas/navigation.js"></script>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/research-v3.css"/>
+<script defer src="/assets/atlas/research-v3.js"></script>
 </head>
-<body>
+<body class="rs-page">
 <a class="skip-article" href="#case-design">跳到正文</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="location" href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a href="/projects.html">作品</a><a aria-current="location" href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
 <main id="case-design">
-  <article>
-    <header class="article-cover eve-cover" id="design-intro">
-      <div class="article-wrap">
-        <a href="/systems.html#eve">← 系统研究 / EVE</a>
-        <h1 id="design-title">我的设计：船炸了，给玩家一个折价买船的选择</h1>
-        <p>我玩晨曦经典服时一直在想：船已经炸了，保险钱也赔了，能不能让我马上看一眼，再飞一次要花多少钱？我设想加一个买船入口。另一头，我也想让造船的玩家有机会卖出他的船。</p>
-      </div>
-    </header>
-    <div class="article-wrap article-content">
-      <section id="act-2" aria-labelledby="act-2-title">
-        <h2 id="act-2-title">先看钱包：赔款到了，船还缺一艘</h2>
-        <p id="compensation-receipt">假设我的船在做任务时被击毁了。打开钱包，能看到保险赔来的星币（ISK，也就是游戏里的钱）。打开船库，原先停船的位置还是空的。</p>
-        <p>我会把买船入口放在这笔赔款旁边。点开就能看见两样东西：能买回哪种船，以及打折后要付多少钱。</p>
-      </section>
-      <section id="act-2-choice" aria-labelledby="act-2-choice-title">
-        <h2 id="act-2-choice-title">这笔钱，我要现在花吗？</h2>
-        <div class="outcomes" id="goal-window">
-          <div id="buy-confirmation">
-            <h3 id="window-title">想继续出航</h3>
-            <p>我先看船和价格。只想查价，看看就好。只有确认支付，钱包才会扣掉买船的钱。</p>
-          </div>
-          <div>
-            <h3>暂不购回</h3>
-            <p>我也可以关掉窗口，把保险金留着。这次钱包没有扣钱，船库也没有添船。以后想飞了，再决定怎么买。</p>
-          </div>
-        </div>
-      </section>
-      <section id="act-2-complete" aria-labelledby="act-2-complete-title">
-        <h2 id="act-2-complete-title">买完以后，我能马上去打仗吗？</h2>
-        <p id="buy-already-complete">买完我可以核对两处。钱包有两笔记录：先收到保险赔款，再付了买船的钱。船库里多了一艘同型号的船。</p>
-        <p>我买回的是船体。下一趟去打谁、装上哪些装备、要带多少弹药，还得由我决定。装好船，我才出站。</p>
-      </section>
-      <section id="goal-orders" aria-labelledby="orders-title">
-        <h2 id="orders-title">补回来的船，由谁来供货？</h2>
-        <p>买船的人省了一趟找船的工夫，那谁来卖这艘船？我的设想是让这个势力派一个游戏角色（NPC）当收购员，去问已经挂出卖单的玩家。</p>
-        <div class="outcomes" id="goal-faction">
-          <div>
-            <h3 id="faction-title">收购员出多少钱？</h3>
-            <p>收购员会在贸易中心和合同市场里，先找单价最低的那批船，再按卖家标价的 <strong>90%–95%</strong> 出价。举个整数例子：卖家标 100 星币，收购员就向他报 90 到 95 星币。这算的是卖家能收多少钱。</p>
-          </div>
-          <div>
-            <h3>卖家为什么愿意接受</h3>
-            <p>卖家可以接单，也可以继续等人按原价买。接单成交，他能拿到卖船的钱、少量忠诚点数（LP），还能提高自己在这个军团的声望。</p>
-          </div>
-        </div>
-        <p><strong>哪些船能参加？</strong>　我只把允许进入高安全等级地区的船纳入这个方案。旗舰和特别版舰船都排除在外。</p>
-      </section>
-      <section id="goal-departure" aria-labelledby="departure-goal-title">
-        <h2 id="departure-goal-title">我希望这笔交易改变什么？</h2>
-        <p>我玩晨曦经典服时，有些能赚声望的地方长期由大联盟把着，普通玩家很难进去。我想给这些玩家多一个选择：就算去不了那个地方，也能靠给这个势力供船赚一点声望。</p>
-        <p>这套设计能不能成立，我想看两件事。炸船的人看清价格以后，有多少人愿意再买一艘？卖船的人看到报价以后，有多少人愿意少拿一点星币，换点数和声望？两边都有人愿意，这笔生意才做得起来。</p>
-      </section>
-    </div>
-  </article>
+<article>
+<header class="article-cover eve-cover" id="design-intro">
+<div class="article-wrap">
+<a href="/systems.html#eve">← 系统研究 / EVE</a>
+<h1 id="design-title">船炸了，要不要用赔款折价买船？</h1>
+<p>我想在保险赔款旁边放一个可选的购船入口，让买家看清回去要花多少钱，造船的人也能决定要不要接这笔生意。这套方案来自我在晨曦经典服的游玩经历，其中的折价、收购和奖励都还是设想。</p><a class="rs-jump" href="#study">对照两张报价单 ↓</a>
+</div>
+</header>
+<nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav><div class="decision-body d-independent"><section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我想让谁玩</p>
+<h2 id="case-head-01">我想再飞一次，还得花多少？</h2></header>
+<div class="d-copy"><p>刚损失任务船，我会先看保险赔款，再打开船库。我希望想尽快回到队伍的人，看完价格就能决定继续、换船还是休息，也想给挂出船体的制造者一个在现金和声望之间权衡的机会。</p></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>我的提案依据</p>
+<h2 id="case-head-02">赔钱、领船、重新购买，结果各不相同</h2></header>
+<div class="d-copy"><p>我对照了三种经历。拿到星币赔款，我还得决定怎么买船。修复耐久或用保险点恢复舰船，就可能省去这次购买。具体规则随版本而变。</p><p>有人损失舰船，不等于有人需要这个入口。我手里没有晨曦的询价、库存或卖单成交数据，也不知道有多少卖家愿意让出一部分售价来换声望。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://store.steampowered.com/app/8500/EVE_Online/?l=english">EVE Online ↗</a></small><p>Steam 英文评测超过 2.3 万条，这只能说明原游戏有持续讨论的受众。要估算这个入口的需求，我真正需要的是晨曦同版本里损船后还打算再飞、手里又没有备用船的人数。</p></aside></div></div>
+<p class="d-links"><a href="./index.html">我为什么要买下一艘船？ ↗</a><a href="./recovery.html">三种损毁规则对比 ↗</a><a href="../../eve-economy.html">我怎样看损失和订单 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>03</span>我的方案设想</p>
+<h2 id="case-head-03">我把两张报价单分开</h2></header>
+<div class="d-copy"><p>买家先看到可购回的船体和实际支付额。点开不扣款，确认后钱包才记一笔支出，船库增加一艘同型号船。直接关掉就留下赔款，船库不变。买到船体以后还要配装。</p><p>卖家看到的是另一份报价。我设想由势力收购员从低价挂单里询价。标价 100 星币，收购员报 90 到 95，另给少量忠诚点和声望。卖家可以接单，也可以按原价继续等。这个比例只用于卖方询价，买方折扣还没定。</p></div></div>
+<div class="rs-study rs-receipt" id="study" data-study="receipt" role="group" aria-labelledby="study-title">
+<div class="rs-heading"><div><small>个人提案　/　尚未实装</small><h3 id="study-title">点开报价，钱就花掉了吗？</h3></div>
+<div class="rs-picks" role="group" aria-label="点开报价，钱就花掉了吗？"><button type="button" data-pick="0" aria-pressed="true" aria-controls="study-view-0">买家只询价</button><button type="button" data-pick="1" aria-pressed="false" aria-controls="study-view-1">买家确认</button><button type="button" data-pick="2" aria-pressed="false" aria-controls="study-view-2">卖家接单</button></div></div>
+<div class="rs-views" aria-live="polite" aria-atomic="true">
+<div class="rs-frame" id="study-view-0" data-frame="0">
+<div class="rs-fallback">买家只询价</div>
+<div class="rs-line"><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><rect x="3" y="10" width="47" height="26" rx="3"/><circle cx="26.5" cy="23" r="7"/><path d="M10 23h1m31 0h1M9 4h35M9 42h35"/></svg><div><small>钱包</small><b>赔款到账</b></div></div><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="M11 3h24l9 9v30H11zM35 3v10h8M18 19h18m-18 8h14m-14 8h7"/></svg><div><small>购回报价</small><b>看完关闭</b></div></div><div class="rs-stop rs-brake"><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="M4 40V14L27 5l23 9v26H4zm7 0V19h32v21M11 24h32M11 29h32M22 12h10"/></svg><div><small>船库</small><b>没有添船</b></div></div></div>
+<div class="rs-answer"><strong>询价后退出，我仍能换一种恢复方式。</strong><p>收支只有一笔赔款。若把打开报价页算作购回，就会多算一笔交易。</p></div>
+</div>
+<div class="rs-frame" id="study-view-1" data-frame="1">
+<div class="rs-fallback">买家确认</div>
+<div class="rs-line"><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><rect x="3" y="10" width="47" height="26" rx="3"/><circle cx="26.5" cy="23" r="7"/><path d="M10 23h1m31 0h1M9 4h35M9 42h35"/></svg><div><small>钱包</small><b>赔款到账</b></div></div><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><circle cx="27" cy="23" r="19"/><path d="m17 23 7 7 13-15"/></svg><div><small>确认购回</small><b>按报价付款</b></div></div><div class="rs-stop rs-lit"><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="m4 23 6-8h12l4-7h4l-2 7h9l6 6 9 3-16 7-6 5H12l4-5H7l6-4zM16 31h18m-12-9h12"/><path d="M6 39h17m3 0h8"/></svg><div><small>船库</small><b>多一艘船体</b></div></div></div>
+<div class="rs-answer"><strong>确认后多一笔支出，船库多一艘船体。</strong><p>我还得配装才能再去做任务。买方折扣没有定，不能直接拿卖方的数字来算。</p></div>
+</div>
+<div class="rs-frame" id="study-view-2" data-frame="2">
+<div class="rs-fallback">卖家接单</div>
+<div class="rs-line"><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="M5 17 10 6h34l5 11v3q-5 8-11 0-5 8-11 0-5 8-11 0-5 8-11 0zM9 25v16h36V25M19 41V29h10v12m6-11h4"/></svg><div><small>标价</small><b>100 星币</b></div></div><div class="rs-stop "><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><path d="M11 3h24l9 9v30H11zM35 3v10h8M18 19h18m-18 8h14m-14 8h7"/></svg><div><small>卖方收到询价</small><b>90 至 95</b></div></div><div class="rs-stop rs-lit"><svg viewBox="0 0 54 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.7" aria-hidden="true"><circle cx="27" cy="23" r="19"/><path d="m17 23 7 7 13-15"/></svg><div><small>选择接受</small><b>少收 5 至 10</b></div></div></div>
+<div class="rs-answer"><strong>换到卖家一边，我愿不愿意少收一点？</strong><p>这是另一个报价示例。卖家可用让价换少量忠诚点和声望，也可以不接单，继续等原价买家。</p></div>
+</div>
+</div></div>
+<details class="d-source rs-data"><summary>并排读两种处理结果</summary><figure class="d-split"><figcaption>同一笔赔款，我会怎样处理</figcaption><div><strong>只询价</strong><p>我关掉窗口，赔款仍在钱包里，船库没有多出船。</p></div><div><strong>确认买回船体</strong><p>钱包记一笔支出，船库多一艘同型号船体。配装仍由我决定。</p></div></figure></details>
+<details class="d-source"><summary>方案细节 · 从到账到出航，买卖双方各要做什么？</summary><div class="d-original"><div class="article-content"><section aria-labelledby="act-2-title" id="act-2">
+<h2 id="act-2-title">先看钱包：赔款到了，船还缺一艘</h2>
+<p id="compensation-receipt">假设我的船在做任务时被击毁了。打开钱包，能看到保险赔来的星币（ISK，也就是游戏里的钱）。打开船库，原先停船的位置还是空的。</p>
+<p>我会把买船入口放在这笔赔款旁边。点开就能看见两样东西：能买回哪种船，以及打折后要付多少钱。</p>
+</section><section aria-labelledby="act-2-choice-title" id="act-2-choice">
+<h2 id="act-2-choice-title">这笔钱，我要现在花吗？</h2>
+<div class="outcomes" id="goal-window">
+<div id="buy-confirmation">
+<h3 id="window-title">想继续出航</h3>
+<p>我先看船和价格。只想查价，看看就好。只有确认支付，钱包才会扣掉买船的钱。</p>
+</div>
+<div>
+<h3>暂不购回</h3>
+<p>我也可以关掉窗口，把保险金留着。这次钱包没有扣钱，船库也没有添船。以后想飞了，再决定怎么买。</p>
+</div>
+</div>
+</section><section aria-labelledby="act-2-complete-title" id="act-2-complete">
+<h2 id="act-2-complete-title">买完以后，我能马上去打仗吗？</h2>
+<p id="buy-already-complete">买完我可以核对两处。钱包有两笔记录：先收到保险赔款，再付了买船的钱。船库里多了一艘同型号的船。</p>
+<p>我买回的是船体。下一趟去打谁、装上哪些装备、要带多少弹药，还得由我决定。装好船，我才出站。</p>
+</section></div></div></details>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样验证</p>
+<h2 id="case-head-04">点击很多，可能只是来查价</h2></header>
+<div class="d-copy"><p>我打算给两组玩家相同的库存和价格，一组走普通市场，另一组还能从赔款旁进入。两边分开记录报价是否可见、点开、放弃、实付、船体到账和下一次出站，再一路追到卖家有没有接单、是否实际交付。</p><p>先请双方各说一遍自己要付出什么，换一组价格后再看选择。要是只多了点击，没有更多人重新出航，或者交易只是挪走了原有订单，我就不能说这个入口解决了问题。</p></div></div>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>可能的代价</p>
+<h2 id="case-head-05">什么条件会让普通市场失去意义？</h2></header>
+<div class="d-copy"><p>要是入口总能更便宜地买到船，买家就不用再查价。要是声望奖励给得太高，卖家也不必等正常买家。而且收购价和折售价之间的差额，终究得有人承担。</p><p>按我的设想，先只开放能进高安的普通船体，排除旗舰和特别版。资金差额、库存不足和异常挂价都要另测。</p></div></div>
+<details class="d-source"><summary>我希望谁来接单？</summary><div class="d-original"><div class="article-content"><section aria-labelledby="orders-title" id="goal-orders">
+<h2 id="orders-title">补回来的船，由谁来供货？</h2>
+<p>买船的人省了一趟找船的工夫，那谁来卖这艘船？我的设想是让这个势力派一个游戏角色（NPC）当收购员，去问已经挂出卖单的玩家。</p>
+<div class="outcomes" id="goal-faction">
+<div>
+<h3 id="faction-title">收购员出多少钱？</h3>
+<p>收购员会在贸易中心和合同市场里，先找单价最低的那批船，再按卖家标价的 <strong>90%–95%</strong> 出价。举个整数例子：卖家标 100 星币，收购员就向他报 90 到 95 星币。这算的是卖家能收多少钱。</p>
+</div>
+<div>
+<h3>卖家为什么愿意接受</h3>
+<p>卖家可以接单，也可以继续等人按原价买。接单成交，他能拿到卖船的钱、少量忠诚点数（LP），还能提高自己在这个军团的声望。</p>
+</div>
+</div>
+<p><strong>哪些船能参加？</strong>　我只把允许进入高安全等级地区的船纳入这个方案。旗舰和特别版舰船都排除在外。</p>
+</section></div></div></details>
+</section>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>我会先试什么</p>
+<h2 id="case-head-06">先让两个玩家各做一次选择</h2></header>
+<div class="d-copy"><p>我准备先只用一艘普通船、一个钱包和一张卖单，让两个人分别扮演刚损失舰船的玩家和制造者。先试查价后放弃，再重置余额，看双方都同意时能不能正确交割。</p><p>先用固定库存代替真实市场。等买家清楚还缺哪些装备，卖家也会随价格或声望变化调整选择，我再继续做库存不足时的规则。</p></div></div>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样改</p>
+<h2 id="case-head-07">买家停在哪，卖家为什么拒绝？</h2></header>
+<div class="d-copy"><p>入口没被看到，就把它挪近赔款记录。看懂价格却误以为附送装备，就在确认前标清船体范围。要是两边都能讲清报价，却始终只选同一条路，我再分别调整船价和奖励，看什么条件能让选择反转。</p></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会带走什么</p>
+<h2 id="case-head-08">把便利和补贴分开验</h2></header>
+<div class="d-copy"><p>下次做交易入口，我会先只缩短找货路径，再单独加折扣，这样才能分清玩家要的是省时间还是省钱。换到能直接恢复物品的游戏，还得先确认背后是否还需要真实卖家。</p></div></div>
+<details class="d-source"><summary>我对再次出航的设想</summary><div class="d-original"><div class="article-content"><section aria-labelledby="departure-goal-title" id="goal-departure">
+<h2 id="departure-goal-title">我希望这笔交易改变什么？</h2>
+<p>我玩晨曦经典服时，有些能赚声望的地方长期由大联盟把着，普通玩家很难进去。我想给这些玩家多一个选择：就算去不了那个地方，也能靠给这个势力供船赚一点声望。</p>
+<p>这套设计能不能成立，我想看两件事。炸船的人看清价格以后，有多少人愿意再买一艘？卖船的人看到报价以后，有多少人愿意少拿一点星币，换点数和声望？两边都有人愿意，这笔生意才做得起来。</p>
+</section></div></div></details>
+</section></div>
+</article>
 </main>
 <footer class="article-end"><a href="recovery.html#scene-3">← 上一篇 · 为什么允许永久损毁</a><a href="/systems.html#eve">返回 EVE 研究 ↑</a></footer>
 <div class="rig-pending" role="status" aria-live="polite" hidden></div>

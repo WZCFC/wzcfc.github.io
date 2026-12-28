@@ -1,0 +1,45 @@
+/* The overview uses the existing Atlas cover, directory and project links. */
+.cover-index .home-class {
+  font:500 13px/1.5 var(--sans);
+  letter-spacing:.035em;
+}
+.cover-index .home-class::before {content:"/";margin-right:11px;color:#aebcee}
+.cover-index .cover-type {min-width:0}
+.cover-index .cover-type h1 {
+  font-size:min(6vw,92px);
+  line-height:1.1;
+}
+.cover-index .cover-type h1 em {white-space:nowrap}
+.cover-index .deck {max-width:32em;text-wrap:pretty}
+.cover-index .deck span,.nav-shelf .dir p span {white-space:nowrap}
+.cover-index .hero-actions a:focus-visible {outline-color:white}
+.nav-shelf .dir p {line-height:1.75;margin-top:3px;text-wrap:balance}
+.nav-shelf + #highlights {border-top:0;padding-top:0}
+@media(max-width:920px) {
+  .cover-index .eyebrow {font-size:11px;letter-spacing:.04em;gap:8px}
+  .cover-index .home-class {font-size:12px;letter-spacing:0}
+  .cover-index .home-class::before {margin-right:8px}
+  .cover-index .cover-type h1 {font-size:6.4vw}
+}
+@media(min-width:621px) and (max-width:760px) {
+  .nav-shelf .dir h3 {font-size:20px}
+  .nav-shelf .dir p {font-size:13px}
+}
+@media(min-width:621px) and (max-width:760px),(max-width:365px) {
+  .cover-index .eyebrow {font-size:10px;gap:5px;letter-spacing:.01em}
+  .cover-index .eyebrow::before {width:13px}
+  .cover-index .home-class {font-size:11px}
+  .cover-index .home-class::before {margin-right:5px}
+}
+@media(min-width:621px) and (max-width:690px),(max-width:350px) {
+  .cover-index .deck {font-size:14px}
+}
+.cover-index .deck br {display:inline}
+@media(max-width:620px) {
+  .cover-index .cover-type h1 {font-size:clamp(39px,12vw,65px);padding:16px 0 12px}
+  .cover-index h1 br {display:inline}
+  .cover-index .deck {line-height:1.75}
+  .cover-index .hero-actions {gap:22px;margin-top:16px}
+  .cover-index .eyebrow {font-size:10px}
+  .nav-shelf .dir-en {letter-spacing:.06em}
+}

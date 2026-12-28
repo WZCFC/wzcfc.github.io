@@ -1,0 +1,92 @@
+/* Local game launchers. Everything outside the active dialog keeps its scroll position. */
+:root {--trial-blue:#2639bc;--trial-yellow:#e8fa54}
+.rig-try,.chapter-actions .rig-try,.reading #h5 a.rig-try {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;
+  padding:0 15px;background:var(--trial-blue);color:white;font:650 14px/1.35 var(--rig-sans);
+  text-decoration:none;white-space:nowrap;touch-action:manipulation
+}
+.rig-try .rig-triangle,.reading #h5 .rig-try .rig-triangle {
+  display:inline-block;width:11px;height:13px;background:var(--trial-yellow);clip-path:polygon(0 0,100% 50%,0 100%);
+}
+.chapter-actions .rig-try:first-child {background:var(--trial-yellow);color:var(--rig-ink)}
+.chapter-actions .rig-try:first-child .rig-triangle {background:var(--trial-blue)}
+.rig-try:is(:hover,:focus-visible),.reading #h5 a.rig-try:is(:hover,:focus-visible){background:#14237e;text-decoration:none}
+.chapter-actions a.rig-try:first-child:is(:hover,:focus-visible){background:white;color:#14237e;text-decoration:none}
+.reading #h5 a.rig-try {margin:5px 8px 5px 0;vertical-align:middle}
+#selected .rowlinks {align-items:center;gap:6px 16px}
+#selected [data-project] {display:flex;flex-direction:column}
+#selected [data-project] .role {margin-bottom:15px}
+#selected [data-project] .rowlinks {margin-top:auto;align-content:start}
+.rig-pick {min-width:0}
+.rig-pick .pick-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rig-pick h3 {font:700 clamp(19px,1.77vw,26px)/1.4 var(--rig-sans)}
+.rig-pick h3 a {display:inline-flex;align-items:center;gap:.4em;min-height:42px}
+.rig-pick h3 span {font:19px var(--latin)}
+.rig-pick h3 a:hover {color:var(--trial-blue)}
+.rig-pick .case-type {margin:15px 0 4px;font:500 13px/1.6 var(--rig-sans);color:var(--rig-muted)}
+.rig-picks {gap:clamp(20px,2.4vw,40px)}
+.cover-index .hero-actions .quiet[href^="#"] span{color:var(--trial-yellow)}
+@media(max-width:980px) and (min-width:621px) {
+ .rig-pick .case-type {min-height:3.2em}
+ .rig-pick .pick-actions {flex-direction:column;align-items:start;gap:6px}
+ .rig-pick .rig-try {width:100%}
+ .rig-picks,#selected .card-grid {gap:15px}
+ #selected .rowlinks {min-height:140px;align-content:flex-start}
+}
+@media(max-width:620px) {
+ .rig-pick .case-type {margin-top:11px}
+ .rig-picks {gap:27px}
+ .rig-pick .rig-try {min-height:44px}
+ .cover-index .hero-actions {gap:6px clamp(12px,4vw,25px)}
+ .cover-index .hero-actions .act {gap:6px;font-size:14px}
+ .cover-index .hero-actions .primary {padding:0 13px}
+ #selected .rowlinks {gap:6px 14px}
+ #selected [data-project] .role {margin-bottom:10px}
+}
+@media(max-width:354px) {
+ .cover-index .hero-actions {gap:5px 11px}
+ .cover-index .hero-actions .act {font-size:13px;gap:4px}
+ .cover-index .hero-actions .primary {padding:0 10px}
+}
+html.rig-playing,html.rig-playing body {overflow:hidden!important;overscroll-behavior:none}
+html.rig-playing body :not(dialog,dialog *),html.rig-playing body :not(dialog,dialog *)::before,html.rig-playing body :not(dialog,dialog *)::after {animation-play-state:paused!important}
+dialog.rig-theater {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;border:0;padding:0;background:var(--rig-paper);
+  width:min(1100px,94vw);height:min(846px,94vh);height:min(846px,94dvh);
+  max-width:none;max-height:none;color:var(--rig-ink);overflow:hidden;
+  box-shadow:0 20px 90px #02053261;font:600 16px/1.4 var(--rig-sans)
+}
+dialog.rig-theater[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.rig-theater::backdrop {background:rgb(9 15 51 / .8)}
+.rig-theater .try-bar {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--trial-blue);padding:8px 14px 8px 21px;color:white
+}
+.try-bar strong {display:flex;align-items:center;gap:12px;letter-spacing:.02em}
+.try-bar strong:before {content:"";width:10px;height:17px;transform:skew(-17deg);background:var(--trial-yellow);flex-shrink:0}
+.try-bar button {
+  appearance:none;display:flex;align-items:center;gap:12px;min-height:42px;border:0;
+  font:650 14px/1.2 var(--rig-sans);color:var(--rig-ink);background:var(--trial-yellow);
+  padding:0 14px;cursor:pointer;white-space:nowrap;border-radius:0
+}
+.try-bar button:focus-visible {outline:2px solid white;outline-offset:3px}
+.try-bar button:hover {background:white}
+.try-bar button span {font:400 23px/1 Arial,sans-serif}
+.rig-theater iframe {width:100%;height:100%;border:0;display:block;margin:0;background:var(--rig-paper);overscroll-behavior:contain}
+@media(max-width:720px),(max-height:615px) {
+ dialog.rig-theater {width:100%;height:100vh;height:100dvh}
+ .rig-theater .try-bar {padding:calc(5px + env(safe-area-inset-top)) 9px 5px 13px}
+ .try-bar strong {font-size:14px;gap:7px;letter-spacing:0}
+ .try-bar button {gap:6px;padding:0 10px;font-size:13px}
+}
+@media(max-width:380px) { .try-bar strong {font-size:13px} .try-bar strong:before {display:none} }
+@media (prefers-reduced-motion:no-preference) {
+ .rig-try .rig-triangle {transition:translate .2s ease}
+ .rig-try:is(:hover,:focus-visible) .rig-triangle {translate:2px 0}
+ .rig-try {transition:background .18s ease}
+ .rig-theater[open] {animation:try-enter .24s cubic-bezier(.21,.8,.21,1) both}
+ .rig-theater[open]::backdrop {animation:try-shade .2s ease both}
+ @keyframes try-enter {from {translate:0 11px;opacity:.45}}
+ @keyframes try-shade {from {opacity:0}}
+}
+@media print {.rig-try,dialog.rig-theater {display:none!important}}

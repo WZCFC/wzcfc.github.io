@@ -2,9 +2,13 @@
 
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
+<meta charset="utf-8"/>
+<script src="./assets/atlas/art-transition.js"></script>
+<!-- Declare the existing Atlas transition before the external stylesheets start loading. -->
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="noindex,nofollow" name="robots"/>
 <meta content="方寸棋间：面向小初学生与休闲策略玩家的益智棋游。从公益 GameJam 命题、首版开发，到结合真人试玩的设计判断与版本迭代。" name="description"/>
-<title>方寸棋间｜简单的规则，不简单的决策。来一盘方寸棋。</title>
+<title>方寸棋间 · 为什么把图形折扣改成连线返费？｜DESIGN RIG</title>
 <script crossorigin="" src="/assets/fangcun-DGfzOnlK.js" type="module"></script>
 <link crossorigin="" href="/assets/modulepreload-polyfill-P2Xu9kJm.js" rel="modulepreload"/>
 <link crossorigin="" href="/assets/main-rbEPVOnq.js" rel="modulepreload"/>
@@ -19,27 +23,212 @@
 @import url("/assets/fangcun-YShIRrj5.css") layer(archive);
 @import url("/assets/frontend-priority-20260930-images-89f08f79d51e.css") layer(archive);
 @import url("/assets/fangcun-feedback-proof-20261013-08fb8e70394c.css") layer(archive);</style><link href="/assets/atlas/site.css?v=fa906cc0c37c" rel="stylesheet"/>
-<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/></head>
-<body class="module-body theme-blue project-notebook fangcun-page reading-page" data-case-study="true" data-page="fangcun">
+<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/>
+<link rel="stylesheet" href="./assets/atlas/fangcun-play.css"/>
+<script defer src="./assets/atlas/fangcun-play.js"></script>
+<link rel="stylesheet" href="./assets/atlas/fangcun-path.css"/>
+<script defer src="./assets/atlas/navigation.js"></script>
+<link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
+<script defer src="./assets/atlas/portfolio-motion.js"></script>
+<link rel="stylesheet" href="./assets/atlas/try.css"/>
+<script defer src="./assets/atlas/try.js"></script>
+<link rel="stylesheet" href="./assets/atlas/design-paths.css"/>
+<script defer src="./assets/atlas/case-notes.js"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/pool-experiment.css"/><script defer src="/assets/atlas/pool-experiment.js"></script></head>
+<body class="module-body theme-blue project-notebook fangcun-page reading-page" data-page="fangcun">
 <a class="rig-skip" href="#main">跳到主要内容</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
-<main class="chapter-main" id="main"><section class="chapter-cover"><div class="chapter-wrap"><div class="chapter-copy"><a class="chapter-parent" href="/projects.html">游戏作品</a><h1>方寸棋间</h1><p>在共享棋盘上，用有限预算接边扩张。占下这一块，也要想一想：给自己留下了什么，又改变了对手的哪条路？</p><div class="chapter-actions"><a href="#endgame-demo">试一手残局 ↓</a></div></div><div class="chapter-visual"><img alt="方寸棋间对局实机" fetchpriority="high" src="/assets/optimized-20260930/fangcun-card-current-20260922.webp"/></div></div></section><div class="module-main fc-main fc-reframe reading">
-<article class="paper-sheet fc-story" data-sheet="">
-<header class="story-opening" data-intro="">
-
-<p class="story-kicker">方寸棋间 / 当前展示版本 v0.8</p>
-
-<p>面向小初学生与休闲策略爱好者的益智棋游。简单的规则，不简单的决策。来一盘方寸棋。</p>
-<p class="story-byline"><strong>我的职责</strong>除音乐外全栈 · 玩法设计、程序、美术、音效与协作推进</p>
-<p class="story-download"><a class="story-download-link" href="https://pan.baidu.com/s/1nJG5OUljUMCZv6FE6nS6Iw?pwd=6324" rel="noopener noreferrer" target="_blank">下载最新版</a><span class="story-download-meta">Windows / 百度网盘 · 提取码 6324</span></p>
-<p><a class="feedback-entry" href="#external-feedback">新进展：乡村学校拟试玩 / 商业发行方 Demo 反馈 ↓</a></p>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<main class="chapter-main" id="main">
+<section class="chapter-cover">
+<div class="chapter-wrap">
+<div class="chapter-copy">
+<a class="chapter-parent" href="/projects.html#fangcun">游戏作品</a><span class="rig-focus">01　博弈规则</span>
+<h1>方寸棋间</h1>
+<p>两人共用图形池，在 <span style="white-space:nowrap">7 × 7</span> 棋盘上轮流占地，通常占格多的一方赢。原来，抢到某块棋子就能省 1 点。我改成连线才返这 1 点，对手抢先占一格，就能坏我的好事。</p>
+<p class="fc-credit"><strong>我的职责</strong>　除音乐外全栈 · 玩法设计、程序、美术、音效与协作推进</p>
+<div class="chapter-actions">
+<a aria-label="试玩方寸棋间的简化 H5，补线与堵路" class="rig-try" data-caption="方寸棋间 · 补线与堵路" data-game="fangcun" href="./fangcun-h5.html"><span aria-hidden="true" class="rig-triangle"></span>H5 试玩 · 补线与堵路</a>
+<a data-recap-jump="" href="#case-02">看设计取舍 ↓</a>
+<a href="#rule-note">返费设计文档 ↓</a>
+</div>
+</div>
+<div class="chapter-visual"><img alt="方寸棋间对局实机" fetchpriority="high" src="/assets/optimized-20260930/fangcun-card-current-20260922.webp"/></div>
+</div>
+</section>
+<nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav>
+<div class="module-main fc-main fc-reframe reading">
+<article class="paper-sheet fc-story decision-body" data-sheet=""><section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我想让谁玩</p>
+<h2 id="case-head-01">落子前，先看一眼对面的缺口</h2></header>
+<div class="d-copy"><p>我希望中小学生和休闲策略玩家第一盘比谁占得多，第二盘就开始提防对手。</p><p>同一块双格条，横放能补齐自己的线，竖放能堵住对面。要是只盯着自己也能赢，面对面下棋就少了一层乐趣。</p></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02"><span class="d-anchor" id="choice-title"></span>
+<div class="d-line pool-heading"><header class="d-side"><p class="d-tag"><span>02</span>我的设计依据</p><h2 id="case-head-02">先试图形，再改奖励</h2></header></div>
+<div id="human-qa" class="pool-lab" aria-labelledby="qa-title" role="region">
+<header class="pool-knot"><div><b>01　/　图形实验　·　v0.5</b>
+<h3 id="qa-title">多一种图形，能多走哪一步？</h3></div>
+<p>早期棋盘是 8 × 8。两人各有 25 点，共用五个槽，棋子能旋转、不能翻面。我先想知道，T 形和凹形值得多付 2 点吗？再给公共池加几种图形，会不会让先拿棋的人更占便宜？</p></header>
+<div class="pool-schemes">
+<div class="pool-hint">按实验顺序切换，查看六种关键图形的价格与去留。</div>
+<div class="pool-tabs" role="group" aria-label="对照六组图形实验"><button type="button" data-scheme="0" aria-controls="pool-0" aria-pressed="true"><small>01</small>沿用原价</button><button type="button" data-scheme="1" aria-controls="pool-1" aria-pressed="false"><small>02</small>只降价格</button><button type="button" data-scheme="2" aria-controls="pool-2" aria-pressed="false"><small>03</small>加入五格</button><button type="button" data-scheme="3" aria-controls="pool-3" aria-pressed="false"><small>04</small>再加六格</button><button type="button" data-scheme="4" aria-controls="pool-4" aria-pressed="false"><small>05</small>补上反 Z</button><button type="button" data-scheme="5" aria-controls="pool-5" aria-pressed="false"><small>06</small>撤掉六格</button></div>
+<div class="pool-panels" aria-live="polite"><section id="pool-0" data-scheme-panel="0"><div class="pool-strip"><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>6 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>7 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>未入池</b></div><div class="pool-chip out"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>未入池</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>未入池</b></div></div>
+ <div class="pool-read"><div><h4>T 形和凹形各贵 2 点</h4><p>原来的九种图形里，T 形占 4 格收 6 点，凹形占 5 格收 7 点。贴合缺口能省下空间，但要多掏 2 点，可能就买不起下一根双格条。</p></div>
+ <div><em>AI 对局　/　1,500 局</em><p>1,500 局里有 247 局用过 T 形，151 局用过凹形。这个起点让我能单独看调价的影响。</p></div></div></section><section id="pool-1" data-scheme-panel="1"><div class="pool-strip"><div class="pool-chip delta"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>5 点</b></div><div class="pool-chip delta"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>6 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>未入池</b></div><div class="pool-chip out"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>未入池</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>未入池</b></div></div>
+ <div class="pool-read"><div><h4>各降 1 点，先不加新棋子</h4><p>T 形降到 5 点，凹形降到 6 点。两块棋各自仍比面积贵 1 点，但现在手里只剩 5 点时，也有机会用 T 形补缺口。</p></div>
+ <div><em>AI 对局　/　1,500 局</em><p>用过 T 形的对局从 247 局增到 312 局，凹形从 151 局增到 261 局。先手领先却从 4.40 扩到 6.33 个百分点。</p></div></div></section><section id="pool-2" data-scheme-panel="2"><div class="pool-strip"><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>6 点</b></div><div class="pool-chip delta"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>4 点</b></div><div class="pool-chip out"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>未入池</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>未入池</b></div></div>
+ <div class="pool-read"><div><h4>4 点能放 5 格</h4><p>保留降价。在公共池里加一块缺了角的五格，玩家可以用四格的预算抢五格。可它占掉一个补入机会，后面的人未必等得到想要的小块。</p></div>
+ <div><em>AI 对局　/　1,500 局</em><p>有 1,137 局用过它。和只降价相比，平局占比从 29.27% 降到 22.07%。</p></div></div></section><section id="pool-3" data-scheme-panel="3"><div class="pool-strip"><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>6 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>4 点</b></div><div class="pool-chip delta"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip out"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>未入池</b></div></div>
+ <div class="pool-read"><div><h4>大块能抢地，也得有地方放</h4><p>五格照留，再放进一块 5 点的错位六格。放下它能一手占 6 格。棋盘变挤后，一个狭长空位未必容得下它。此时有 11 种图形，原 Z 只有一个朝向及其旋转。</p></div>
+ <div><em>AI 对局　/　1,500 局</em><p>1,500 局里先手赢 588 局，后手赢 591 局，另有 321 局平。先后手相差 3 局，这组最接近。</p></div></div></section><section id="pool-4" data-scheme-panel="4"><div class="pool-strip"><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>6 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>4 点</b></div><div class="pool-chip"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip delta"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>4 点</b></div></div>
+ <div class="pool-read"><div><h4>用 4 点填另一种错位缺口</h4><p>五格、六格都保留，原 Z 和反 Z 各收 4 点。现在有 12 种图形，能填两种方向的缺口。但槽位还是五个，反 Z 也要和其他形状争补入机会。</p></div>
+ <div><em>AI 对局　/　500 局</em><p>在同批 500 个开局里，不加和加入反 Z 时，先手分别领先 2.40 和 3.40 个百分点。差距没有明显缩小。</p></div></div></section><section id="pool-5" data-scheme-panel="5"><div class="pool-strip"><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>T 形</span><b>5 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>凹形</span><b>6 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>新五格</span><b>4 点</b></div><div class="pool-chip out delta"><svg viewBox="0 0 64 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/><rect x="49" y="17" width="14" height="14" rx="2"/></svg><span>六格</span><b>未入池</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg><span>原 Z</span><b>4 点</b></div><div class="pool-chip"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg><span>反 Z</span><b>4 点</b></div></div>
+ <div class="pool-read"><div><h4>留反 Z，少一种大块</h4><p>保留降价、五格、原 Z 和反 Z，只撤掉六格。图形总数回到 11 种，别的形状更容易补进池里，也失去了花 5 点一次抢 6 格的机会。</p></div>
+ <div><em>AI 对局　/　300 局</em><p>在相同的 300 个开局里，有无六格都是先手多赢 19 局。去掉六格，平局反而从 55 局变成 69 局。</p></div></div></section></div></div>
+<details class="pool-metrics"><summary>核对六组 AI 对局的样本和胜负</summary><table><thead><tr><th>规则</th><th>局数</th><th>先手胜</th><th>平局</th><th>后手胜</th></tr></thead><tbody><tr><th scope="row">沿用原价</th><td>1,500</td><td>571</td><td>424</td><td>505</td></tr><tr><th scope="row">只降价格</th><td>1,500</td><td>578</td><td>439</td><td>483</td></tr><tr><th scope="row">加入五格</th><td>1,500</td><td>605</td><td>331</td><td>564</td></tr><tr><th scope="row">再加六格</th><td>1,500</td><td>588</td><td>321</td><td>591</td></tr><tr><th scope="row">补上反 Z</th><td>500</td><td>210</td><td>97</td><td>193</td></tr><tr><th scope="row">撤掉六格</th><td>300</td><td>125</td><td>69</td><td>106</td></tr></tbody></table>
+<p>表中列出各组全部样本。比较改一条规则的影响时，我只取相同种子、相同初始公共池和先手的对局。各组会重复用到同一批开局。模拟里的四格方块收 3 点，当时本机实装收 4 点。</p></details>
+<div id="mirror-match" class="pool-flex">
+<div class="pool-board-side"><div class="pool-caption">落子前　/　8 × 8 <b>蓝 17　橙 23</b></div><div class="pool-matrix" role="img" aria-label="棋盘下沿的四格缺口从第七行第 4、5 格延伸到第八行第 3、4 格。亮点标出可试放的位置。"><i class="sq-B"></i><i class="sq-."></i><i class="sq-."></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-."></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-."></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-. pool-hole"></i><i class="sq-. pool-hole"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-O"></i><i class="sq-."></i><i class="sq-."></i><i class="sq-. pool-hole"></i><i class="sq-. pool-hole"></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-B"></i><i class="sq-B"></i></div>
+<div class="pool-foot">AI 对局 260918483　·　同一盘里的最后一手</div></div>
+<div class="pool-explain"><b>02　/　把两块棋放回同一盘</b>
+<h3>长得这么像，转一下行不行？</h3><p>蓝方剩 4 点，橙方用完了预算。两块棋都在公共池里，都要 4 点。试着填进棋盘下沿标出的四格。</p>
+<div class="pool-tabs pool-try" role="group" aria-label="选择要放的图形">
+<button type="button" data-piece="z" aria-pressed="true"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg>原 Z</button>
+<button type="button" data-piece="turn" aria-pressed="false"><span class="pool-turn"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2"/><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/><rect x="33" y="17" width="14" height="14" rx="2"/></svg></span>转 90°</button>
+<button type="button" data-piece="reverse" aria-pressed="false"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="17" y="1" width="14" height="14" rx="2"/><rect x="33" y="1" width="14" height="14" rx="2"/><rect x="1" y="17" width="14" height="14" rx="2"/><rect x="17" y="17" width="14" height="14" rx="2"/></svg>反 Z</button></div>
+<div class="pool-feedback" aria-live="polite"><strong>原 Z　/　0 个落点</strong><p>上排向左多出一格，碰到已有的蓝棋。标出的缺口朝另一边错开。</p></div>
+<noscript><p>旋转也没有空位。换成反 Z 恰好能补上四格，蓝方 21 格，橙方 23 格。</p></noscript>
+</div></div>
+<div class="pool-verdict"><h3>我为什么留下反 Z？</h3>
+<p>实验报告更看好只有原 Z、保留五格和六格的组合，先后手胜率在这组最接近。再加反 Z 的 500 局里，有 221 局实际用过它。上面那一局，蓝方用它从 17 格补到 21 格，最后仍以 21 比 23 输掉。</p>
+<p>室友试玩两版后，觉得体感接近。我愿意让反 Z 和其他图形分这五个槽，换来一个原 Z 怎么转也填不上的落点。<strong>我最终保留了两种 Z 和两块优惠大图形。</strong> 这次选择解决了缺口朝向的问题，先后手是否更公平还得另测。</p></div>
+</div>
+<div class="d-line pool-follow" id="refund-choice"><header class="d-side"><p class="d-tag">03　/　从图形转到落点</p><h2>为什么改成连线才返钱？</h2></header>
+<div class="d-copy"><p>早期有块五格只收 4 点。我调过图形的价格，也把这块五格最早能进池的时机从第 8 手提前到第 5 手。可它一旦到手，补不补线都省 1 点。</p><p>大块棋子仍会随着对局推进陆续出现。到了 v0.6，我改的是省钱的条件。先按格数付钱，第一次用自己的棋子填满一行或一列，才返 1 点。对手看得出我想补哪一格，也就有机会先占住它。</p><p><a href="./design-decisions.html#square">切换三种规则，看同一块五格的两份账单 ↗</a></p><p>公益项目方审核通过后，计划安排学校试玩。商业发行方试玩后肯定了创意，也指出可玩内容偏少。学生会不会主动再开一局，还要看他们自己怎么玩。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://corporate.mattel.com/brand-portfolio/blokus">Blokus 规则 ↗</a> · <a href="https://www.mygamer.com/majesco-to-release-blokus-on-psp/">销量出处 ↗</a></small><p>据 Majesco 当时的公开资料，Blokus 实体桌游已售出 300 万套。我只拿它判断轮流放图形、争空间有没有人买单。至于学生愿不愿意多算一步预算，还得回到课堂里看。</p></aside></div></div>
+<p class="d-links"><a href="#human-qa">回看六组实验 ↑</a><a href="#decision-seven">查看 v0.5.1 试玩记录 ↗</a><a href="#rule-note">看返费规则文档 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03"><span class="d-anchor" id="moves-title"></span><span class="d-anchor" id="moves"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>03</span>玩家如何选择</p>
+<h2 id="case-head-03">两边都占了 18 格，下一手却不同</h2></header>
+<div class="d-copy"><p>我把价格统一成一格 1 点。每行、每列第一次被同色填满，各返 1 点。先试一盘 H5 残局，我执蓝，双方各有 5 点，D 行和 E 行都只差两格。</p><p>我先看自己能不能凑齐一行，再看对手下一手能省几点。两种走法都花 2 点。按下图给定的橙方回应，双方都会占到 18 格，差别要等我再买图形时才看得出来。</p></div></div>
+<div class="d-media"><div class="fc-pair fc-options">
+<div>
+<h3>横放，先拿返费</h3>
+<div aria-label="蓝方填 D6、D7，橙方填 E6、E7。各连成一行。" class="fc-mini line" role="img"><span class="fc-row"><b>D</b><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue row-piece"></i><i class="sq-blue row-piece"></i></span><span class="fc-row"><b>E</b><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange row-piece"></i><i class="sq-orange row-piece"></i></span></div>
+<p>我补齐 D 行，橙方跟着补齐 E 行，两人各拿回 1 点。</p>
+<div class="fc-balance"><span>5 − 2 + 1</span><strong>双方各剩 4 点</strong></div>
+</div>
+<div>
+<h3>竖放，抢交界的两格</h3>
+<div aria-label="蓝方占 D6、E6，橙方占 D7、E7。两行都无法连成同色横线。" class="fc-mini junction" role="img"><span class="fc-row"><b>D</b><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue"></i><i class="sq-blue col-piece"></i><i class="sq-orange col-piece"></i></span><span class="fc-row"><b>E</b><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-orange"></i><i class="sq-blue col-piece"></i><i class="sq-orange col-piece"></i></span></div>
+<p>我占住 E6，橙方回堵 D7，两人都没拿到返费。</p>
+<div class="fc-balance"><span>5 − 2</span><strong>双方各剩 3 点</strong></div>
+</div>
+</div><p class="decision-note"><strong>横放后我还买得起四格方块，竖放就差 1 点。</strong> 如果落点不变，只关掉返费，两条路线都会变成双方各剩 3 点。堵路还能抢空间，预算上的差别却没了。</p><div class="fc-route-links"><a href="#endgame-demo">分步看橙方怎样回应 ↓</a><a href="#h5">自己试下一手 ↓</a></div></div>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04"><span class="d-anchor" id="test-title"></span><span class="d-anchor" id="test-plan"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样验证</p>
+<h2 id="case-head-04">玩家会提前几手准备连线？</h2></header>
+<div class="d-copy"><p>v0.8 修正了多线只返 1 点的问题。实机复验时，10 点花掉 4 点，补齐两条线返 2 点，剩 8 点。</p><p>我打算挑这一手还不能成线的局面，把玩家随机分成两组。棋盘、图形和预算相同，只改变连线能不能返费。两种落点都合法且同价时，记下各组主动铺路的比例，再问玩家刚才注意到哪一格、为什么这么选。换个棋面撤掉提示，看他还会不会为连线占位。</p><aside class="d-probe"><b>下一轮我会单独看</b><p>我会在开局前标出能铺路和封堵的格子，排除只有一种走法的回合。真有机会堵掉对方返费时，我会单独记下玩家的选择和理由。他想抢的是位置，还是想拦下对方那 1 点？</p></aside></div></div>
+<p class="d-links"><a href="#decision-eleven">查 v0.8 两条线的结算记录 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>我付出的代价</p>
+<h2 id="case-head-05">放弃返费，能守住什么</h2></header>
+<div class="d-copy"><p>如果总能放心补自己的线，玩家根本不用看对手。我得挑有机会封路的棋局，问问玩家更看重抢位置，还是拦下对手那 1 点。</p><p>多一条返费规则，玩家要多算一步，我也得让教学、电脑和结算都认得哪些线已经领过奖励。算错一次，下一手的可买图形就会变。</p></div></div>
+</section>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小试玩</p>
+<h2 id="case-head-06">只做一盘能重来的残局</h2></header>
+<div class="d-copy"><p>我用下面这盘残局把体验压到两手。初玩者先选横放或竖放，再看预算能不能买到四格方块。落点、支付、返费和指定回应都按规则走，随时能悔棋。抽取和倒计时先放一边。</p><p>同样横放，关掉返费重来，A6 还空着却买不起方块了。玩家能讲出原因，换个局面还会调整落点，我再扩展测试。</p></div></div>
+<section aria-labelledby="fc-play-title" class="fc-chapter" data-block="" id="h5">
+<p class="story-kicker">H5 试玩　/　简化残局</p>
+<h2 id="fc-play-title">试试第二手还能不能买方块</h2>
+<p>用相同的走法，分别试试「连线返费」和「假设不返费」。横放后，看看 A6 还能不能放方块。</p>
+<p class="rig-expand"><a aria-label="试玩方寸棋间的简化 H5，补线与堵路" class="rig-try" data-caption="方寸棋间 · 补线与堵路" data-game="fangcun" href="./fangcun-h5.html"><span aria-hidden="true" class="rig-triangle"></span>展开试玩</a> <a href="./fangcun-h5.html" rel="noopener" target="_blank">另开一局 ↗</a></p>
+<div aria-atomic="true" aria-live="polite" class="rig-chess-note" data-takeaway="">
+<strong data-opening="">等你确认第一手</strong>
+<span data-impact="">看看双方各剩几点，下一手还能不能在 A6 放下四格方块。</span>
+<span data-score="" hidden=""></span>
+</div>
+<a class="rig-reflection" data-reflection="" hidden="" href="#refund-choice">为什么把图形折扣改成连线返费？ ↑</a>
+<div aria-label="方寸棋间试玩" class="fc-play" data-fc-play="" role="region"><noscript>启用 JavaScript 即可继续落子。<a href="#moves">查看两种走法的结算对照</a>。</noscript></div>
+<p class="story-byline">你执蓝方，橙方自动回应。双方都不能再落子时，占格多的一方赢。首轮固定回应，随后从固定图形里选，不能重叠或越界。无合法落点时跳过。本段省略抽取、倒计时、敲碎与被困判负，橙方使用简化策略。展开试玩会接着当前棋局，另开一局则独立进行。</p>
+<details class="fc-walk">
+<summary>分步演示 · 先看对手如何回应，再接着下</summary>
+<section aria-labelledby="demo-title" class="endgame-demo" data-widget="" id="endgame-demo">
+<div class="demo-intro"><p class="story-kicker">构造残局 / 试两种选择</p><h3 id="demo-title">同一块双格条，先连自己的线，还是抢路口？</h3><p>你执蓝方。蓝橙各有一行只差右侧两格；同一块双格条，可以横放补线，也可以竖放占住双方的交界。选一个落点，再看橙方的一种回应。</p></div>
+<div class="endgame-board-wrap"><div aria-label="残局棋盘：选择横放或竖放的位置" class="endgame-board" id="endgame-board" role="group"></div><p class="endgame-legend"><span class="blue-key">蓝 / 你</span><span class="orange-key">橙 / 对手</span><span>① 横放　② 竖放</span></p></div>
+<div class="endgame-controls">
+<p class="endgame-piece"><span aria-hidden="true" class="domino-icon"><i></i><i></i></span>这一手使用：双格条</p>
+<dl class="endgame-stats"><div><dt>蓝方剩余预算</dt><dd id="blue-budget">5</dd></div><div><dt>橙方剩余预算</dt><dd id="orange-budget">5</dd></div></dl>
+<div aria-label="选择双格条落点" class="endgame-choices" role="group"><button aria-pressed="false" data-choice="line" type="button"><strong>① 横放 · 补自己的线</strong><span>D6–D7</span></button><button aria-pressed="false" data-choice="junction" type="button"><strong>② 竖放 · 占交界位置</strong><span>D6–E6</span></button></div>
+<button class="demo-place" disabled="" id="endgame-confirm" type="button">先选一个落点</button>
+<button class="demo-place" hidden="" id="endgame-reply" type="button">看看橙方怎样回应</button>
+<button class="demo-reset" hidden="" id="endgame-reset" type="button">重置棋盘，试另一种选择 ↺</button>
+<p aria-live="polite" class="endgame-status" id="endgame-status" role="status">点击棋盘上的 ① / ②，或选择旁边的落点。</p>
+</div>
+<div class="endgame-result" hidden="" id="endgame-result"><h4 id="endgame-result-title"></h4><p id="endgame-result-copy"></p><a hidden="" href="#h5" id="fc-continue">从这个结果接着下 ↑</a></div>
+<p class="endgame-scope">本例只比较这一轮的落点与回应，演示接边、占位与连线；不是完整对局，也不预设唯一最优解。</p>
+<noscript><p>启用 JavaScript 后可以亲自选择落点。横放可补齐蓝方的横线；竖放则占住橙方补线所需的位置。</p></noscript>
+</section>
+</details>
+</section>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样改</p>
+<h2 id="case-head-07">没看见，还是不想堵</h2></header>
+<div class="d-copy"><p>没注意到缺口，就标出差一手的线。看见却算错，就把支付和返还分两步显示。只想到横放，下一轮先让他指出另一种摆法。两种都懂却一直不堵，我再换个堵路收益更高的局面复测。</p></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会带走什么</p>
+<h2 id="case-head-08">先看下一手多出了什么</h2></header>
+<div class="d-copy"><p>下次调资源奖励，我会保留同盘、同走法的对照，先看下一步多出了什么。进入自由续局后，橙方的选位也可能随规则改变，不能拿终局胜负来证明返费有效。如果懂规则的人并没有更频繁地提前布局，我就撤回这个判断。</p></div></div>
+</section>
+<section aria-labelledby="fc-doc-title" class="fc-chapter" data-block="" id="materials">
+<p class="story-kicker">项目资料　/　方寸棋间 v0.8</p>
+<h2 id="fc-doc-title">从规则到实机</h2>
+<p>《方寸棋间》面向小初学生和休闲策略玩家，源于「数与形」公益 GameJam。Windows 版支持本地双人和五档电脑对手。</p>
+<div class="fc-route-links"><a class="story-download-link" href="https://pan.baidu.com/s/1nJG5OUljUMCZv6FE6nS6Iw?pwd=6324" rel="noopener noreferrer" target="_blank">下载 Windows 试玩版 ↗</a><span>百度网盘 · 提取码 6324</span></div>
+<details class="fc-spec" id="rule-note">
+<summary>连线返费设计文档 <span>按 v0.8 规则与迭代记录整理</span></summary>
+<div class="fc-document">
+<h3>让一笔优惠能被提前争取，也能被对手拦下</h3>
+<p>每人初始 21 点，在 7 × 7 共享棋盘上轮流选取公共池图形。首块自由落子，之后接自己的边，不能越界或重叠。</p>
+<dl>
+<dt>支付</dt><dd>按格数扣费。检查落点前先看预算是否够买整块，预计会返还的点数不能预支。</dd>
+<dt>触发</dt><dd>落子后检查本次碰到的行和列。若整行或整列都是自己的颜色，且本局还没领过这条线的奖励，就记一条新线。</dd>
+<dt>返还</dt><dd>每条新线返 1 点，同一手可以累加。余额不超过初始预算。被敲碎后再补同一条线，不能重复领。</dd>
+<dt>反馈</dt><dd>同步更新剩余预算、新完成的线数和实际到账点数。教学与对局采用同一规则。</dd>
+<dt>终局</dt><dd>通常比较占地面积，同分平局。若仍有预算、敲碎次数已耗尽，且已解锁又买得起的图形都无合法落点，则被困方判负。</dd>
+</dl>
+<h3>验收用例</h3>
+<p>下表是按规则推算的预期值。其中，补两条新线这一项也有开发日志里的实机结果可对照。</p>
+<table>
+<thead><tr><th scope="col">本次落子</th><th scope="col">原余额</th><th scope="col">支付</th><th scope="col">返还</th><th scope="col">剩余</th></tr></thead>
+<tbody>
+<tr><th scope="row">竖放堵路</th><td>5</td><td>2</td><td>0</td><td>3</td></tr>
+<tr><th scope="row">横放补一行</th><td>5</td><td>2</td><td>1</td><td>4</td></tr>
+<tr><th scope="row">补两条新线</th><td>10</td><td>4</td><td>2</td><td>8</td></tr>
+<tr><th scope="row">补回已领过的线</th><td>5</td><td>1</td><td>0</td><td>4</td></tr>
+</tbody>
+</table>
+<p><a href="#decision-seven">回看 v0.6 的选择</a>　<a href="#decision-eleven">回看 v0.8 的修正</a></p>
+</div>
+</details>
+<details class="fc-record" id="midgame">
+<summary>实机中盘 <span>另一个双方都能争的位置</span></summary>
 <figure class="story-figure story-cover">
 <div class="midgame-frame" data-widget=""><button aria-label="放大 v0.8 实机中盘" class="image-zoom" data-enlarge=""><img alt="v0.8 实机中盘：蓝橙双方已扩张，D3与E3之间及F2至F4仍有双方可争的空间" height="784" src="/assets/fangcun/story/midgame-v08.png" width="1152"/></button><span aria-hidden="true" class="midgame-hotspot"></span></div>
 <figcaption><span>v0.8 实机中盘</span> 本机按真实规则连续落子所得。<span class="zoom-hint">点击图片放大 ↗</span></figcaption>
 </figure>
 <p class="midgame-reading"><strong>看标出的 D3–E3：</strong>蓝方能从左侧接入，橙方也能从右侧接入。蓝方若先竖放双格条，橙方就不能再用这个落点向左延伸。下方 F2–F4 也仍是双方都能接入的位置。</p>
 <p class="story-caption-rule">选图形 → 旋转接边 → 争取落点。完成连线还能获得预算返还，让这一手影响接下来的选择。</p>
-</header>
+</details>
+<details class="fc-record" id="full-history">
+<summary>完整开发记录 <span>从早期原型到 v0.8 的 12 个问题</span></summary>
 <section aria-labelledby="context-title" class="story-section story-context" data-block="" id="project-context">
 <div class="story-prose">
 <p class="story-kicker">01 / 项目背景与产品定位</p>
@@ -82,36 +271,13 @@
 <div aria-label="图形形状样例" class="shape-examples">
 <figure><span aria-hidden="true" class="shape-mini" data-shape="111010"></span><figcaption><strong>T 形</strong>凸出的一格，让连接位置不同。</figcaption></figure>
 <figure><span aria-hidden="true" class="shape-mini" data-shape="101111"></span><figcaption><strong>凹形</strong>留下凹口，也改变周围落点。</figcaption></figure>
-<figure><span aria-hidden="true" class="shape-mini" data-shape="011110"></span><figcaption><strong>反 Z 形</strong>E 方案增加的错位形状。</figcaption></figure>
+<figure><span aria-hidden="true" class="shape-mini" data-shape="011110"></span><figcaption><strong>反 Z 形</strong>与原 Z 左右相反。旋转无法让两个形状重合。</figcaption></figure>
 </div>
-<article aria-labelledby="qa-title" class="qa-case" id="human-qa">
-<p class="story-kicker">一次真实试玩，怎样进入我的选择 / v0.5</p>
-<h3 id="qa-title">数据更接近的 D，为什么没有成为最终选择？</h3>
-<p><strong>当时的分歧：</strong>对照实验中，D 的先后手胜率更接近，报告倾向推荐 D；我最终选择了 E。</p>
-<p><strong>真人反馈：</strong>室友实际体验几版后，向我反馈 D 和 E 没有明显的体感差别，但 E 多一种图形。</p>
-<p><strong>我的判断：</strong>在这次试玩没有感受到明显体验差异的情况下，我选择保留额外的图形，用 E 继续做后续版本。这是基于试玩反馈的取舍，不是因为 E 的胜率数据更好。</p>
-<p><strong>接着要问：</strong>多一种图形，是否真的带来不同选择？后续又回到费用理解与落点价值的问题，继续用真人对战和对局记录检验。</p>
-</article>
-<h3>继续迭代：让差异来自选择，而不只是规则负担。</h3>
-<p>费用与图形方案之后，我先处理“暂时没有合适图形，却被当作失败”的残局体验。v0.5.1 的真人试玩又暴露出更深的问题：胜负常受超值图形的出现次数左右。我比较了继续调整费用与刷新权重、改动致胜逻辑两条路线，最终选择让连线返费成为值得提前争取的目标。电脑对手和教学也要跟上新的对局重点。</p>
+<p><a href="#human-qa">回看六组价格和图形实验，试放原 Z 和反 Z ↑</a></p>
+<h3>从图形选择到争夺连线</h3>
+<p>后续试玩又把问题带回了图形费用。我选择按面积收费，让连线返费成为能提前争取的回报。<a href="#refund-choice">回看这次取舍 ↑</a></p>
 <p>v0.8 的关注点进一步落在奖励反馈与公平体验：玩家看到的成果，应当与实际收到的回报一致；发现先后手体验差异后，再进行平衡性调整与复查。</p>
 </div>
-<section aria-labelledby="demo-title" class="endgame-demo" data-widget="" id="endgame-demo">
-<div class="demo-intro"><p class="story-kicker">构造残局 / 试两种选择</p><h3 id="demo-title">同一块双格条，先连自己的线，还是抢路口？</h3><p>你执蓝方。蓝橙各有一行只差右侧两格；同一块双格条，可以横放补线，也可以竖放占住双方的交界。选一个落点，再看橙方的一种回应。</p></div>
-<div class="endgame-board-wrap"><div aria-label="残局棋盘：选择横放或竖放的位置" class="endgame-board" id="endgame-board" role="group"></div><p class="endgame-legend"><span class="blue-key">蓝 / 你</span><span class="orange-key">橙 / 对手</span><span>① 横放　② 竖放</span></p></div>
-<div class="endgame-controls">
-<p class="endgame-piece"><span aria-hidden="true" class="domino-icon"><i></i><i></i></span>这一手使用：双格条</p>
-<dl class="endgame-stats"><div><dt>蓝方剩余预算</dt><dd id="blue-budget">5</dd></div><div><dt>橙方剩余预算</dt><dd id="orange-budget">5</dd></div></dl>
-<div aria-label="选择双格条落点" class="endgame-choices" role="group"><button aria-pressed="false" data-choice="line" type="button"><strong>① 横放 · 补自己的线</strong><span>D6–D7</span></button><button aria-pressed="false" data-choice="junction" type="button"><strong>② 竖放 · 占交界位置</strong><span>D6–E6</span></button></div>
-<button class="demo-place" disabled="" id="endgame-confirm" type="button">先选一个落点</button>
-<button class="demo-place" hidden="" id="endgame-reply" type="button">看看橙方怎样回应</button>
-<button class="demo-reset" hidden="" id="endgame-reset" type="button">重置棋盘，试另一种选择 ↺</button>
-<p aria-live="polite" class="endgame-status" id="endgame-status" role="status">点击棋盘上的 ① / ②，或选择旁边的落点。</p>
-</div>
-<div class="endgame-result" hidden="" id="endgame-result"><h4 id="endgame-result-title"></h4><p id="endgame-result-copy"></p></div>
-<p class="endgame-scope">本例只比较这一轮的落点与回应，演示接边、占位与连线；不是完整对局，也不预设唯一最优解。</p>
-<noscript><p>启用 JavaScript 后可以亲自选择落点。横放可补齐蓝方的横线；竖放则占住橙方补线所需的位置。</p></noscript>
-</section>
 <div class="story-prose supporting-intro"><h3 id="archive-title">判断也要落到玩家看得见的地方。</h3><p>让玩家能读懂消耗、收到反馈，并知道下一步可以做什么，是我在规则之外持续处理的另一条线。</p></div>
 <details class="story-details"><summary><span>教学与操作反馈</span><small>在游戏中实际完成一次动作</small></summary><div class="details-body"><figure class="story-figure"><button aria-label="放大敲碎互动教学" class="image-zoom" data-enlarge=""><img alt="通过实际操作学习敲碎与继续行动的教学画面" height="800" loading="lazy" src="/assets/fangcun/story/hammer-lesson.png" width="1280"/></button><figcaption><span>互动教学</span> 将说明转为玩家能完成的动作。</figcaption></figure><p>教学需要跟着规则一起维护。画面上的文字、操作结果与提示要一致，才能让玩家把一次练习带进正式对局。</p></div></details>
 </section>
@@ -137,9 +303,9 @@
 </li>
 <li class="chronicle-stage" id="history-v05">
 <div class="chronicle-version"><span>v0.5 · 图形选择</span><small>2026.09.18</small><p class="qa-tag">真人 QA · 至少 5 人试玩</p></div>
-<div class="chronicle-content"><h3>在实验结果与实际体验之间做选择。</h3><p>室友体验后没有明显感受到两个候选组合的差别；我因此选择保留多一种图形的 E，进入后续验证。</p>
+<div class="chronicle-content"><h3>同价的两个 Z，能填同一个缺口吗？</h3><p>原 Z 只能旋转，不能翻面。两套候选都保留了优惠的五格和六格，区别是要不要再让同价的反 Z 单独进入公共池。</p>
 <details class="chronicle-details"><summary>查看这一阶段的判断<span>1 个问题</span></summary><div class="chronicle-records">
-<article class="chronicle-entry" data-decision="4"><h4>为什么没有直接采用数据更接近的 D？</h4><p><strong>问题与动机：</strong>实验倾向 D，但还需要知道不同组合在真实游玩中有什么差别。</p><p><strong>设计判断：</strong>参考室友连续试玩的反馈：D 与 E 体感差异不明显，而 E 多一种图形。我选择用 E 保留这份形状选择。</p><p><strong>结果与解决：</strong>E 被实装并继续接受试玩；选择依据同时包含实验与真人体验，而不是只看一个胜率结果。</p><p><strong>接着的问题：</strong>更多图形是否真的增加策略，仍要从实际落点与选择中观察，不能只凭数量判断。</p></article>
+<article class="chronicle-entry" data-decision="4"><h4>哪条理由让我愿意再加一种图形？</h4><p>只留原 Z，候选种类少一种，先后手胜率在这轮实验里也最接近。反 Z 能填原 Z 转不进去的空位，但两种形状要共享原来的五个槽位。</p><p>室友玩过两版，觉得体感接近。我选择保留反 Z，让玩家能补另一个方向的缺口。它对先后手平衡的影响还得继续看。</p><p><a href="#human-qa">回看六组实验与最后一手棋 ↑</a></p></article>
 </div></details>
 </div>
 </li>
@@ -156,7 +322,7 @@
 <div class="chronicle-version"><span aria-hidden="true" class="chronicle-alias" id="history-v05-rules"></span><span>v0.6 · 致胜逻辑</span><small>2026.09.19—20</small></div>
 <div class="chronicle-content"><h3>把胜负从抽中超值图形，转向争取连线。</h3><p>v0.5.1 真人试玩后，电脑玩家的加入带来了可玩的单人对局，但胜负手仍常取决于谁拿到更多超值图形。我选择调整致胜点，让连线返费进入双方都能争夺的目标。</p>
 <details class="chronicle-details"><summary>查看这一阶段的判断<span>2 个问题</span></summary><div class="chronicle-records">
-<article class="chronicle-entry" data-decision="7"><h4>超值图形常决定胜负，该继续调费用，还是改致胜点？</h4><p><strong>问题与动机：</strong>v0.5.1 的真人试玩中，双方的胜负手常集中在谁拿到更多次超值图形，例如曾经能用 3 点预算占下 4 格的方块。落点判断的影响被抽到什么图形盖过了。</p><p><strong>设计判断：</strong>我摆出两条路：其一，继续平衡图形与费用，甚至让刷新权重随对局变化，但保留原有胜负逻辑；其二，改变致胜点，让连线返费成为值得提前布局的资源目标。我选择了第二条。</p><p><strong>结果与解决：</strong>图形费用回到更容易理解的一致关系，固定的超值图形不再直接带来额外面积优势；连线开始提供可争取的资源。</p><p><strong>接着的问题：</strong>玩家是否真的会为了连线改变落点，还需要从真人对局中继续观察。</p></article>
+<article class="chronicle-entry" data-decision="7" id="decision-seven"><h4>超值图形常决定胜负，该继续调费用，还是改致胜点？</h4><p><strong>问题与动机：</strong>v0.5.1 的真人试玩让我注意到，谁拿到更多次优惠图形，往往比落在哪儿更让人在意。以早期实装的五格为例，只花 4 点就能占 5 格。</p><p><strong>设计判断：</strong>我考虑过继续调图形价格和刷新权重。但要让对手在棋盘上也能拦下这 1 点，我决定改变优惠条件。图形按面积收费，连线后再返还。</p><p><strong>结果与解决：</strong>图形费用回到更容易理解的一致关系，固定的超值图形不再直接带来额外面积优势；连线开始提供可争取的资源。</p><p><strong>接着的问题：</strong>玩家是否真的会为了连线改变落点，还需要从真人对局中继续观察。</p></article>
 <article class="chronicle-entry" data-decision="8"><h4>连线怎样成为真正值得争夺的胜负手？</h4><p><strong>问题与动机：</strong>统一费用只移除了固定优惠；如果布局没有其他回报，玩家仍可能只比较当下占了多少格。</p><p><strong>设计判断：</strong>让完成连线带来预算返还，鼓励玩家提前铺路，也给对手留下占位、阻断与改线的应对空间。</p><p><strong>结果与解决：</strong>连线返费进入对局的资源循环，教学与界面开始呈现落点之后的回报。</p><p><strong>接着的问题：</strong>当一手同时完成多条线时，奖励结算和玩家看到的反馈必须一致；这成为下一版要解决的问题。</p></article>
 </div></details>
 </div>
@@ -174,7 +340,7 @@
 <div class="chronicle-version"><span aria-hidden="true" class="chronicle-alias" id="history-v05-latest"></span><span>v0.8 · 体验校准</span><small>2026.09.20 · 当前展示版本</small></div>
 <div class="chronicle-content"><h3>让成果得到回应，再回看公平体验。</h3><p>围绕奖励反馈与先后手体验继续检查，区分已经修正的行为和还需要继续观察的效果。</p>
 <details class="chronicle-details"><summary>查看这一阶段的判断<span>2 个问题</span></summary><div class="chronicle-records">
-<article class="chronicle-entry" data-decision="11"><h4>玩家做到了，为什么没有得到相应回报？</h4><p><strong>问题与动机：</strong>一次完成多个连线目标时，实际回报与玩家看到的成果不一致。</p><p><strong>设计判断：</strong>让结算、到账提示和教学共同表达同一次行动的结果。</p><p><strong>结果与解决：</strong>相关结算与反馈问题得到修正，画面与实际结果保持一致。</p><p><strong>接着的问题：</strong>回报改变后，先前对局结果不再直接代表当前体验，需要重新观察。</p></article>
+<article class="chronicle-entry" data-decision="11" id="decision-eleven"><h4>玩家做到了，为什么没有得到相应回报？</h4><p><strong>问题与动机：</strong>一次完成多个连线目标时，实际回报与玩家看到的成果不一致。</p><p><strong>设计判断：</strong>让结算、到账提示和教学共同表达同一次行动的结果。</p><p><strong>结果与解决：</strong>相关结算与反馈问题得到修正，画面与实际结果保持一致。</p><p><strong>接着的问题：</strong>回报改变后，先前对局结果不再直接代表当前体验，需要重新观察。</p></article>
 <article class="chronicle-entry" data-decision="12"><h4>感到先后手不对等，应该从哪里查？</h4><p><strong>问题与动机：</strong>先后手体验差异需要被定位，不能直接归结为某一方资源不够。</p><p><strong>设计判断：</strong>回到具体对局与选择机会，先寻找不对等发生在哪里，再进行平衡性调整。</p><p><strong>结果与解决：</strong>定位到开局体验中的不对等环节，并完成相应调整与功能复查。</p><p><strong>接着的问题：</strong>继续用真人试玩和对局记录观察调整效果，而不沿用旧版本结果。</p></article>
 </div></details>
 </div>
@@ -233,9 +399,29 @@
 </ol>
 <p class="product-next-note"><strong>低优先备忘：</strong>休闲模式海克斯尚无具体规则，待核心体验方向明确后再补出可验证假设。</p>
 </aside>
-<div class="story-end"><p>让玩家每做一次选择，<br/><strong>都能看懂它怎样改变下一步。</strong></p><a href="/projects.html#fangcun">返回项目实验室 ←</a><a href="/resume.html">查看我的简历 →</a></div>
 </section>
-</article>
+</details>
+<div class="fc-route-links fc-more">
+<a href="#version-history">版本时间线</a>
+<a href="#external-feedback">公益项目与发行方反馈</a>
+<a href="#product-next">后续提案</a>
+</div>
+<div class="fc-method">
+<h3>我是怎么拆这个问题的？</h3>
+<p>先固定双方的落点，只拿掉返费，看哪一个选择跟着消失。下一步要回到真人对局，观察玩家会不会为了这 1 点改变落点。</p>
+<div class="fc-route-links"><a href="/systems.html#game-mechanism-analysis">机制与体验变化 ↗</a><a href="/systems.html#teardown-skills">查看全部七项 Skill ↗</a></div>
+</div>
+</section><nav aria-label="阅读其他代表案例" class="rig-related">
+<h2>换个设计问题</h2>
+<div>
+<a href="./linquan.html"><span>规则共创　/　林泉冒险手记</span><strong>替同伴挡一击，谁来定条件？<i aria-hidden="true">↗</i></strong></a>
+<a href="./luck.html"><span>风险与收益　/　撞大运了</span><strong>已经攒到 60 点，为什么还不能花？<i aria-hidden="true">↗</i></strong></a>
+</div>
+</nav><nav aria-label="作品集导航" class="case-next">
+<a href="./index.html#highlights">← 首页代表案例</a>
+<a href="./projects.html#fangcun">全部游戏作品 ↗</a>
+<a href="./resume.html">查看简历 ↗</a>
+</nav></article>
 </div></main>
 <dialog aria-label="图片预览" class="story-image-dialog" id="image-dialog"><button id="close-image" type="button">关闭预览 ×</button><img alt="" id="dialog-image"/></dialog>
 

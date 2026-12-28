@@ -3,54 +3,122 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<script src="./assets/atlas/art-transition.js"></script>
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex,nofollow" name="robots"/>
-<meta content="《林泉冒险手记》游戏策划案例。用战棋接应和河道通行说明玩家怎样通过冒险解锁规则共创。" name="description"/>
+<meta content="《林泉冒险手记》设计手记。把替同伴挡一击的想法写成能试算、能撤下的战棋规则，再用三道 H5 小战斗体验留行动点的代价。" name="description"/>
 <title>林泉冒险手记｜DESIGN RIG</title>
 <script src="./assets/main-D6G2PHvr.js" type="module"></script>
 <style>@import url("./assets/main-vMvouqLi.css") layer(archive);
 @import url("./assets/project-case-CUCSfP1Y.css") layer(archive);
 @import url("./assets/linquan.css") layer(archive);</style><link href="/assets/atlas/site.css?v=fa906cc0c37c" rel="stylesheet"/>
-<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/></head>
-<body class="module-body theme-green project-notebook project-case-page reading-page" data-case-study="true" data-page="linquan">
+<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/><link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
+<script defer src="./assets/atlas/portfolio-motion.js"></script>
+<link rel="stylesheet" href="./assets/atlas/try.css"/>
+<script defer src="./assets/atlas/try.js"></script>
+<link rel="stylesheet" href="./assets/atlas/case-notes.css"/>
+<script defer src="./assets/atlas/navigation.js"></script>
+<script defer src="./assets/atlas/case-notes.js"></script>
+<link rel="stylesheet" href="./assets/atlas/design-paths.css"/>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/case-studies-v3.css"/>
+<script src="/assets/atlas/case-studies-v3.js" defer></script>
+</head>
+<body class="module-body theme-green project-notebook project-case-page reading-page" data-page="linquan">
 <a class="rig-skip" href="#main">跳到主要内容</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
-<main class="chapter-main" id="main"><section class="chapter-cover"><div class="chapter-wrap"><div class="chapter-copy"><a class="chapter-parent" href="/projects.html">游戏作品</a><h1>林泉冒险手记</h1><p>带队出门，用一句话提议新规则，再带着战果和新走法回营。</p><div class="chapter-actions"><a href="https://github.com/WZCFC/wzcfc.github.io/releases/download/linquan-windows-20261122-r2/linquan-adventure-windows-r2.zip">下载 Windows 试玩 ↓</a><a href="#shield">看举盾接应 ↓</a></div><p>Windows 10/11 · r2 · 约 69 MB。完整解压后双击 Linquan.exe。完整流程需使用自己的模型 API Key，启动器内的两个副本样本可单独试玩。</p></div><div class="chapter-visual"><img alt="林泉远征的渡河石步" fetchpriority="high" src="/assets/linquan/river-stones.webp"/></div></div></section><div class="module-main case-main linquan-main reading">
-<article class="paper-sheet linquan-paper" data-sheet="">
-<header class="linquan-hero" data-intro="">
-<div>
-<p class="notebook-label">3D 体素探索 × 原地战棋 · PC 单人原型</p>
-<p>你可以提议让举盾的队长替队友分担伤害，也可以拿一份草敷换河上的近路。世界模型拟好条款，游戏核算站位和代价，你决定是否采纳。</p>
-<p><strong>我负责</strong> 玩法方向、规则边界、实机验收与 MVP 交付。Codex 协助实现原型和测试工具。</p>
-<div class="linquan-actions">
-<a class="notebook-button" href="https://zaohua.qq.com/play/01a1fda2-9f6a-71e5-93b0-4d80f81b9b6a" rel="noopener noreferrer" target="_blank">在造化工坊试玩 <span aria-hidden="true">↗</span></a>
-<a class="notebook-text-link" href="./assets/linquan/design-proposal.pdf">阅读公开策划案（PDF） <span aria-hidden="true">→</span></a>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<main class="chapter-main case-notes" id="main">
+<section class="chapter-cover">
+<div class="chapter-wrap">
+<div class="chapter-copy">
+<a class="chapter-parent" href="/projects.html#linquan">游戏作品</a><span class="rig-focus">02　规则共创</span>
+<h1>林泉冒险手记</h1>
+<p>队长已经举起盾了，还剩 1 点行动。拿去补刀，还是留着替同伴挡一下？我想让玩家自己定，队长在什么情况下才出手救人。</p>
+<p class="nc-byline">3D 体素探索 × 战棋 · PC 单人原型<br/>我负责玩法方向、规则边界、实机验收和 MVP 交付。Codex 协助实现原型和测试工具。</p>
+<div class="chapter-actions">
+<a aria-label="试玩林泉冒险手记的简化 H5，举盾接应" class="rig-try" data-caption="林泉冒险手记 · 举盾接应" data-game="linquan" href="./linquan-h5.html"><span aria-hidden="true" class="rig-triangle"></span>H5 试玩 · 举盾接应</a>
+<a data-recap-jump="" href="#case-03">看接应试算 ↓</a>
+<a href="./assets/linquan/design-proposal.pdf">策划案 PDF ↗</a>
 </div>
+</div>
+<div class="chapter-visual"><img alt="林泉营地实机，远征出发与回营整备的地方" fetchpriority="high" src="/assets/linquan/camp.webp"/></div>
+</div>
+</section>
+<nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav>
+<div class="module-main case-main linquan-main reading">
+<article class="paper-sheet linquan-paper decision-body" data-sheet=""><section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我想让谁玩</p>
+<h2 id="case-head-01">我能不能替他挡一下</h2></header>
+<div class="d-copy"><p>同伴只剩半血，下一击就要落下，举盾的队长就在旁边。我想让喜欢琢磨小队站位的战棋玩家，能把手里的盾往同伴那边挪一挪。</p><p>具体什么时候替同伴挡，我交给玩家来定。要是连什么时候能挡、谁会掉血都说不准，我也不敢拿同伴试。</p></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02"><span class="d-anchor" id="cycle"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>我的设计依据</p>
+<h2 id="case-head-02">那座走不过去的木桥</h2></header>
+<div class="d-copy"><p>我试过让模型同时安排副本结构和房间内容。有一次，木桥被当成了摆设，道路没接上。后来我让程序先连通六个房间，再请模型填委托和首领。</p><p>接应也这样分工。模型拟条款，玩家确认，游戏按条件扣血。至于多少人愿意停下来等模型拟案，我没有市场数据。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://store.steampowered.com/app/590380/Into_the_Breach/?l=english">Into the Breach ↗</a></small><p>Steam 英文评测超过 1.2 万条。我拿它对照小队战棋里预判下一击的场景，但喜欢预判战局的人，愿不愿意亲手拟一条规则，还得单独试。</p></aside></div></div>
+<p class="d-links"><a href="./assets/linquan/design-proposal.pdf#page=15">看副本工坊记录 · 第 15 页 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03"><span class="d-anchor" id="linquan-shield"></span><span class="d-anchor" id="shield"></span>
+<div class="d-line st-intro"><header class="d-side"><p class="d-tag"><span>03</span>玩家如何选择</p>
+<h2 id="case-head-03">出发前，先看看谁替谁挨打</h2></header>
+<div class="d-copy"><p>我把提案放在首战后。盾锤战士已经学会举盾，也有了想保护的同伴，玩家才有理由说「我想替他挡一下」。在 PC 原型里，模型先拟案，玩家能在出发前试算、确认或撤下。示例里，队长和敌人分站同伴两侧，同伴剩 9 / 18 血时能触发，换成 10 / 18 就不行。</p><p>H5 用预写条款，不接模型，也不检查半血。举盾花 1 点行动点（AP），每次接应还得预留 1 AP。第一题只有一次来袭，我对照装上和撤下。到第三题两面来袭，我把问题换成先少挨一击，还是把行动点都留给接应。</p></div></div>
+<section class="st-lesson st-shield" id="study-shield" data-study="shield" aria-labelledby="study-shield-title" hidden>
+<div class="st-heading"><div><small>H5 预写条款  /  结算推演</small><h3 id="study-shield-title">我把最后 1 点行动留给谁？</h3></div><div role="group" aria-label="同伴受击场景" class="st-switch"><button type="button" data-st-action="scene" data-st-value="0" aria-pressed="true">余盾</button><button type="button" data-st-action="scene" data-st-value="1" aria-pressed="false">两面来袭</button></div></div>
+
+<div class="st-ap-grid"><div class="st-ap-actions">
+<strong data-st-slot="start"></strong><div class="st-scene-option" data-st-plan="0"><div role="group" aria-label="出发前是否装入" class="st-switch"><button type="button" data-st-action="rule" data-st-value="0" aria-pressed="false">撤下条款</button><button type="button" data-st-action="rule" data-st-value="1" aria-pressed="true">装入条款</button></div></div><div class="st-scene-option" data-st-plan="1"><div role="group" aria-label="战斗中选择" class="st-switch"><button type="button" data-st-action="counter" data-st-value="0" aria-pressed="false">只举盾</button><button type="button" data-st-action="counter" data-st-value="1" aria-pressed="true">先补刀，再举盾</button></div></div>
+<div class="st-ap-steps" data-st-resource="ap"></div>
+<small data-st-slot="ap"></small></div>
+<div class="st-health">
+<div class="st-vital"><span>队长</span><div data-st-hp="leader"></div><b data-st-slot="leader"></b></div>
+<div class="st-vital"><span>同伴</span><div data-st-hp="ally"></div><b data-st-slot="ally"></b></div>
+<small data-st-slot="hits"></small></div></div>
+<div class="st-caption"><div data-st-result="" role="status" aria-atomic="true">留 1 AP 接应，让队长承担 3 点伤害。</div><a href="#h5">去余盾题试试 ↓</a></div>
+</section>
+
+<details class="d-source st-extra"><summary>看「余盾」题的站位与伤害分配</summary><div class="d-media"><div class="nc-pair nc-combat">
+<figure class="story-figure">
+<img alt="第一题，30 血队长和 18 血林兽分站在 9 血同伴两侧，林兽正要攻击同伴" decoding="async" height="469" loading="lazy" src="./assets/atlas/notes-team.png" width="657"/>
+<figcaption>H5 第一题「余盾」　·　常规回合有 3 AP，这题从贴近同伴、还剩 2 AP 开始。</figcaption>
+</figure>
+<div>
+<p>先花 1 AP 举盾，再结束回合。两次都这么做，只改一件事，出发前要不要<strong>装入接应条款</strong>。</p>
+<div aria-label="同一击的伤害分配" class="nc-damage" role="group">
+<div class="nc-row">撤下条款 <span>同伴剩 1 血</span></div>
+<div class="nc-hits"><span>同伴承受 8 点</span></div>
+<div class="nc-row">装入条款 <span>同伴剩 4 血</span></div>
+<div class="nc-hits"><b>队长 3 点</b><span>同伴 5 点</span></div>
+</div>
+<p>全队一共还是挨了 8 点。<strong>队长要拿自己的 3 点生命和预留的 1 AP，换同伴多留 3 点血。</strong>要是举盾后自动减伤，玩家就用不着为救人特意留着最后 1 AP 了。</p>
+</div>
+</div></div></details>
+<details class="d-source"><summary>出发前怎么试算？看 PC 原型的提案和试算画面</summary><div class="d-original"><div class="nc-pair nc-terms">
+<div>
+<p class="nc-label">营地手记　/　出发前</p>
+<h2 id="linquan-cycle">同伴只剩半血，我想替他挡三点</h2>
+<p>还没遇到麻烦就问玩家想改哪条规则，可能太早了。我把接应放在首战之后。等盾锤战士学了盾系天赋、结了伴，玩家才知道手里有什么招、谁需要帮忙。</p>
+<p>玩家用自己的话说想法，世界模型拟出条件。<strong>我把确认这一步留给玩家</strong>，让他在带进下一战之前，先看看这条规则什么时候会失效。</p>
+<p>这份试案里，队长举盾，和敌人分站同伴两侧，还得留 1 点行动点（AP）。同伴有 <mark>9 / 18</mark> 点生命时能接应，换成 <strong>10 / 18</strong>，就得自己吃下整击。</p>
 </div>
 <figure>
-<img alt="林泉营地实机画面，体素建筑和道路构成远征出发与回营整备的枢纽" decoding="async" fetchpriority="high" height="339" src="./assets/linquan/camp.webp" width="628"/>
-<figcaption>林泉营地实机画面 · 公开策划案第 1 页</figcaption>
+<a href="./assets/linquan/design-proposal.pdf#page=12"><img alt="PC 原型中的示例输入、拟定的接应条款和装入前的两种试算" height="340" src="./assets/atlas/notes-guard.jpeg" width="521"/></a>
+<figcaption>PC 原型中的示例输入与试算　·　<a href="./assets/linquan/design-proposal.pdf#page=12">策划案第 12 页 ↗</a></figcaption>
 </figure>
-</header>
-<nav aria-label="案例目录" class="linquan-links">
-<a href="#cycle">远征循环</a>
-<a href="#shield">战棋接应</a>
-<a href="#river">东岸通行</a>
-<a href="#verification">原型验证</a>
-</nav>
-<section aria-labelledby="linquan-cycle" class="linquan-section" data-block="" id="cycle">
-<h2 id="linquan-cycle">这一次的经历，改变下一次出发</h2>
-<ol aria-label="从出发到再出发的远征循环" class="linquan-cycle">
-<li><strong>带目标出发</strong><span>选同伴与物资</span></li>
-<li><strong>探索和战棋</strong><span>用行动点走位、出招</span></li>
-<li><strong>回营报告</strong><span>保存见闻、结算与消耗</span></li>
-<li><strong>解锁规则共创</strong><span>采纳条款，再带队出门</span></li>
-</ol>
-<p>成长分两条线。角色学会新招式，冒险经历则开放世界模型可拟的规则。盾锤战士打完首战、学会盾系天赋并结伴后，可以拟接应条款。亲眼看到洞穴首领出招、回营报告后，才有资格改写东岸的通行条件。</p>
+</div></div></details>
 </section>
-<section aria-labelledby="linquan-shield" class="linquan-section" data-block="" id="shield">
-<h2 id="linquan-shield">举盾后剩 1 AP，补刀还是留给同伴？</h2>
-<p>邻格敌人一锤能倒，就用掉 1 点行动点，少挨它一次出手。如果这一锤消不掉威胁，可以贴近同伴举盾，把 1 AP 留给敌方回合的接应。这样会少打一次攻击，还要由队长承担部分伤害。</p>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样验证</p>
+<h2 id="case-head-04">撤掉条款，能不能回到原样</h2></header>
+<div class="d-copy"><p>我在 PC 上依次试了未装、装入和撤下。撤下后两人的血量、剩余行动点都和第一轮相同。</p><p>我想再请 3 位初见玩家来试。先不指路，看他们遇险后会不会找共创入口。我会记下谁点了入口、看了试算、采纳了方案，下一战又有没有留点。受击前请玩家预测谁会掉血，再换组敌人，看他会不会改打法。</p><aside class="d-probe"><b>下一轮我会单独看</b><p>我打算把“看过试算后的预测”和“实际受击”配成一组。如果他能预测却没留点，就追问他是不是把 AP 花在了更划算的行动上。</p></aside></div></div>
+<details>
+<summary>为什么第三题「两面来袭」里，只举盾救不下人？</summary>
+<p>两只林兽各打 8 点。只举盾，余下 2 AP 能让队长接两次，共分担 6 点。剩下 10 点仍落到只有 9 点生命的同伴身上。</p>
+<p>上方那只恰好只有 6 点生命。先花 1 AP 用锤击打掉它，等于消掉一整次 8 点攻击。再举盾，留最后 1 AP 接应另一击，同伴就能剩下 4 点生命。<strong>我想让人先数清还有几次攻击，再决定这回合要留多少力气。</strong></p>
+</details><details>
+<summary>核对 PC 原型的同一击，撤下条款后还能回到原状吗？</summary>
 <table class="linquan-table">
 <caption>同一棋面受到 8 点伤害后的结算 · 公开策划案第 6 页</caption>
 <thead><tr><th scope="col">接应规则</th><th scope="col">队长生命</th><th scope="col">同伴生命</th><th scope="col">预留 AP</th></tr></thead>
@@ -60,11 +128,18 @@
 <tr><th scope="row">撤下再演练</th><td>30</td><td>1</td><td>1</td></tr>
 </tbody>
 </table>
-<p>全队仍承受 8 点伤害。接应改变了谁承伤，也让“把行动点打空”和“留一点保人”在同一回合各有用处。</p>
+<p><a href="./assets/linquan/design-proposal.pdf#page=6">查看三次受击记录 ↗</a></p>
+</details>
 </section>
-<section aria-labelledby="linquan-river" class="linquan-section" data-block="" id="river">
-<h2 id="linquan-river">同一份草敷，是补给，也是通行代价</h2>
-<p>从洞穴回来后，砾叔给你一份草敷。东岸路牌先展示条款，草敷实际交付后才开石步。你也可以留药绕南路，进战后花 1 AP 自救，最多回复 8 点生命。</p>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>我付出的代价</p>
+<h2 id="case-head-05">如果补刀能直接解决敌人呢？</h2></header>
+<div class="d-copy"><p>H5 第三题里，两只林兽各打 8 点。按起始站位直接举盾，队长能接两次、分担 6 点，可同伴只剩 9 点血，扛不住剩下的 10 点。如果先花 1 AP 打掉上方那只林兽，再举盾接一次，同伴还能剩 4 点。</p><p>如果举盾自动减伤，最后一点就可以放心花完。保留接应也有代价，我要维护站位、扣点和多次受击的结算顺序。</p></div></div>
+<details class="d-source"><summary>另一道选择 · 交出草敷过河，下一战还能留给谁？</summary><div class="d-original"><section aria-labelledby="linquan-river" data-block="" id="river">
+<p class="nc-label">东岸路牌　/　回营之后 · PC 原型</p>
+<h2 id="linquan-river">能改规则以后，还要不要交过路费？</h2>
+<p>亲眼见过洞穴首领出招，回营报告，才有资格商量东岸怎么过。砾叔给了一份草敷。假如路牌一批准就能过河，这趟远征便多了一条免费的近路。</p>
+<p>所以我把<strong>批准和交付分开</strong>。交出草敷，河上才开石步。舍不得交，就绕南路，进战后还可以花 1 AP 用它给自己回最多 8 点生命。</p>
 <div class="linquan-river-grid">
 <figure>
 <img alt="实机画片渡河余盾，记录交药后走石步的远征" decoding="async" height="329" loading="lazy" src="./assets/linquan/river-stones.webp" width="509"/>
@@ -75,21 +150,51 @@
 <figcaption>留草敷，绕南路 ·《渡河无盾》</figcaption>
 </figure>
 </div>
-<p>路线、交付和战果都能写回存档，首胜后进入手记画册。两张画片来自公开策划案第 9 页的同一起点对照。</p>
+<p>从同一检查点出发，走石步的那次批准了照路人为队长加盾，绕南路的那次让照路人照常行动。两次都在第 2 回合获胜，队长剩 19 点生命。重新读档，画册里各自留下了走过的路和用过的药。<strong>能确认的是游戏记住了选择。两条路是否一样划算，还得把战斗方案固定下来再试。</strong> <a href="./assets/linquan/design-proposal.pdf#page=9">对照原记录 ↗</a></p>
+</section></div></details>
 </section>
-<section aria-labelledby="linquan-verification" class="linquan-section" data-block="" id="verification">
-<h2 id="linquan-verification">把提案交给模型，把结算交给游戏</h2>
-<p>早期尝试让模型一起生成副本骨架和房间内容，木桥连接件被当成了摆设。我把连通性收回到程序，先保证六房骨架可走，再让模型按房间补委托、摆设和首领。独立工坊已跑通直达和全探索两条路线。</p>
-<dl class="linquan-verification">
-<div><dt>原型已验证</dt><dd>普通新档走通两段引导。接应受击、交付草敷后通行、首胜画片留档都有实机或专项对照。</dd></div>
-<div><dt>下一轮试玩</dt><dd>看初见玩家能否自行找到共创入口，何时愿意留 1 AP，以及回营后会不会想好下一趟要做什么。</dd></div>
-</dl>
-<div class="linquan-actions">
-<a class="notebook-button" href="./assets/linquan/design-proposal.pdf#page=14">查阅公开策划案的验证记录 <span aria-hidden="true">→</span></a>
-<a class="notebook-text-link" href="./projects.html#linquan">返回项目实验室</a>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小试玩</p>
+<h2 id="case-head-06">先试一条预写规则</h2></header>
+<div class="d-copy"><p>我会先给初见玩家一条预写规则。从装入到受击，走位、举盾、留点和分伤都得真算。H5 的三道预设题没接入模型，也不检查半血门槛。</p><p>第一题里，我会请玩家举盾后留 1 AP，重来时撤下条款，再挨同一击。等玩家能判断何时值得救人，我再比较自由拟案和预写方案的价值。</p></div></div>
+<div class="nc-trial" id="h5">
+<a aria-label="试玩林泉冒险手记的简化 H5，举盾接应" class="rig-try" data-caption="林泉冒险手记 · 举盾接应" data-game="linquan" href="./linquan-h5.html"><span aria-hidden="true" class="rig-triangle"></span>H5 试玩 · 举盾接应</a>
+<div><strong>先装着条款举盾，再撤下试一次。</strong><p>举盾后点「结束回合」。再点「重来」，取消勾选，重复同一套动作。H5 只呈现三道预设战斗，按相邻、举盾和剩余 AP 判定，固定分担 3 点。自由拟案和试算在 PC 原型里。</p></div>
+</div><p aria-live="polite" class="nc-result" data-takeaway="">结束回合后返回，这里会留下刚才那次交手的结果。</p><a class="rig-reflection" data-reflection="" hidden="" href="#cycle">这条接应规则是怎么定下来的？ ↑</a>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07"><span class="d-anchor" id="linquan-verification"></span><span class="d-anchor" id="verification"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样改</p>
+<h2 id="case-head-07">玩家知道自己能改规则吗？</h2></header>
+<div class="d-copy"><p>我验收时发现共创入口难找，装备代价也不清楚，打算在回营时补上入口。算错分伤，就让试算并排显示两人血量。没想过补刀，就换成一锤能打倒的敌人。两种做法都懂却嫌分伤不值，我再换组血量复测。</p></div></div>
+<p class="d-links"><a href="./assets/linquan/design-proposal.pdf#page=17">对照下一轮计划 · 第 17 页 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会带走什么</p>
+<h2 id="case-head-08">自由输入值得等吗</h2></header>
+<div class="d-copy"><p>下次做规则共创，我会保留试算和撤下选项。固定敌人、库存和方案数，轮换预写条款和模型拟案，记下等待时间和选择理由。如果两组总做出相同选择，拟案只是让人多等，我就先把预写方案做好。</p></div></div>
+</section>
+<section aria-labelledby="linquan-materials" data-block="" id="materials">
+<p class="nc-label">继续探索　/　完整远征</p>
+<h2 id="linquan-materials">从营地出发，带着手记回来</h2>
+<div class="sheet-links">
+<a href="https://github.com/WZCFC/wzcfc.github.io/releases/download/linquan-windows-20261122-r2/linquan-adventure-windows-r2.zip">下载 Windows 试玩 ↓</a>
+<a class="notebook-button" href="https://zaohua.qq.com/play/01a1fda2-9f6a-71e5-93b0-4d80f81b9b6a" rel="noopener noreferrer" target="_blank">在造化工坊试玩 <span aria-hidden="true">↗</span></a>
+<a href="./assets/linquan/design-proposal.pdf">公开策划案 PDF ↗</a>
+<a href="./assets/linquan/design-proposal.pdf#page=14">原型验证记录 ↗</a>
 </div>
-</section>
-</article>
-</div></main>
+<p class="case-scope">Windows 10/11 · r2 · 约 69 MB。完整解压后双击 Linquan.exe。完整流程需使用自己的模型 API Key，启动器内的两个副本样本可单独试玩。</p>
+</section><nav aria-label="阅读其他代表案例" class="rig-related">
+<h2>换个设计问题</h2>
+<div>
+<a href="./luck.html"><span>风险与收益　/　撞大运了</span><strong>已经攒到 60 点，为什么还不能花？<i aria-hidden="true">↗</i></strong></a>
+<a href="./fangcun.html"><span>博弈规则　/　方寸棋间</span><strong>同一块棋，横放和竖放差在哪？<i aria-hidden="true">↗</i></strong></a>
+</div>
+</nav><nav aria-label="作品集导航" class="case-next">
+<a href="./index.html#highlights">← 首页代表案例</a>
+<a href="./projects.html#linquan">全部游戏作品 ↗</a>
+<a href="./resume.html">查看简历 ↗</a>
+</nav></article>
+</div>
+</main>
 <footer class="rig-foot"><div><a href="/">DESIGN RIG</a><a href="/projects.html">游戏作品</a><a href="/resume.html">简历档案 ↗</a></div></footer><div aria-live="polite" class="rig-pending" hidden="" role="status"></div></body>
 </html>

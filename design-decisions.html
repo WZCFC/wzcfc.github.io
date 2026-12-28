@@ -1,0 +1,246 @@
+<!doctype html>
+<html class="page-systems" lang="zh-CN"><head><meta charset="utf-8"/>
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
+<meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#eeeee8" name="theme-color"/><title>我的游戏设计思考流程｜DESIGN RIG</title><link href="./assets/atlas/navigation.css?v=3519a9437d41" rel="stylesheet"/><script defer="" src="./assets/atlas/navigation.js"></script><link rel="stylesheet" href="/assets/atlas/site.css?v=fa906cc0c37c">
+<script defer src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link rel="stylesheet" href="./assets/atlas/cover-illustrations.css?v=13751519d436"><link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
+<script defer src="./assets/atlas/portfolio-motion.js"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/decision-lab.css"/>
+<link rel="stylesheet" href="/assets/atlas/oak-review.css"/>
+<link rel="stylesheet" href="./assets/atlas/design-thinking.css"/>
+<link rel="stylesheet" href="./assets/atlas/journey.css"/><script defer src="./assets/atlas/journey.js"></script>
+<noscript><style>.jr-demo .jr-picks,.jr-frames,.jr-budget label,.jr-turn{display:none!important}.jr-stage .jr-copy .jr-step-copy{padding-top:18px}.jr-demo{align-self:start}.journey .jr-proof{margin-top:20px}</style></noscript></head><body><a class="skip" href="#main">跳到正文</a><header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="./index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav aria-label="作品集栏目" class="main-nav"><a href="./index.html">总览</a><a href="./projects.html">作品</a><a aria-current="page" href="./systems.html">研究</a><a href="./field.html">我的其他履历</a></nav><a class="cv" href="./resume.html">简历档案 <span>↗</span></a></div></header><main class="thinking lab-handbook journey" id="main">
+<header class="jr-top"><div class="d-width">
+  <div class="jr-deck"><a class="jr-home" href="./systems.html#original-design">← 系统研究</a>
+  <h1>我的游戏设计<span>思考流程</span></h1>
+  <p>明明是张救命的牌，为什么用它还得掉血？<br/>做自己的棋盘游戏时，我也碰到过类似的难题。</p>
+  <a class="jr-go" href="#warrior">试着改一张「祭品」 <span aria-hidden="true">↓</span></a></div>
+  <div class="jr-art" aria-hidden="true">
+   <img width="520" height="424" src="./assets/atlas/thinking-board.svg" alt=""/>
+   <div class="jr-stack"><div class="jr-ace"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path fill="#64c4ff" d="M9 15 35 5l26 10c-1 28-8 36-26 50C16 52 10 44 9 15Z"/><path fill="#357fe7" stroke="none" d="M35 9v51c16-13 21-20 22-42Z"/><path d="m22 32 9 9 17-17" stroke="white" stroke-width="5"/></svg></div><div class="jr-ace"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path fill="#e65138" d="M35 61 8 35V16h8V9h13l6 8 6-8h13v7h8v19Z"/><path stroke="#fff3da" d="M17 29v-8h8"/></svg></div><div class="jr-ace"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path d="M39 4 12 40h21l-5 26 32-40H39l9-22Z" fill="#f8e546"/></svg></div></div>
+  </div>
+</div></header>
+<nav class="section-rail decision-nav jr-rail" aria-label="分三遍看设计判断"><div>
+<a href="#warrior"><span>01</span>杀戮尖塔 2</a>
+<a href="#square"><span>02</span>方寸棋间</a>
+<a href="#path-map"><span>03</span>流程图</a>
+<a href="#records">复盘记录</a>
+</div></nav>
+<article class="decision-body d-independent">
+<section class="jr-part" id="warrior" data-chapter="warrior" aria-labelledby="warrior-title">
+ <header class="jr-intro"><div><b>第一遍　/　如果让我改一张牌</b><h2 id="warrior-title">《杀戮尖塔 2》铁甲战士</h2></div><p>战士手里攥着两张防御，能量却用完了。眼看要挨 9 点伤害，花 6 点血再出牌，划算吗？我拿一段公开回放做对照，另外三种改法都是我的假设。</p></header>
+ <nav class="jr-steps" aria-label="《杀戮尖塔 2》铁甲战士的五个步骤"><a class="jr-step" href="#warrior-1" data-index="0"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="8"/><path d="m20 20 16-16m-6 0h6v6"/></svg><small>01</small>设计目标</a><a class="jr-step" href="#warrior-2" data-index="1"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14v-4a3 3 0 0 1 3-3h5m10 0h5a3 3 0 0 1 3 3v4M7 26v4a3 3 0 0 0 3 3h5m10 0h5a3 3 0 0 0 3-3v-4M4 20h32M12 16v8m16-8v8"/></svg><small>02</small>难点在哪</a><a class="jr-step" href="#warrior-3" data-index="2"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35V20C20 11 8 18 8 8m0 0 5 5M8 8l-5 5M20 23c0-14 12-5 12-15m-5 5 5-5 5 5"/></svg><small>03</small>方案取舍</a><a class="jr-step" href="#warrior-4" data-index="3"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 11 10 9L6 29M18 11l10 9-10 9M34 8v24"/></svg><small>04</small>后续影响</a><a class="jr-step" href="#warrior-5" data-index="4"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="m25 25 11 11M12 13c0-6 9-5 8 0 0 3-4 3-4 6m0 4h.01"/></svg><small>05</small>怎么验证</a></nav>
+ <div class="jr-stage">
+ <div class="jr-workshop jr-demo" data-rule="original">
+  <div class="jr-screen-head"><span>祭品　/　0 费 · 打出后消耗</span><strong data-edition>原牌</strong></div>
+  <div class="jr-versions" role="group" aria-label="改写祭品的规则">
+   <button type="button" data-edit="original" aria-pressed="true">原版</button>
+   <button type="button" data-edit="free" aria-pressed="false">不扣血</button>
+   <button type="button" data-edit="energy" aria-pressed="false">不抽牌</button>
+   <button type="button" data-edit="borrow" aria-pressed="false">预支能量</button>
+  </div>
+    <div class="jr-hand"><div class="jr-mini" data-icon="heart"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path fill="#e65138" d="M35 61 8 35V16h8V9h13l6 8 6-8h13v7h8v19Z"/><path stroke="#fff3da" d="M17 29v-8h8"/></svg><svg class="jr-glyph jr-debt" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path d="M39 4 12 40h21l-5 26 32-40H39l9-22Z" fill="#f8e546"/></svg><span data-cost-label>立即付出</span><b data-cost>6 点生命</b></div><div class="jr-mini" data-icon="energy"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path d="M39 4 12 40h21l-5 26 32-40H39l9-22Z" fill="#f8e546"/></svg><span>本回合</span><b>＋2 能量</b></div><div class="jr-mini" data-icon="shield"><svg class="jr-glyph" viewBox="0 0 70 70" fill="#84c6ff" stroke="#162433" stroke-linejoin="round" stroke-width="3.5" aria-hidden="true"><g transform="rotate(-16 35 48)"><rect x="13" y="10" width="32" height="47" rx="4"/></g><rect x="26" y="9" width="32" height="49" rx="4" fill="#fff1c9"/><path d="M42 19l10 14-10 14-10-14Z" fill="#3041c7"/></svg><span>补充手牌</span><b data-draw>抽 3 张</b></div></div>
+  <div class="jr-reason" aria-live="polite" aria-atomic="true"><b data-ask>这 6 点血，手里的牌能赚回来吗？</b><span data-effect>有防御时，能算出少掉多少血。没有防御，就得赌新抽的三张牌能不能救命。</span></div>
+  <div class="jr-probe">
+   <div>假设血量充足，能量用完，还差 9 点格挡</div>
+   <div class="jr-picks" role="group" aria-label="替换战士手中的牌">
+    <button type="button" data-loadout="pair" aria-pressed="true">有两张防御</button>
+    <button type="button" data-loadout="empty" aria-pressed="false">假设没有防御</button>
+   </div>
+   <div aria-live="polite" aria-atomic="true" class="jr-sum"><strong data-result>收手掉 9 血　→　出牌掉 6 血</strong><span data-impact>两张防御各花 1 能量，合计挡 10 点。光靠手里的牌就能少掉 3 血。</span></div>
+  </div>
+ </div>
+ <div class="jr-fight jr-demo" data-action="hold">
+<div class="jr-screen-head"><span><span data-fight-title>第 17 层　/　第 3 回合</span></span><strong data-label>实录</strong></div>
+<div class="jr-tableau">
+  <div class="jr-equation">
+  <div>来袭<strong data-force-label>17</strong></div><i>−</i><div>格挡<strong data-guard>8</strong></div><i>→</i><div>承伤<strong data-hit>9</strong></div>
+  </div>
+  <div class="jr-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="jr-visual-key"><span>已挡下</span><span>仍要承受</span></div>
+  <div class="jr-hand"><div class="jr-mini" data-icon="heart"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path fill="#e65138" d="M35 61 8 35V16h8V9h13l6 8 6-8h13v7h8v19Z"/><path stroke="#fff3da" d="M17 29v-8h8"/></svg><span>祭品</span><b>−6 血</b></div><div class="jr-mini" data-icon="energy"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path d="M39 4 12 40h21l-5 26 32-40H39l9-22Z" fill="#f8e546"/></svg><span>能量</span><b>＋2</b></div><div class="jr-mini" data-icon="shield"><svg class="jr-glyph" viewBox="0 0 70 70" fill="none" stroke="#162433" stroke-linejoin="round" stroke-width="3.6" aria-hidden="true"><path fill="#64c4ff" d="M9 15 35 5l26 10c-1 28-8 36-26 50C16 52 10 44 9 15Z"/><path fill="#357fe7" stroke="none" d="M35 9v51c16-13 21-20 22-42Z"/><path d="m22 32 9 9 17-17" stroke="white" stroke-width="5"/></svg><span>两张防御</span><b>＋10 格挡</b></div></div>
+</div>
+<div class="jr-picks" role="group" aria-label="重算战士本回合的选择"><button data-act="hold" aria-pressed="true">收手</button><button data-act="pay" aria-pressed="false">祭品＋两张防御</button></div>
+<div class="jr-ledger" aria-live="polite"><b data-loss>本回合掉 9 血</b><span data-calc>没花生命出牌，承受余下的 9 点伤害。</span></div>
+<div class="jr-nextline"><span data-later>第 5 回合</span><b data-follow>同一张祭品再次入手</b></div>
+</div><div class="jr-copy"><section id="warrior-1" class="jr-step-copy"><div class="jr-over">1 / 5　设计目标</div>
+  <h3>为什么救命的牌还要扣血？</h3>
+  <p>如果我只想让战士多打两张牌，给他 2 点能量就够了。可我更喜欢「祭品」让人犯难的那一刻。手里的血本来是用来挨打的，现在能不能拿它少挨一点打？</p>
+  <p>就拿这回合来说。什么都不做，掉 9 点血。花 6 点血换来能量，把手里的两张防御都打出去，反倒能省 3 点。</p>
+  <p>我喜欢这种险中求生的感觉，也担心它最需要救场的时候偏偏用不上。只剩 6 点血，哪怕手里的防御再多，也付不起这个代价。</p>
+  <p class="jr-note">试试把扣血去掉。这样更容易救命，可我还会先算一遍自己要挨多少伤害吗？</p>
+  <a class="jr-return" href="#node-1">回到流程图 · 设计目标 ↓</a></section><section id="warrior-2" class="jr-step-copy"><div class="jr-over">2 / 5　难点在哪</div>
+  <h3>已经给了能量，为什么还要抽牌？</h3>
+  <p>刚才那笔账算得过来，是因为两张防御已经在手里了。换成一手用不上的牌，多给我 2 点能量，又能拿它干什么？</p>
+  <p>「祭品」本身不花能量。先扣 6 点血，再给 2 点能量，抽 3 张牌。手里没办法的时候，我还可以赌这三张。赌输了，血可不会退给我。</p>
+  <p>还有一层顾虑。打出去的「祭品」会被消耗，洗牌时不会再回来。这回合勉强能扛，我也许更想留到下一次。</p>
+  <p class="jr-note">选「不抽牌」，再把两张防御拿走。同样的 2 点能量，还救得了我吗？</p>
+  <a class="jr-return" href="#node-2">回到流程图 · 难点在哪 ↓</a></section><section id="warrior-3" class="jr-step-copy"><div class="jr-over">3 / 5　方案取舍</div>
+  <h3>我会把代价放在哪儿？</h3>
+  <p>我保留了三条规则。出牌不花能量，打出后给 2 点能量，用完就消耗。其余的地方，我试着改了三次。</p>
+  <p><strong>不扣血，照样抽三张。</strong>要让玩家痛快地连着出牌，我会选这个。可就算只剩一丝血，也用不着先算这笔账了。</p>
+  <p><strong>扣 6 点血，不抽牌。</strong>我得提前留好能用的牌。这样更奖励事先打算，却帮不了已经无牌可用的人。</p>
+  <p><strong>照样抽三张，改成下回合少 2 点能量。</strong>这会鼓励我现在就打赢。只要这回合能结束战斗，借来的能量就不用还了。</p>
+  <p class="jr-note">我更想保留原版那点犹豫。就算这回合能赢，血也得先付。手里没好牌时，又还有三张牌可以盼。至于收 6 点合不合适，我得另外试。</p><a class="jr-return" href="#node-3">回到流程图 · 方案取舍 ↓</a></section><section id="warrior-4" class="jr-step-copy"><div class="jr-over">4 / 5　后续影响</div>
+  <h3>省下 3 点血，就算改得更好了吗？</h3>
+  <p>我看的这局在第 17 层。第 3 回合，敌人要打 17 点，战士已经挡住 8 点。手里两张防御各花 1 点能量，各挡 5 点伤害。</p>
+  <p><strong>回放里，战士选择收手。</strong>他掉了 9 点血。第 5 回合，他又抽到了「祭品」，喝过药水才打出这张牌。是不是刻意留着，光看回放我说不准。</p>
+  <p><strong>如果第 3 回合就用，</strong>原版和不抽牌版都只掉 6 点血。因为两张防御已经够用了，这一局还看不出抽牌有多大用处。</p>
+  <aside class="jr-repair"><b>还能照着回放打到第 5 回合吗？</b>提前用掉「祭品」，第 5 回合就没这张牌了。原版还会提前抽走三张牌。我只能算出眼前省了 3 点血，不能说整局一定更轻松。</aside><a class="jr-return" href="#node-4">回到流程图 · 后续影响 ↓</a></section><section id="warrior-5" class="jr-step-copy"><div class="jr-over">5 / 5　怎么验证</div>
+  <h3>敌人打得轻一点，我还会用这张牌吗？</h3>
+  <p>我准备保留两张防御，把敌人的攻击从 17 点降到 14 点，再降到 13 点。先让玩家选，再听他怎么算这笔账。换成不扣血的版本，他会从哪一轮开始改主意？</p>
+  <aside class="jr-repair jr-trial"><b>原版试算　/　已挡 8 点</b>
+  <div class="jr-test-picks" role="group" aria-label="选择敌人这一回合的攻击值"><button type="button" data-force="17" aria-pressed="false">原局 17</button><button type="button" data-force="14" aria-pressed="false">假设 14</button><button type="button" data-force="13" aria-pressed="true">假设 13</button></div>
+  <output aria-live="polite" data-trial>如果只打 13 点，收手掉 5 血，打祭品再防御掉 6 血。收手反而省 1 血，还能留牌。</output></aside>
+  <p>我还想让战士只剩 10 点血。两条路都能活。要是玩家没发现会先扣血，我会先改提示。要是他明明算出能省 3 点血，却怎么也不肯付这 6 点，我才会试着把代价往下调。</p>
+  <p class="jr-note">这是我准备做的试玩。玩家能算对，和他愿意为这几滴血改主意，我得分开看。</p>
+  <a class="jr-return" href="#node-5">回到流程图 · 怎么验证 ↓</a></section>
+ <div class="jr-turn"><button type="button" data-back disabled>← 上一步</button><a href="#warrior-2" data-forward>下一步 · 难点在哪 →</a></div></div></div>
+ <div class="jr-ref"><a href="https://spire-codex.com/runs/ab63b1df82545ac5/replay">核对第 17 层回放 ↗</a><a href="https://spire-codex.com/cards/offering">查看祭品牌面 ↗</a><small>v0.111.1　·　第 3、5 回合</small><a class="jr-continue" href="#square">第二遍 · 改我的棋盘规则 ↓</a></div>
+ </section><section class="jr-part" id="square" data-chapter="square" aria-labelledby="square-title">
+ <header class="jr-intro"><div><b id="question">第二遍　/　我做棋盘游戏时的取舍</b><h2 id="square-title"><span id="q-title"></span>《方寸棋间》</h2></div><p>「祭品」让我在出牌前算一遍血量。我做《方寸棋间》时也想让玩家停一下。好棋子已经抢到手了，这时候还有什么理由去看对手的棋？</p></header>
+ <nav class="jr-steps" aria-label="《方寸棋间》的五个步骤"><a class="jr-step" href="#square-1" data-index="0"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="8"/><path d="m20 20 16-16m-6 0h6v6"/></svg><small>01</small>设计目标</a><a class="jr-step" href="#square-2" data-index="1"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14v-4a3 3 0 0 1 3-3h5m10 0h5a3 3 0 0 1 3 3v4M7 26v4a3 3 0 0 0 3 3h5m10 0h5a3 3 0 0 0 3-3v-4M4 20h32M12 16v8m16-8v8"/></svg><small>02</small>难点在哪</a><a class="jr-step" href="#square-3" data-index="2"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35V20C20 11 8 18 8 8m0 0 5 5M8 8l-5 5M20 23c0-14 12-5 12-15m-5 5 5-5 5 5"/></svg><small>03</small>方案取舍</a><a class="jr-step" href="#square-4" data-index="3"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 11 10 9L6 29M18 11l10 9-10 9M34 8v24"/></svg><small>04</small>后续影响</a><a class="jr-step" href="#square-5" data-index="4"><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="m25 25 11 11M12 13c0-6 9-5 8 0 0 3-4 3-4 6m0 4h.01"/></svg><small>05</small>怎么验证</a></nav>
+ <div class="jr-stage">
+ <div class="jr-demo pay-rules" data-pricing="base">
+  <div class="jr-screen-head"><span>同一块棋子，两种摆法</span><strong data-origin>旧版规则</strong></div>
+  <div class="jr-versions pay-buttons" role="group" aria-label="对照方寸棋间的三种规则">
+   <button type="button" data-pricing-pick="base" aria-pressed="true">按形状打折</button>
+   <button type="button" data-pricing-pick="pool" aria-pressed="false">调价和出场</button>
+   <button type="button" data-pricing-pick="line" aria-pressed="false">连线返费</button>
+  </div>
+  <div class="pay-history"><strong data-why>谁先拿到，谁就能省 1 点</strong><span data-how>这块五格只收 4 点。能抢到、能摆下，优惠就到手。</span></div>
+  <div class="pay-key"><span>黄色是蓝方新放的五格</span>
+   <div role="group" aria-label="蓝方落子前的预算"><button type="button" data-funds="5" aria-pressed="true">有 5 点</button><button type="button" data-funds="4" aria-pressed="false">只剩 4 点</button></div>
+  </div>
+  <div class="pay-duo"><div class="pay-side">
+    <b>上方 · 没连线</b>
+    <div role="img" class="pay-board" aria-label="五格图形的示意位置为A6、B6、B7、C6、C7。上方 · 没连线。"><div class="pay-row"><b>A</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-new"></i><i class="pay-free"></i></div><div class="pay-row"><b>B</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-new"></i><i class="pay-new"></i></div><div class="pay-row"><b>C</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-free"></i><i class="pay-free"></i><i class="pay-new"></i><i class="pay-new"></i></div><div class="pay-row pay-d"><b>D</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-free"></i></div><div class="pay-row"><b>E</b><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-free"></i><i class="pay-free"></i></div><div class="pay-row"><b>F</b><i class="pay-free"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i></div><div class="pay-row"><b>G</b><i class="pay-free"></i><i class="pay-free"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i></div></div>
+    <div class="pay-score"><span data-bill>5 − 4</span><strong data-rest>剩 1 点</strong></div>
+   </div><div class="pay-side">
+    <b>下移一行 · 补齐 D 行</b>
+    <div role="img" class="pay-board" aria-label="五格图形的示意位置为B6、C6、C7、D6、D7。下移一行 · 补齐 D 行。"><div class="pay-row"><b>A</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-free"></i></div><div class="pay-row"><b>B</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-new"></i><i class="pay-free"></i></div><div class="pay-row"><b>C</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-free"></i><i class="pay-free"></i><i class="pay-free"></i><i class="pay-new"></i><i class="pay-new"></i></div><div class="pay-row pay-d"><b>D</b><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-B"></i><i class="pay-new"></i><i class="pay-new"></i></div><div class="pay-row"><b>E</b><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-free"></i><i class="pay-free"></i></div><div class="pay-row"><b>F</b><i class="pay-free"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i></div><div class="pay-row"><b>G</b><i class="pay-free"></i><i class="pay-free"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i><i class="pay-O"></i></div></div>
+    <div class="pay-score"><span data-bill>5 − 4</span><strong data-rest>剩 1 点</strong></div>
+   </div></div>
+  <div class="pay-out" role="status" aria-atomic="true"><b data-outcome>两个位置都剩 1 点</b><span data-take>空间占得不一样，优惠却与落点无关。</span></div>
+  <div class="pay-caption">同盘试算 · 借用现在的 7 × 7 棋盘，只比费用。</div>
+ </div>
+ <div class="jr-chess jr-demo">
+<div class="jr-screen-head"><span>7 × 7　/　双格条</span><strong id="c-title" data-position>蓝方先走</strong></div>
+<div class="jr-view" id="compare">
+<div class="jr-cells" role="img" aria-label="第 D、E 行都差最右边两格。"><b></b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>A</b><i class="sq-B" data-coord="A1"></i><i class="sq-B" data-coord="A2"></i><i class="sq-B" data-coord="A3"></i><i class="sq-B" data-coord="A4"></i><i class="sq-B" data-coord="A5"></i><i class="sq-free" data-coord="A6"></i><i class="sq-free" data-coord="A7"></i><b>B</b><i class="sq-B" data-coord="B1"></i><i class="sq-B" data-coord="B2"></i><i class="sq-B" data-coord="B3"></i><i class="sq-B" data-coord="B4"></i><i class="sq-free" data-coord="B5"></i><i class="sq-free" data-coord="B6"></i><i class="sq-free" data-coord="B7"></i><b>C</b><i class="sq-B" data-coord="C1"></i><i class="sq-B" data-coord="C2"></i><i class="sq-free" data-coord="C3"></i><i class="sq-free" data-coord="C4"></i><i class="sq-free" data-coord="C5"></i><i class="sq-free" data-coord="C6"></i><i class="sq-free" data-coord="C7"></i><b>D</b><i class="sq-B" data-coord="D1"></i><i class="sq-B" data-coord="D2"></i><i class="sq-B" data-coord="D3"></i><i class="sq-B" data-coord="D4"></i><i class="sq-B" data-coord="D5"></i><i class="sq-free" data-coord="D6"></i><i class="sq-free" data-coord="D7"></i><b>E</b><i class="sq-O" data-coord="E1"></i><i class="sq-O" data-coord="E2"></i><i class="sq-O" data-coord="E3"></i><i class="sq-O" data-coord="E4"></i><i class="sq-O" data-coord="E5"></i><i class="sq-free" data-coord="E6"></i><i class="sq-free" data-coord="E7"></i><b>F</b><i class="sq-free" data-coord="F1"></i><i class="sq-O" data-coord="F2"></i><i class="sq-O" data-coord="F3"></i><i class="sq-O" data-coord="F4"></i><i class="sq-O" data-coord="F5"></i><i class="sq-O" data-coord="F6"></i><i class="sq-O" data-coord="F7"></i><b>G</b><i class="sq-free" data-coord="G1"></i><i class="sq-free" data-coord="G2"></i><i class="sq-O" data-coord="G3"></i><i class="sq-O" data-coord="G4"></i><i class="sq-O" data-coord="G5"></i><i class="sq-O" data-coord="G6"></i><i class="sq-O" data-coord="G7"></i></div>
+<div class="jr-budget"><span data-color="blue">蓝方<b>5</b>点</span><span data-color="orange">橙方<b>5</b>点</span><label><input id="refund" type="checkbox" checked/>连线返 1 点</label></div>
+</div>
+<div id="move-compare" class="jr-picks" role="group" aria-label="选择两格长条的方向"><button data-route="row" aria-pressed="true">横放补线</button><button data-route="col" aria-pressed="false">竖放堵路</button></div>
+<div class="jr-ledger" aria-live="polite"><b data-balance>双方各有 5 点</b><span data-math>比较这两行的缺口。</span></div>
+<div class="jr-frames" role="group" aria-label="查看棋局先后"><button data-frame="0" aria-pressed="true">初始</button><i>→</i><button data-frame="1" aria-pressed="false">蓝方落子</button><i>→</i><button data-frame="2" aria-pressed="false">橙方回应</button></div></div><div class="jr-copy"><section id="square-1" class="jr-step-copy"><div class="jr-over">1 / 5　设计目标</div>
+  <h3>对手堵了我的路，我怎么还占了便宜？</h3>
+  <p>两个人在 7 × 7 的棋盘上轮流占地，通常谁占的格子多谁赢。棋子从同一个池子里挑。早期有一块缺角的棋子，花 4 点就能占 5 格。</p>
+  <p>试玩 v0.5.1 时，我注意到谁多抢几次便宜的棋子，往往就能多占几格。对手能跟我抢，可一旦我抢到手，他就算堵住我的缺口，我挪个地方照样能省钱。</p>
+  <p class="jr-note">我想保留抢棋子的乐趣，又希望抢完以后，省不省得下这 1 点，还得看对手把棋下在哪儿。</p>
+  <a class="jr-return" href="#node-1">回到流程图 · 设计目标 ↓</a></section><section id="square-2" class="jr-step-copy"><div class="jr-over">2 / 5　难点在哪</div>
+  <h3>让大块棋子早点来，能解决吗？</h3>
+  <p>我动过两个地方。先是价格。T 形明明只占 4 格，原来却要花 5 点。我把它降到 4 点，这样刚好有个 T 形缺口时，就不用为了填它多花 1 点。</p>
+  <p>再是出现的时间。那块缺角的五格仍然卖 4 点，原来最快第 8 手才可能出现。我把它提前到第 5 手，之后再慢慢提高抽到的机会。第 5 手也可能抽不到。</p>
+  <p class="jr-note">我保留了这个改动。不过，看看两张棋盘。五格来得再早，放在上面还是放在下面，收的钱都一样。</p>
+  <a class="jr-return" href="#node-2">回到流程图 · 难点在哪 ↓</a></section><section id="square-3" class="jr-step-copy"><div class="jr-over">3 / 5　方案取舍</div>
+  <h3>为什么我选了连线返费？</h3>
+  <p>如果只取消折扣，一格收 1 点，确实好算了。可我辛苦留着一个缺口，最后补上它，跟随手找一块空地摆下去，花的钱还是一样。</p>
+  <p>所以从 v0.6 起，我按一格 1 点收钱。第一次用自己的颜色填满一行或一列，再返 1 点。把图里的棋子往下挪一行，正好填满 D 行，这时才能把钱拿回来。</p>
+  <p>我选它，最看重的是双方都看得见那个缺口。我可以提前几手铺路，对手也可以花一手占住它。麻烦的是，哪一行、哪一列已经返过钱，两个人都得记。</p>
+  <p class="jr-note">试试「只剩 4 点」。以前还能买下这块棋子，现在眼看就能连线，也只能干着急。返的那 1 点不能提前花。</p><a class="jr-return" href="#node-3">回到流程图 · 方案取舍 ↓</a></section><section id="square-4" class="jr-step-copy"><div class="jr-over">4 / 5　后续影响</div>
+  <h3>省下来的 1 点，到底能买什么？</h3>
+  <p>我换了个局面，专门看下一手。双方各有 5 点，一根双格条花 2 点。池里如果有个要 4 点的方块，剩下的钱刚好差 1 点。</p>
+  <p>我横着补线，对手也跟着补，各剩 4 点。我竖着堵他，他再堵回来，各剩 3 点。照图走完这两手，不管哪条路，双方都占了 18 格。</p>
+  <p class="jr-note">我觉得有意思的地方就在这儿。想让对手下回合买不起方块，我自己也得舍得放弃它。</p>
+  <aside class="jr-repair"><b>要是对手没堵回来呢？</b>缺口还在，我就有机会再补。可手里只剩 3 点，还得看池子里有没有又便宜、又放得进去的小块。</aside><a class="jr-return" href="#node-4">回到流程图 · 后续影响 ↓</a></section><section id="square-5" class="jr-step-copy"><div class="jr-over">5 / 5　怎么验证</div>
+  <h3>他堵我，是为了拦下那 1 点吗？</h3>
+  <p>光看他下在哪儿，我答不上来。关掉返费，照图走，两条路都是各剩 3 点。可他照样有理由堵我，毕竟堵路也能抢地。</p>
+  <p>我打算先请玩家说说下一手能买什么，再换一盘，撤掉提示。一组保留返费，另一组关掉。只比较确实能堵住对手的回合，看两组各有多少人选择堵路，再问他们怕对手下一手做什么。</p>
+  <p class="jr-note">这轮试玩还没做。要是玩家算不清，我先把花了多少、退了多少分开显示。要是算得清，开不开返费却都这么下，我就得再想想，值不值得让大家多记一条规则。</p>
+  <a class="jr-return" href="#node-5">回到流程图 · 怎么验证 ↓</a></section>
+ <div class="jr-turn"><button type="button" data-back disabled>← 上一步</button><a href="#square-2" data-forward>下一步 · 难点在哪 →</a></div></div></div>
+ <div class="jr-ref"><a href="./fangcun.html#human-qa">对照六组图形实验 ↗</a><a href="./fangcun.html#refund-choice">看改版记录 ↗</a><a href="./fangcun.html#h5">去 H5 残局试一手 ↗</a><a href="https://shop.mattel.com/products/blokus-game-bjv44">空间封堵对照 · Blokus ↗</a><a class="jr-continue" href="#path-map">第三遍 · 查看流程图 ↓</a></div>
+ </section><section class="jr-part jr-map" id="path-map" aria-labelledby="map-title">
+<header class="jr-intro"><div><b>第三遍　/　回看两次取舍</b><h2 id="map-title">我的五步设计流程</h2></div>
+<p>改「祭品」，我看玩家还舍不舍得花血。改棋盘，我看对手落下的那颗棋子能不能让我改主意。点下面任一步，就能把两段放在一起看。</p></header>
+<div class="jr-loop">
+<nav class="jr-nodes" aria-label="对照五个设计节点"><a href="#node-1" id="node-1" class="jr-node" aria-controls="proof-1" data-node="1"><span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="8"/><path d="m20 20 16-16m-6 0h6v6"/></svg></span><b><em>01</em>设计目标</b><small>哪一刻会犹豫？</small></a><a href="#node-2" id="node-2" class="jr-node" aria-controls="proof-2" data-node="2"><span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14v-4a3 3 0 0 1 3-3h5m10 0h5a3 3 0 0 1 3 3v4M7 26v4a3 3 0 0 0 3 3h5m10 0h5a3 3 0 0 0 3-3v-4M4 20h32M12 16v8m16-8v8"/></svg></span><b><em>02</em>难点在哪</b><small>差了什么条件？</small></a><a href="#node-3" id="node-3" class="jr-node" aria-controls="proof-3" data-node="3"><span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35V20C20 11 8 18 8 8m0 0 5 5M8 8l-5 5M20 23c0-14 12-5 12-15m-5 5 5-5 5 5"/></svg></span><b><em>03</em>方案取舍</b><small>规则还能怎么改？</small></a><a href="#node-4" id="node-4" class="jr-node" aria-controls="proof-4" data-node="4"><span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 11 10 9L6 29M18 11l10 9-10 9M34 8v24"/></svg></span><b><em>04</em>后续影响</b><small>下一步发生什么？</small></a><a href="#node-5" id="node-5" class="jr-node" aria-controls="proof-5" data-node="5"><span><svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="m25 25 11 11M12 13c0-6 9-5 8 0 0 3-4 3-4 6m0 4h.01"/></svg></span><b><em>05</em>怎么验证</b><small>什么会让我改主意？</small></a></nav>
+<div class="jr-loopback"><i aria-hidden="true"></i><span>结果不如预期，回头再看是哪一步想错了</span></div>
+</div>
+<div class="jr-proofs" aria-live="polite"><section id="proof-1" class="jr-proof"><h3><span>01</span>我希望玩家在哪一刻停下来想一想？</h3><div class="jr-parallel">
+ <div><b>《杀戮尖塔 2》铁甲战士</b><p>能量用完，战士还可以拿血换一次出牌的机会。我喜欢的是，明明马上就要挨打，他却有理由先花掉自己的血。</p><a href="#warrior-1" data-look>看战士这一步 · 设计目标 ↑</a></div>
+ <div><b>《方寸棋间》</b><p>两个人都能抢棋子。我想让他们抢完了还得留意对方，尤其是自己差一格就能连成线的时候。</p><a href="#square-1" data-look>看这手棋 · 设计目标 ↑</a></div>
+ </div></section><section id="proof-2" class="jr-proof"><h3><span>02</span>为什么简单的改法还不够？</h3><div class="jr-parallel">
+ <div><b>《杀戮尖塔 2》铁甲战士</b><p>两张防御在手，补 2 点能量就够了。手里没有防御呢？这时候，先扣血再抽三张才算是在冒险。</p><a href="#warrior-2" data-look>看战士这一步 · 难点在哪 ↑</a></div>
+ <div><b>《方寸棋间》</b><p>我把五格棋子最早出现的时间从第 8 手提前到了第 5 手。可它一旦到了手，摆在哪儿都只花 4 点。对手还是拦不下这笔优惠。</p><a href="#square-2" data-look>看这手棋 · 难点在哪 ↑</a></div>
+ </div></section><section id="proof-3" class="jr-proof"><h3><span>03</span>我想保留哪一种犹豫？</h3><div class="jr-parallel">
+ <div><b>《杀戮尖塔 2》铁甲战士</b><p>不扣血可以放心连招，不抽牌得提前留牌，借下回合的能量则鼓励尽快打赢。我更喜欢原版，扣血要当场认，没好牌也还有机会。</p><a href="#warrior-3" data-look>看战士这一步 · 方案取舍 ↑</a></div>
+ <div><b>《方寸棋间》</b><p>我保留了大块棋子提早出现的机会，把优惠改成连线后再给。对手终于能抢先占住缺口。代价是，哪怕只差一格就能连线，手里只有 4 点也买不了五格。</p><a href="#square-3" data-look>看这手棋 · 方案取舍 ↑</a></div>
+ </div></section><section id="proof-4" class="jr-proof"><h3><span>04</span>这一步走完，下次还能做什么？</h3><div class="jr-parallel">
+ <div><b>《杀戮尖塔 2》铁甲战士</b><p>回放里，战士掉了 9 点血，第 5 回合还能用「祭品」。要是提前打出去，眼前能省 3 点血，后面却少了一次救急的机会。</p><a href="#warrior-4" data-look>看战士这一步 · 后续影响 ↑</a></div>
+ <div><b>《方寸棋间》</b><p>照图回应，双方都占了 18 格。各自补线，各剩 4 点。互相堵路，各剩 3 点。想拦着对方买四格方块，我自己也得放弃。</p><a href="#square-4" data-look>看这手棋 · 后续影响 ↑</a></div>
+ </div></section><section id="proof-5" class="jr-proof"><h3><span>05</span>看到什么结果，我会回头改规则？</h3><div class="jr-parallel">
+ <div><b>《杀戮尖塔 2》铁甲战士</b><p>敌人打 17 点，用「祭品」能省 3 点血。改成打 13 点，反倒多掉 1 点。我想看看玩家会不会改选，再换成不扣血版试一次。</p><a href="#warrior-5" data-look>看战士这一步 · 怎么验证 ↑</a></div>
+ <div><b>《方寸棋间》</b><p>关掉返费，两条路都各剩 3 点。我还想换盘棋，撤掉提示。要是玩家照样堵我，得问问他刚才想拦下那 1 点，还是单纯在抢地。</p><a href="#square-5" data-look>看这手棋 · 怎么验证 ↑</a></div>
+ </div></section></div>
+</section><section id="records" class="thought-records" aria-labelledby="record-title">
+<h2 id="record-title">做完游戏，我怎么复盘</h2>
+<p>我把复盘时常问自己的问题整理成一个 Codex 插件和七个 Skills。它们帮我分清楚哪些事真的发生过，哪些是我的猜测，还有哪些需要请人试玩。下面是我改完《方块世界》的配方后，拿橡木栅栏做的一次复盘。</p>
+<div class="jr-notes" aria-label="另外三个项目的复盘">
+<section id="cost"><b>林泉冒险手记　/　方案取舍</b><h3 id="cost-title">举盾后，我为什么还要留行动点？</h3><p>试玩里，队长替同伴挨了 3 点伤害。同伴剩下 4 点血，原本只能剩 1 点。可全队加起来还是掉了 8 点血。我更在意的是，多出来这 3 点血，能不能让同伴再出手一次？</p><a href="./linquan.html#case-03">看举盾和接应 ↗</a></section>
+<section id="feedback"><b>撞大运了　/　后续影响</b><h3 id="f-title">同样攒到 60，为什么只赚了一次？</h3><p>弹珠要安全出井才能入账。两颗钢珠的出发位置不同，一颗拿到 60，一颗撞碎归零。我要看玩家第三次怎么瞄，再判断他是否读懂了风险。</p><a href="./luck.html#case-03">核对两颗钢珠的流水 ↗</a></section>
+<section id="test"><b>方块世界　/　怎么验证</b><h3 id="t-title">补对了木棍，换道题还会吗？</h3><p>手里有 4 块木板、1 根木棍，再给一块木板也做不出栅栏。补一根木棍就行。这笔账我在本地算过，还没请人试过。换成缺木板的栅栏门，不看提示，玩家知道该补什么吗？</p><a href="./fangkuai.html#case-03">看补料对照 ↗</a></section>
+</div><details id="archive"><summary>展开《方块世界》的完整复盘记录</summary>
+
+<section class="lab-guide"><div><p class="lab-kicker">1 个 Codex 插件　/　7 个 Skills</p><h2>从一次合成，到一道新题</h2></div>
+<div><p>这次复盘用的是历史版本的离线合成结果。记录里也保留了我当时还没法回答的问题。</p>
+<p>我从 <code>$rig-experience</code> 开始，把同一份记录交给七个 Skills。每一步都带着上一步的判断、证据和疑问，第八问汇总哪些经验值得保留。展开每问，可以查看这次填写的四项记录。</p>
+<a class="oak-link" href="./fangkuai.html#case-03">先看两种补法的结算 ↗</a></div></section>
+<section aria-labelledby="case-head-01" class="d-scene" id="case-01">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>体验目标</p>
+<h2 id="case-head-01">这趟出门能不能省？</h2><div class="lab-skill"><code>$rig-experience</code></div></header>
+<div class="d-copy"><p class="lab-state">目标玩家假设</p><p>我把“合成更顺手”换成一件可以观察的事。老玩家只想做一批栅栏，站在工作台前，能否判断现在就能做，还是要再去取材料？</p><p>下一步，我要找出能让这两种行动各有道理的背包。</p><details class="d-source lab-more"><summary>展开第1问的四项记录</summary><dl><dt>目标玩家 · 推断</dt><dd>我先考虑按旧配方备料、改版后回来盖院子的玩家。他想一趟把栅栏做好。刚接触合成、还在试材料用途的人，可能先需要弄懂配方。</dd><dt>触发场景 · 事实</dt><dd>我从一份能做出 4 段橡木栅栏的旧备料开始。背包里有 4 块木板和 2 根木棍。只少带一件，结果就可能变。</dd><dt>体验假设 · 推断</dt><dd>我希望玩家在离开工作台前能判断，这一趟能不能省。如果真缺料，他能明确说出还要带回什么、带多少。</dd><dt>可见行为 · 计划</dt><dd>我会看玩家第一次是直接合成、去补木板还是去补木棍，再看他回来后能否一次做成。离台的人也可能另有打算，我会追问他当时想做什么。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>设计依据</p>
+<h2 id="case-head-02">我为什么要再减一件？</h2><div class="lab-skill"><code>$rig-evidence</code></div></header>
+<div class="d-copy"><p class="lab-state">已复测 · 需求待核</p><p>94 组旧备料里有 50 组还能用。我从这 50 组出发，每次只减一种材料中的一件。71 份库存里，53 份还能合成，18 份缺料。有 8 组的结果取决于减掉的是哪一种材料。</p><p>我选了其中的橡木栅栏。两包都装五件，能排除总数差异。至于谁会照旧配方备料，还得另找证据。</p><details class="d-source lab-more"><summary>展开第2问的四项记录</summary><dl><dt>设计依据 · 事实</dt><dd>94 组旧备料里，3 组在新索引里找不到原编号。我把能合成的 50 组逐种减一件，得到 71 份背包。53 份仍能合成，18 份缺料。其中 8 组原备料里，减这一种能做，减另一种就不能。</dd><dt>市场边界 · 待核</dt><dd>我还不知道多少回流玩家会沿用旧配方，也不知道一次白跑会不会让人放弃建造。配方数量无法回答需求有多大。</dd><dt>竞争解释 · 推断</dt><dd>我怀疑有人只看材料总数。另一种解释是他早知道这批够用，离台只是想顺手凑齐下一批。两种情况会留下相同的离台记录。</dd><dt>补证办法 · 计划</dt><dd>我会先让有旧版经验的人只做一批，事后问“你刚才打算用带回来的材料做什么？”再给自由建造任务，单列主动囤货。若目标不同，不能把出门都算成误判。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>03</span>玩家决策</p>
+<h2 id="case-head-03">把“少了什么”换成“下一步拿什么”</h2><div class="lab-skill"><code>$rig-choice</code></div></header>
+<div class="d-copy"><p class="lab-state">已复测 · 提示是提案</p><p>3 板 2 棍能做栅栏，4 板 1 棍却做不成。我把起点固定在后者，再看两种补法。多拿一块木板仍会失败，多拿一根木棍能产出 4 段栅栏。</p><p>这让我把下一问的时机定在选好目标、还没离台的那一刻。若这时告诉玩家还差一根木棍，他第一次就能补对吗？</p><details class="d-source lab-more"><summary>展开第3问的四项记录</summary><dl><dt>起始局面 · 事实</dt><dd>我把两份总数同为 5 的背包摆在一起。3 板 2 棍做出 4 段栅栏，剩 1 板。4 板 1 棍返回缺料，原材料都还在。两次都用工作台，配方不限摆法。</dd><dt>信息时机 · 计划</dt><dd>我会先看现有界面能否看清缺口。若看不清，就在选中“一批栅栏”后、离台前，试加一行“还差 1 根木棍”。进工作台就说太早，目标还没定。等到离台再说，就来不及改变这趟行程了。</dd><dt>行动对照 · 事实</dt><dd>接着我只从 4 板 1 棍出发，对照两种补法。补 1 板后是 5 板 1 棍，合成仍失败，背包原样保留。补 1 棍后是 4 板 2 棍，做出 4 段栅栏，剩 2 板。</dd><dt>下一次机会 · 推断</dt><dd>如果一次只能取一件，补木板的人还得再取木棍，补木棍的人已经可以接着建。这个限制只用于拟议试玩。我想知道一句缺口提示能否让玩家少走一趟。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>验证与埋点</p>
+<h2 id="case-head-04">合成成功，能说明玩家看懂了吗？</h2><div class="lab-skill"><code>$rig-validation</code></div></header>
+<div class="d-copy"><p class="lab-state">已核对程序结果 · 真人试验待做</p><p>旧编号查不到的 3 组没有进入复测。手动、自动取料用同一批 91 组库存，各有 50 组成功、41 组缺料。两条路径不能合并算成 182 次玩家选择。</p><div class="lab-math"><strong>94 <i>−</i> 3 <i>=</i> 91</strong><span>实际复测的输入组数</span><strong>50 <i>+</i> 41 <i>=</i> 91</strong><span>每条取料路径的结果</span></div>
+<aside class="lab-proof"><strong>插件实际拦下的三处错误</strong><p>我故意把自动取料的合计填成 94、把技术复测标成已观察的玩家行为、引用一条没有登记的来源。脚本逐一拒绝了这三份测试记录。它能检查数字和引用，玩家有没有看懂还得靠试玩。</p></aside><p>我会把初次选择、看过答案的重试和换题后的选择分开。若提示只改善了原题，下一问就得追问这行字值不值得保留。</p><details class="d-source lab-more"><summary>展开第4问的四项记录</summary><dl><dt>已有验证 · 事实</dt><dd>我锁定改版前后的历史构建复跑。新版能对上的 91 组里，50 组能做、41 组缺料。手动和自动取料逐组一致。另做的 71 个减量变体补回后也全部恢复。这里只验了规则和背包。</dd><dt>试验对照 · 计划</dt><dd>我会先核对现有界面。若缺少这行提示，随机分组，一组保留原界面，一组只加“还差 1 根木棍”或“本批材料已齐”。固设计目标、路程和配方。每人首题只见一种背包，两种库存分开比较。</dd><dt>事件与分母 · 计划</dt><dd>我会记录匿名试次、版本、组别、库存、可用操作、提示是否进入视野、首次行动、结算和下一步。我只统计既能尝试合成、又能去补料的首次独立机会，分开记未选择、操作受阻和提示未显示。缺料看首步补对的比例，足料看直接做成的比例。</dd><dt>改判条件 · 计划</dt><dd>我会在选择后问“刚才你依据什么做决定？”曝光只能说明有机会看见。若补对率提高、足料时没有多跑或多等，再看换题后能否独立判断。若只有做过的题变好，或选择理由说不清，我会暂缓推广。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>取舍与成本</p>
+<h2 id="case-head-05">能少显示一句吗？</h2><div class="lab-skill"><code>$rig-cost</code></div></header>
+<div class="d-copy"><p class="lab-state">候选方案</p><p>“还差 1 根木棍”能指向下一步。“本批材料已齐”也有帮助吗？我会单独拿掉第二句，检查材料够用的人会不会多跑，或在工作台前等得更久。</p><p>所以做原型时，我会让提示可以开关，扣料规则保持不变。</p><details class="d-source lab-more"><summary>展开第5问的四项记录</summary><dl><dt>新增负担 · 推断</dt><dd>多一行字要占工作台的空间。提示还得和实际结算共用材料替代规则，切换目标或改动背包后及时刷新。提示一旦过期，就可能把人引向错误的补料点。</dd><dt>删减对照 · 计划</dt><dd>我会把“本批材料已齐”单独去掉，保留同一套配方和缺料提示。看足料时直接做成的比例、误出门次数和做完一批的时间有没有变差。</dd><dt>反转条件 · 推断</dt><dd>3 板 2 棍时，直接合成可以省一次跑腿。换成 4 板 1 棍，先补木棍可以省一次失败。这两个目标都只做一批。打算连续修一圈围栏时，多取料可能反而划算。</dd><dt>取舍建议 · 计划</dt><dd>我会优先试只在缺料时显示差额，代价是少了一次“现在就能做”的确认。若熟悉旧配方的人在足料时依然频繁误返工，再恢复足料提示复验。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小原型</p>
+<h2 id="case-head-06">补错一次，还能再试</h2><div class="lab-skill"><code>$rig-prototype</code></div></header>
+<div class="d-copy"><p class="lab-state">计划 · 尚未制作</p><p>我会只留工作台、能重置的背包、两处等距补料点和真实合成反馈。让人一趟只拿一件，补错后可以再试。这是试验条件。</p><p>同一题重做能看出会不会纠错。要知道他有没有学会判断，我还得换一道缺口相反的题。</p><details class="d-source lab-more"><summary>展开第6问的四项记录</summary><dl><dt>起止状态 · 计划</dt><dd>我准备请有旧版经验的人从工作台开始，只做一批栅栏。首题给 3 板 2 棍或 4 板 1 棍，做成、放弃或明确卡住时结束。目前手里有函数复算和库存结果，真人试玩切片还没做。</dd><dt>必要机制 · 计划</dt><dd>我会保留真实配方判定、库存扣除、缺料反馈和可重置的背包。用两个等距补料点模拟选择，每趟只带回一件。地图、建造动画和长线成长先省掉。</dd><dt>失败重试 · 计划</dt><dd>如果玩家补错，我让他自己读反馈，再试一次。之后重置同一背包，只换一次行动看能否纠错。最后撤掉新增提示，换成没做过的栅栏门，给 1 板 4 棍，让他自己判断这次缺的是什么。</dd><dt>投入条件 · 计划</dt><dd>在栅栏门题，我会看玩家能否从补木棍改为补木板。若能换题判断且首题少走冤枉路，再试其他配方。若只改善当题，就缩成即时辅助。若和现有界面效果相同，就停下。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>问题诊断与复验</p>
+<h2 id="case-head-07">如果他又去拿木棍呢？</h2><div class="lab-skill"><code>$rig-iteration</code></div></header>
+<div class="d-copy"><p class="lab-state">栅栏门已复测 · 玩家反应待观察</p><p>这回做栅栏门，只有 1 块木板和 4 根木棍。再加木棍还是缺料，补一块木板能做出 1 扇门。两种结果我都验过了。</p><p>下一轮我会去掉新增提示，让玩家解释选择。读反数字、找不到木板、顺手囤货，要分别处理。只有第一种情况值得先改措辞。</p><a class="oak-link" href="./fangkuai.html#oak-records">查两张配方的 16 份库存结果 ↗</a><details class="d-source lab-more"><summary>展开第7问的四项记录</summary><dl><dt>观察与缺口 · 事实</dt><dd>我在栅栏门上核到相反的缺口。1 板 4 棍做不成，补 1 棍依然失败，补 1 板能做出 1 扇门，剩 2 棍。当前记录只覆盖合成，没记录玩家看了哪里。</dd><dt>原因分流 · 计划</dt><dd>我会先查按钮、库存和实际结算是否一致。再让玩家回想刚才看见了什么、还差多少、有哪些补法、这趟打算做几批。这样才能把没看见、读反了、没想到能换材料和主动囤货分开。</dd><dt>单项修正 · 计划</dt><dd>如果提示没出现，我先修显示条件。出现却漏看，只挪到合成按钮旁。把“差 1”读成“有 1”，只改为“还需补 1 根”。能说对却找不到补料点，只补位置线索。主动囤货的另开连续建造任务。</dd><dt>复验与回退 · 计划</dt><dd>我会让新参与者在相同库存、路程和任务下每次只试一项改动，再换栅栏门。若没减少对应错误、拖慢足料组或提示与扣料不符，就撤回该项，重新查原因。</dd></dl></details></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>经验与边界</p>
+<h2 id="case-head-08">先找到会让选择改变的那一件</h2><div class="lab-skill"><em>DESIGN RIG　/　插件汇总</em></div></header>
+<div class="d-copy"><p class="lab-state">插件汇总 · 我的判断</p><p>回到第一问，我知道哪些库存足以完成一批，仍不知道玩家能否自己判断。下次我会先找总数相同、结果不同的一对背包，再决定哪条信息值得提前给。</p><p>如果玩家本来就能选对，难处在于采集路程，我会撤掉新增提示，转去查路线。要一次围好整座院子，也得重看多种目标共用材料的代价。</p><details class="d-source lab-more"><summary>展开第8问的四项记录</summary><dl><dt>保留判断 · 推断</dt><dd>下次改配方，我会先找一对总数相同、结果不同的背包。只换一种材料，看哪次结算会改变，再决定把哪条信息提前给玩家。</dd><dt>避免重犯 · 推断</dt><dd>我不能看到旧配方的严格匹配数从 94 变成 0，就断言旧备料全失效。我要先排除编号对不上的目标，再让原背包进一次合成函数。</dd><dt>适用边界 · 推断</dt><dd>这个做法适合目标明确、一次只做一批的任务。遇到多目标共用材料、复杂替代关系或玩家想顺路囤货，我得重新定义怎样才算白跑。</dd><dt>推翻信号 · 计划</dt><dd>如果玩家原本就能补对，或补错主要因为找不到材料去哪里拿，我会放弃加字，转去查补料点和路线。下一轮先问玩家出门想做什么。</dd></dl></details></div></div>
+</section>
+</details></section>
+<section class="lab-guide lab-deliver" id="toolkit"><div><p class="lab-kicker">复盘附件　/　方块世界</p><h2>实跑记录与初版插件</h2></div><div><p>我把 32 项复盘记录和 16 份库存结果放进了文本。另附的 v1.0.0 插件保留了初版的配方样例、七个 Skills 和离线检查脚本。</p>
+<div class="lab-actions"><a class="lab-button" download="" href="/downloads/decision-example.txt">下载栅栏实跑记录 ↓</a><a download="" href="/downloads/game-design-decisions-1.0.0.zip">下载初版插件 ZIP ↓</a></div>
+<a href="./fangkuai.html">返回《方块世界》案例 ↗</a></div></section></article></main><footer><div class="wrap footing"><a class="word" href="./index.html">DESIGN RIG</a><a href="./index.html">作品集总览 <span>→</span></a><a href="./resume.html">简历档案 ↗</a></div></footer><div class="rig-pending" role="status" aria-live="polite" hidden></div></body></html>

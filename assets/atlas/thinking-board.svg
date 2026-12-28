@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 424" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>方寸棋间 · 横放补线，转一下也能堵路</title>
+<defs>
+  <path id="face" d="M0 0 32 13 11 36 -21 23Z"/>
+  <g id="piece" stroke="#172c3c" stroke-width="2.6">
+    <path fill="#2963c2" d="m-21 23 32 13v11l-32-13Z"/>
+    <path fill="#143e87" d="m11 36 21-23v11L11 47Z"/>
+    <use href="#face" fill="#64bbff"/>
+    <path d="m-13 21 14-15 16 6" stroke="#c1efff" stroke-width="2.2"/>
+  </g>
+  <g id="rival" stroke="#172c3c" stroke-width="2.6">
+    <path fill="#dc5b32" d="m-21 23 32 13v11l-32-13Z"/>
+    <path fill="#b13721" d="m11 36 21-23v11L11 47Z"/>
+    <use href="#face" fill="#ff955d"/>
+    <path d="m-13 21 14-15 16 6" stroke="#ffe7b2" stroke-width="2.2"/>
+  </g>
+  <g id="star"><path d="M0-15Q2-2 12 0 2 2 0 15-2 2-12 0-2-2 0-15Z" fill="#fffef4"/></g>
+</defs>
+<circle cx="258" cy="207" r="180" fill="#eafa50"/>
+<path d="M73 284 300 378 470 196 253 115Z" fill="#122683" opacity=".48"/>
+<g stroke="#142937" stroke-width="4">
+ <path d="M64 264 308 363 469 187 469 206 308 383 64 284Z" fill="#e7b86e"/>
+ <path d="M308 363 469 187 469 206 308 383Z" fill="#c38457"/>
+ <path d="M64 264 308 363 469 187 225 87Z" fill="#fffce9"/>
+</g>
+<g fill="#f4ebd8" stroke="#988e7e" stroke-width="1.7" transform="translate(228 99)">
+<use href="#face" x="0" y="0"/><use href="#face" x="32" y="13"/><use href="#face" x="64" y="26"/><use href="#face" x="96" y="39"/><use href="#face" x="128" y="52"/><use href="#face" x="160" y="65"/><use href="#face" x="192" y="78"/>
+<use href="#face" x="-21" y="23"/><use href="#face" x="11" y="36"/><use href="#face" x="43" y="49"/><use href="#face" x="75" y="62"/><use href="#face" x="107" y="75"/><use href="#face" x="139" y="88"/><use href="#face" x="171" y="101"/>
+<use href="#face" x="-42" y="46"/><use href="#face" x="-10" y="59"/><use href="#face" x="22" y="72"/><use href="#face" x="54" y="85"/><use href="#face" x="86" y="98"/><use href="#face" x="118" y="111"/><use href="#face" x="150" y="124"/>
+<use href="#face" x="-63" y="69"/><use href="#face" x="-31" y="82"/><use href="#face" x="1" y="95"/><use href="#face" x="33" y="108"/><use href="#face" x="65" y="121"/><use href="#face" x="97" y="134"/><use href="#face" x="129" y="147"/>
+<use href="#face" x="-84" y="92"/><use href="#face" x="-52" y="105"/><use href="#face" x="-20" y="118"/><use href="#face" x="12" y="131"/><use href="#face" x="44" y="144"/><use href="#face" x="76" y="157"/><use href="#face" x="108" y="170"/>
+<use href="#face" x="-105" y="115"/><use href="#face" x="-73" y="128"/><use href="#face" x="-41" y="141"/><use href="#face" x="-9" y="154"/><use href="#face" x="23" y="167"/><use href="#face" x="55" y="180"/><use href="#face" x="87" y="193"/>
+<use href="#face" x="-126" y="138"/><use href="#face" x="-94" y="151"/><use href="#face" x="-62" y="164"/><use href="#face" x="-30" y="177"/><use href="#face" x="2" y="190"/><use href="#face" x="34" y="203"/><use href="#face" x="66" y="216"/>
+</g>
+<g transform="translate(228 99)">
+<use href="#piece" x="0" y="-11"/><use href="#piece" x="32" y="2"/><use href="#piece" x="64" y="15"/><use href="#piece" x="96" y="28"/><use href="#piece" x="128" y="41"/>
+<use href="#piece" x="-21" y="12"/><use href="#piece" x="11" y="25"/><use href="#piece" x="43" y="38"/><use href="#piece" x="75" y="51"/>
+<use href="#piece" x="-42" y="35"/><use href="#piece" x="-10" y="48"/>
+<use href="#piece" x="-63" y="58"/><use href="#piece" x="-31" y="71"/><use href="#piece" x="1" y="84"/><use href="#piece" x="33" y="97"/><use href="#piece" x="65" y="110"/>
+<use href="#rival" x="-84" y="81"/><use href="#rival" x="-52" y="94"/><use href="#rival" x="-20" y="107"/><use href="#rival" x="12" y="120"/><use href="#rival" x="44" y="133"/>
+<use href="#rival" x="-73" y="117"/><use href="#rival" x="-41" y="130"/><use href="#rival" x="-9" y="143"/><use href="#rival" x="23" y="156"/><use href="#rival" x="55" y="169"/><use href="#rival" x="87" y="182"/>
+<use href="#rival" x="-62" y="153"/><use href="#rival" x="-30" y="166"/><use href="#rival" x="2" y="179"/><use href="#rival" x="34" y="192"/><use href="#rival" x="66" y="205"/>
+</g>
+<g transform="translate(325 233)">
+ <path d="m0 0 64 26-21 23-64-26Z" fill="#7fb7ed" fill-opacity=".48" stroke="#193eac" stroke-width="3" stroke-dasharray="5 5"/>
+ <path d="M7-80V-9M51-62V8M-13-54V11" stroke="#293fa1" stroke-width="2.6" stroke-dasharray="4 8"/>
+</g>
+<g transform="translate(325 130)" stroke="#142937" stroke-width="3.6">
+  <path d="M-23 25 46 53 69 28V12L-23 9Z" fill="#2159bb"/>
+  <path d="M46 53 69 28V12L46 37Z" fill="#164797"/>
+  <path d="M0-16 69 12 46 37-23 9Z" fill="#5bbfff"/>
+  <path d="M34-2 11 23V39" stroke-width="2.4"/>
+  <path d="M-12 7 1-7 18 0M21 20 35 6 49 12" stroke="#d9f9ff" stroke-width="3"/>
+</g>
+<g stroke="#182a38" stroke-width="4">
+  <path d="m344 86 4-22m15 27 19-27m-4 39 16-7"/>
+  <path d="M297 68Q261 36 203 66Q169 83 174 122M155 106 174 123 188 99" stroke-width="4.5"/>
+</g>
+<use href="#star" transform="translate(73 121) scale(1.35)"/>
+<use href="#star" transform="translate(55 153) scale(.63)"/>
+<use href="#star" transform="translate(447 308)"/>
+<use href="#star" transform="translate(467 286) scale(.62)"/>
+<g fill="none" stroke="#fffce9" stroke-width="3.6"><path d="m102 321 62 27M145 351l38 17M452 242l24-27"/></g>
+</svg>

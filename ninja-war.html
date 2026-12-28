@@ -3,6 +3,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<style>@media (prefers-reduced-motion:no-preference) and (scripting:enabled){@view-transition{navigation:auto}}</style>
+
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="《忍宗の战》48 小时创作记录。从拖动一个忍者球，到选忍术、拿遗物、走岔路，看我怎样设计规则，与程序同伴做出公开试玩版。" name="description"/>
 <title>忍宗の战｜48H 系统策划案例</title> <script crossorigin="" src="./assets/modulepreload-polyfill-P2Xu9kJm.js" type="module"></script>
@@ -15,193 +17,217 @@
 <style>@import url("./assets/main-j8WO940M.css") layer(archive);
 @import url("./assets/case-study-reframe-BohJq0cU.css") layer(archive);
 @import url("/assets/frontend-priority-20260930-images-89f08f79d51e.css") layer(archive);</style><link href="/assets/atlas/site.css?v=fa906cc0c37c" rel="stylesheet"/>
-<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/><link href="/assets/atlas/ninja-case.css" rel="stylesheet"/></head>
+<script defer="" src="/assets/atlas/transit.js?v=f44eed29a77b"></script><link href="/assets/atlas/reading.css" rel="stylesheet"/><link href="/assets/atlas/ninja-case.css" rel="stylesheet"/><link rel="stylesheet" href="./assets/atlas/portfolio-motion.css"/>
+<script defer src="./assets/atlas/portfolio-motion.js"></script>
+<link rel="stylesheet" href="/assets/atlas/section-feedback.css"/>
+<script defer src="/assets/atlas/navigation.js"></script>
+<link rel="stylesheet" href="/assets/atlas/decision-path.css"/>
+<script defer src="/assets/atlas/decision-path.js"></script>
+<link rel="stylesheet" href="/assets/atlas/case-studies-v3.css"/>
+<script src="/assets/atlas/case-studies-v3.js" defer></script>
+</head>
 <body class="module-body theme-green ninja-case-page reading-page" data-case-study="true" data-page="ninja-war">
 <a class="rig-skip" href="#main">跳到主要内容</a>
-<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我带团队的经历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
-<main class="chapter-main" id="main"><section class="chapter-cover"><div class="chapter-wrap"><div class="chapter-copy"><a class="chapter-parent" href="/projects.html">游戏作品</a><h1 id="ninja-title">忍宗の战</h1><p>拖动忍者球，松手撞向敌人。这是我在 48 小时里，和程序同伴把一次弹射做成一局闯关游戏的经过。</p><div class="chapter-actions"><a href="#system">看一场战斗怎么打 ↓</a></div></div><div class="chapter-visual"><img alt="忍宗战斗实机" fetchpriority="high" src="/assets/optimized-20260930/ninja-battle-runtime-20260929.webp"/></div></div></section><div class="ninja-case-main reading">
-  <section class="case-intro" data-intro aria-label="项目与分工">
-    <p>程序同伴做出了一个能瞄准、能撞人的忍者球。我接手试玩后，想让玩家在瞄准前就有件事要想：这一发用忍术，还是普通攻击，给下一发攒点力气？</p>
-    <dl class="ninja-hero-meta">
-      <div><dt>项目</dt><dd>TapTap 制造周末 · 48 小时 · 竖屏弹射闯关</dd></div>
-      <div><dt>我的工作</dt><dd>玩法与系统设计、原型测试、推进返工、配音和音效</dd></div>
-      <div><dt>结果</dt><dd>团队交付了 TapTap 公开试玩版</dd></div>
-    </dl>
-    <div class="intro-links"><a href="#growth-example-title">看一件遗物怎样改变打法 ↓</a><a href="https://www.taptap.cn/app/888530" target="_blank" rel="noopener noreferrer">去 TapTap 试玩 ↗</a></div>
-  </section>
-  <nav class="ninja-local-nav" aria-label="忍宗の战案例目录">
-    <a href="#origin">原型怎么玩</a><a href="#system">我加了哪些选择</a><a href="#iteration">怎么做出来</a><a href="#result">交付与复盘</a><a href="#ownership">团队分工</a>
-  </nav>
-  <section id="origin" data-block aria-labelledby="ninja-origin-title">
-    <h2 id="ninja-origin-title">球已经能撞人了，下一发有什么好想的？</h2>
-    <div class="origin-layout">
-      <figure class="shot-sequence">
-        <figcaption><strong>原型里的一次弹射</strong><span>操作示意</span></figcaption>
-        <img src="/assets/ninja-war/shot-sequence.svg" width="480" height="156" alt="连续三幅示意：蓝球瞄准上方红色敌人，沿瞄准方向飞出，命中后红色血条变短。">
-        <ol class="shot-labels">
-          <li><strong>拖动瞄准</strong><span>选方向和力度</span></li>
-          <li><strong>松手发射</strong><span>蓝球向前飞出</span></li>
-          <li><strong>撞中敌人</strong><span>红球掉血</span></li>
-        </ol>
-      </figure>
-      <div class="origin-copy">
-        <h3>我从试玩和返工开始</h3>
-        <p>原型已经能让玩家瞄准、松手，看敌人掉血。我先把试玩中遇到的问题交给程序同伴，一起返工。接着我提议，把原先的三个角色球改成一个角色带几种忍术。我们讨论过可行性，由我定下这个方向。</p>
-        <p>这样，同一个敌人面前也有两种打算。想马上用技能，就要花掉能量；想把忍术留给下一回合，这一发可以先普攻。</p>
-      </div>
-    </div>
-  </section>
-  <section id="system" data-block aria-labelledby="ninja-system-title">
-    <h2 id="ninja-system-title">这一发怎么打，下一关带什么？</h2>
-    <p>我为一个角色设计了三个忍术装备槽。出手时，玩家可以普攻，也可以从装好的忍术里选，最多组合两项。打完一关，再用技能、遗物和地图岔路改变下一关的打法。</p>
-    <figure class="battle-flow" aria-labelledby="battle-flow-title">
-      <figcaption id="battle-flow-title">一场战斗怎么打</figcaption>
-      <div class="battle-tree">
-        <div class="tree-node tree-hub"><strong>轮到你，选这一发怎么打</strong></div>
-        <div class="tree-fork tree-fork-join">
-          <div class="tree-node"><strong>普通攻击</strong><span>恢复施放忍术用的能量「蕾克拉」</span></div>
-          <div class="tree-node"><strong>使用忍术</strong><span>花掉蕾克拉，打出选好的效果</span></div>
-        </div>
-        <div class="tree-node tree-hub tree-action"><strong>拖动瞄准，松手弹射</strong><span>看角度和反弹路线。撞中敌人能造成伤害，击退还可能引出下一次碰撞。</span></div>
-        <div class="tree-fork tree-outcomes">
-          <div class="tree-node"><strong>战斗继续</strong><span>敌人也会弹射攻击。等它行动完，你再选下一发。</span></div>
-          <div class="tree-node"><strong>打赢这一关</strong><span>选奖励、看地图，决定下一站去哪儿。</span></div>
-        </div>
-      </div>
-    </figure>
-    <div class="rule-details">
-      <details open>
-        <summary>打赢之后，下一关会有什么不同？</summary>
-        <div class="rule-content">
-          <h3 id="growth-question">同一件奖励，换个打法就可能不想拿了</h3>
-          <p>我把奖励和地图接在战斗后面。刚才那场如果靠击退把两个敌人撞到一起，领奖时，我就会多看一眼：这件东西会不会让敌人更难被推开？</p>
-          <figure class="growth-flow" aria-labelledby="growth-flow-title">
-            <figcaption id="growth-flow-title">从这一关到下一关</figcaption>
-            <ol class="step-track">
-              <li><strong>打赢</strong><span>结算这场战斗</span></li>
-              <li><strong>挑奖励</strong><span>看角色能用什么</span></li>
-              <li><strong>换搭配</strong><span>配好技能和遗物</span></li>
-              <li><strong>选岔路</strong><span>沿地图上的连线走</span></li>
-              <li><strong>再打一关</strong><span>试试新搭配</span></li>
-            </ol>
-            <p class="return-path">下一次挑奖励时，再看刚才这套打法缺什么。</p>
-          </figure>
-          <div class="rule-pair">
-            <div>
-              <h4 id="growth-rules-title">拿奖励前，先看两件事</h4>
-              <dl class="compact-rules">
-                <div><dt>谁能用？</dt><dd>技能有类别和角色限制。先看这个角色能不能装，再看能不能和已有忍术配在一起。</dd></div>
-                <div><dt>花什么？</dt><dd>打架时花蕾克拉，普攻能补回来。逛商店时花金币，买什么要单独盘算。</dd></div>
-              </dl>
-            </div>
-            <div>
-              <h4 id="growth-example-title">比如，捡到「断刀」要不要拿？</h4>
-              <p>按遗物图鉴的说明，断刀让球发射得更快，但撞击和击退的力道会变小。如果我指望把敌人推到一起再撞一次，光看「速度变快」就容易选错。</p>
-            </div>
-          </div>
-          <div class="evidence-pair">
-            <figure class="proof-card proof-relic">
-              <a href="/assets/ninja-war/ninja-relic-gallery-runtime.webp" target="_blank" rel="noopener noreferrer" aria-label="放大遗物图鉴原图"><img src="/assets/ninja-war/ninja-relic-gallery-runtime.webp" loading="lazy" alt="游戏内的遗物图鉴，列表中可见断刀的效果。"></a>
-              <figcaption><strong>在图鉴里读断刀</strong><span>一件遗物同时改变发射速度和击退力度。</span><a href="/assets/ninja-war/ninja-relic-gallery-runtime.webp" target="_blank" rel="noopener noreferrer">看图鉴原图 ↗</a></figcaption>
-            </figure>
-            <figure class="proof-card proof-map">
-              <a href="/assets/ninja-war/ninja-map-runtime.webp" target="_blank" rel="noopener noreferrer" aria-label="放大爬塔路线原图"><img src="/assets/ninja-war/ninja-map-runtime.webp" loading="lazy" alt="十八层爬塔地图，每一层的地点由线段连向下一层。"></a>
-              <figcaption><strong>在地图上选下一站</strong><span>只能沿连线往前走。选定一处，同一层的其他地点就锁住了。</span><a href="/assets/ninja-war/ninja-map-runtime.webp" target="_blank" rel="noopener noreferrer">看地图原图 ↗</a></figcaption>
-            </figure>
-          </div>
-          <div class="rule-pair rule-checks">
-            <div><h4 id="growth-qa-title">打开背包再回来，能领第二次吗？</h4><p>这是我会检查的一条路线。赢一场只发一次奖励；从背包回来，领过的东西应当仍是已领取，已经锁住的岔路也应当继续锁住。</p></div>
-            <div><h4 id="growth-decision-title">我给每次选择写下要记住的事</h4><p>技能能给谁、商店花什么、选路后关掉哪些路，都由我拆成规则。程序同伴把运行时遇到的问题带回来，我们再一起核对，每加一种奖励也要记住它有没有被领走。</p></div>
-          </div>
-        </div>
-      </details>
-      <details>
-        <summary>撞中之后，什么时候轮到下一个人？</summary>
-        <div class="rule-content">
-          <h3 id="combat-question">撞了谁，还能接着撞吗？</h3>
-          <p>球撞墙会反弹，撞中敌人可能把它推到另一个敌人身上。我得分别写清每次接触该算谁的伤害，以及这次行动什么时候结束。</p>
-          <h4 id="combat-rules-title">一次弹射的处理顺序</h4>
-          <ol class="step-track plain-track">
-            <li><strong>准备</strong><span>检查忍术和能量</span></li><li><strong>发射</strong><span>拖动瞄准，松手</span></li><li><strong>看撞到谁</strong><span>分清墙、敌人和友方</span></li><li><strong>处理接触</strong><span>按技能处理穿透、击退或下一次碰撞</span></li><li><strong>结束行动</strong><span>清掉到期效果，让下一方出手</span></li>
-          </ol>
-          <div class="rule-pair">
-            <div>
-              <h4 id="combat-example-title">技能「握握手，握握双手」</h4>
-              <p>技能库里写的是一串动作。第一次撞中敌人，角色会把它抱起来。这时还能继续瞄准，时间一到才把敌人摔下去，造成范围伤害和眩晕。</p>
-              <p>如果只写「撞中就扣血」，做游戏的人就不知道抱着敌人时还能做什么，或要在哪一刻放手。</p>
-            </div>
-            <figure class="proof-card proof-skill">
-              <a href="/assets/ninja-war/ninja-skill-library-runtime.webp" target="_blank" rel="noopener noreferrer" aria-label="放大技能库原图"><img src="/assets/ninja-war/ninja-skill-library-runtime.webp" loading="lazy" alt="技能库里的抱起和抱摔说明。"></a>
-              <figcaption><strong>技能库里的原文</strong><span>可以对照第一次命中、抱起和抱摔的触发条件。</span><a href="/assets/ninja-war/ninja-skill-library-runtime.webp" target="_blank" rel="noopener noreferrer">看技能说明原图 ↗</a></figcaption>
-            </figure>
-          </div>
-          <div class="rule-pair rule-checks">
-            <div><h4 id="combat-qa-title">敌人打不到人怎么办？</h4><p>如果游戏非要等敌人命中才结束回合，找不到路时就会一直等。我写的要求是重新找目标，或者跳过这次行动，两种情况都要能继续往下走。</p></div>
-            <div><h4 id="combat-decision-title">我给技能补上结束条件</h4><p>点了忍术，要先检查能量够不够。穿透结束后，要恢复正常碰撞。敌人被推去撞另一个目标，也要分清敌我。程序反馈异常后，我再把漏掉的情况补进规则。</p></div>
-          </div>
-        </div>
-      </details>
-      <details>
-        <summary>从设置或背包返回，应该回到哪儿？</summary>
-        <div class="rule-content">
-          <h3 id="navigation-question">从哪儿进设置，就回到哪儿</h3>
-          <p>如果刚在战斗中按了暂停，调完音量按「返回」时，敌人应该还停着。玩家再按「继续游戏」，这场战斗才往下走。</p>
-          <div class="rule-pair">
-            <div><h4 id="navigation-rules-title">同一个设置页，有两个来处</h4>
-              <dl class="compact-rules"><div><dt>从标题进</dt><dd>关掉设置，回标题。</dd></div><div><dt>从战斗进</dt><dd>先暂停，再进设置。关掉设置，回暂停菜单；按「继续游戏」，回到刚才的战斗。</dd></div></dl>
-            </div>
-            <div><h4 id="navigation-example-title">领奖时也能先去看看背包</h4><p>回来要接着刚才的领奖步骤。游戏要分别记住换了什么、奖品领过没有、刚才选了哪条路。</p></div>
-          </div>
-          <div class="evidence-pair">
-            <figure class="proof-card proof-pause">
-              <a href="/assets/ninja-war/ninja-pause-runtime.webp" target="_blank" rel="noopener noreferrer" aria-label="放大暂停菜单原图"><img src="/assets/ninja-war/ninja-pause-runtime.webp" loading="lazy" alt="游戏内的暂停菜单，列有设置与继续游戏等操作。"></a>
-              <figcaption><strong>暂停菜单</strong><span>「游戏设置」和「返回游戏」各有入口。</span><a href="/assets/ninja-war/ninja-pause-runtime.webp" target="_blank" rel="noopener noreferrer">看暂停菜单原图 ↗</a></figcaption>
-            </figure>
-            <figure class="proof-card proof-menu">
-              <a href="/assets/ninja-war/ninja-menu-runtime.webp" target="_blank" rel="noopener noreferrer" aria-label="放大游戏主菜单原图"><img src="/assets/ninja-war/ninja-menu-runtime.webp" loading="lazy" alt="游戏主菜单上的开始游戏和游戏设置按钮。"></a>
-              <figcaption><strong>主菜单</strong><span>玩家在开局之前也能改设置。</span><a href="/assets/ninja-war/ninja-menu-runtime.webp" target="_blank" rel="noopener noreferrer">看主菜单原图 ↗</a></figcaption>
-            </figure>
-          </div>
-          <div class="rule-pair rule-checks">
-            <div><h4 id="navigation-qa-title">手机上怎么按？</h4><p>手机上要能看见暂停按钮。屏幕小，就一次看一张奖励卡，滑动只负责翻看，点确认才算选中。</p></div>
-            <div><h4 id="navigation-decision-title">我与程序同伴各做了什么</h4><p>我先列出玩家会经过哪些界面，程序同伴追问从每个入口返回会怎样。我们一起补全暂停、领奖和背包的来回路径。</p></div>
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
-  <section id="iteration" data-block aria-labelledby="ninja-iteration-title">
-    <h2 id="ninja-iteration-title">从一句设计想法，到手机上能玩</h2>
-    <p>我先写玩家能做什么、什么时候生效。我和程序同伴一起看能不能做，Codex 把我们谈好的规则写成给工具的指令。两人核对，由我定稿，再交给 TapMaker 改代码、构建试玩版。拿到新版本，我们接着试。</p>
-    <div class="rule-pair">
-      <div><h3>试玩时，我们查什么</h3><p>敌人找不到攻击路线，回合还能不能走下去？横屏转竖屏，角色和暂停按钮还看得清吗？有些问题还得回到程序里找：比如读到了列表之外，或一个 Lua 文件里的局部变量太多，版本就会报错。旧二维码打不开，也得查它指向的版本。</p></div>
-      <div><h3>碰一下，该听到什么</h3><p>我和程序同伴一起录了角色和技能台词，碰撞声由我采样。我把声音分别配到选角色、点技能、球碰球和撞墙的时刻，最后再听一遍，调整音乐、音效和人声的轻重。</p></div>
-    </div>
-  </section>
-  <section id="result" data-block aria-labelledby="ninja-result-title">
-    <h2 id="ninja-result-title">48 小时交出了试玩版，哪部分还欠火候？</h2>
-    <div class="rule-pair">
-      <div><h3>现场玩家想让命中更有劲</h3><p>团队把弹射、忍术、商店和爬塔路线带进了 TapTap 公开试玩。现场玩家希望撞中敌人时特效更爽快。受工期和技术限制，活动版的表现离这个期待还有距离。</p></div>
-      <div><h3>如果重做，我会更早收住范围</h3><p>三章地图、多个角色、技能、遗物、词缀和评分都要测试，加得越多，留给每次碰撞的时间就越少。再做一次，等一场能打完、能领奖、能进下一关，我就先把一个角色、一章地图和少量能搭配的技能打磨好。</p></div>
-    </div>
-  </section>
-  <section id="ownership" data-block aria-labelledby="ninja-ownership-title">
-    <h2 id="ninja-ownership-title">我们怎样分工</h2>
-    <p>程序同伴提出并做出了基础弹射原型。我从第一轮测试和返工接手，主导了此后的玩法、成长规则和音效设计。玩法方向、界面流程和真机问题，我们一起讨论和检查。</p>
-    <details class="case-support"><summary>查看工具分工、声音设置和验证范围</summary>
-      <dl class="compact-rules">
-        <div><dt>设计和实现</dt><dd>技能类别、角色限制、地图岔路、商店、遗物和附加属性由我设计。程序同伴反馈实现问题。我和他一起审 Codex 整理的指令，由我最终确认，程序同伴对接 TapMaker 完成代码修改、构建和发布。</dd></div>
-        <div><dt>录音和音量</dt><dd>我和程序同伴真人录音。我给碰撞音效设置了至少 0.1 秒的触发间隔。最后一轮把背景音乐调到原音量的 80%，音效和配音调到 120%。</dd></div>
-        <div><dt>截图与试玩</dt><dd>文中的地图、图鉴、技能库和菜单来自运行版本。上面的领奖、碰撞和返回情境是我检查规则时会走的步骤；这些步骤能否在整局里顺利接上、不同打法是否平衡，还需要连续试玩。</dd></div>
-      </dl>
-    </details>
-  </section>
-  <section class="ninja-try-cta" data-block aria-label="试玩忍宗の战">
-    <div><h2>试一把？</h2><p>选好忍术，看看第一发能把敌人撞到哪儿。</p></div>
-    <a href="https://www.taptap.cn/app/888530" target="_blank" rel="noopener noreferrer">打开 TapTap 试玩页 ↗</a>
-  </section>
-  <nav class="next-module" aria-label="继续浏览"><a href="./riff-bounce.html">同一场 48 小时创作里的另一次转向：Riff Bounce →</a></nav>
-</div></main>
+<header class="mast"><div class="wrap mast-inner"><a aria-label="DESIGN RIG 总览" class="brand" href="/index.html"><i aria-hidden="true" class="logomark"></i>DESIGN RIG</a><nav id="site-nav" aria-label="作品集栏目" class="main-nav"><a href="/index.html">总览</a><a aria-current="location" href="/projects.html">作品</a><a href="/systems.html">研究</a><a href="/field.html">我的其他履历</a></nav><a class="cv" href="/resume.html">简历档案 <span>↗</span></a></div></header>
+<main class="chapter-main" id="main"><section class="chapter-cover"><div class="chapter-wrap"><div class="chapter-copy"><a class="chapter-parent" href="/projects.html">游戏作品</a><h1 id="ninja-title">忍宗の战</h1><p>程序同伴做出了能撞人的忍者球。我提议把三个角色球换成一个角色带几种忍术，让玩家瞄准前先选打法。</p><p class="d-role">TapTap 聚光灯 48H 公开试玩版 · 我负责后续玩法与系统设计、原型测试、返工推进和音效，参与配音。</p><div class="chapter-actions"><a href="#system">看一场战斗怎么打 ↓</a></div></div><div class="chapter-visual"><img alt="忍宗战斗实机" fetchpriority="high" src="/assets/optimized-20260930/ninja-battle-runtime-20260929.webp"/></div></div></section><nav aria-label="八个设计问题" class="section-rail decision-nav"><div><a href="#case-01"><span aria-hidden="true">01</span>体验</a><a href="#case-02"><span aria-hidden="true">02</span>依据</a><a href="#case-03"><span aria-hidden="true">03</span>决策</a><a href="#case-04"><span aria-hidden="true">04</span>验证</a><a href="#case-05"><span aria-hidden="true">05</span>代价</a><a href="#case-06"><span aria-hidden="true">06</span>原型</a><a href="#case-07"><span aria-hidden="true">07</span>迭代</a><a href="#case-08"><span aria-hidden="true">08</span>经验</a></div></nav><div class="ninja-case-main reading decision-body"><section aria-labelledby="case-head-01" class="d-scene" id="case-01"><span class="d-anchor" id="ninja-origin-title"></span><span class="d-anchor" id="origin"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>01</span>我想让谁玩</p>
+<h2 id="case-head-01">下一发，我还想把两个敌人撞到一起</h2></header>
+<div class="d-copy"><p>我想让爱找角度的玩家打完一关，还惦记着刚才那一发。把一个敌人撞向另一个，连打两次伤害，下关还想再来一次。这时候让他挑奖励，能不能把人推得够远，就成了选与不选的理由。</p></div></div>
+<div class="d-media"><figure class="shot-sequence">
+<figcaption><strong>原型里的一次弹射</strong><span>操作示意</span></figcaption>
+<img alt="连续三幅示意：蓝球瞄准上方红色敌人，沿瞄准方向飞出，命中后红色血条变短。" height="156" src="/assets/ninja-war/shot-sequence.svg" width="480"/>
+<ol class="shot-labels">
+<li><strong>拖动瞄准</strong><span>选方向和力度</span></li>
+<li><strong>松手发射</strong><span>蓝球向前飞出</span></li>
+<li><strong>撞中敌人</strong><span>红球掉血</span></li>
+</ol>
+</figure></div>
+</section>
+<section aria-labelledby="case-head-02" class="d-scene" id="case-02">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>02</span>我的设计依据</p>
+<h2 id="case-head-02">先把选择放到松手之前</h2></header>
+<div class="d-copy"><p>我接手试玩时，瞄准、松手、撞人掉血已经能跑。和程序同伴商量后，我们决定改成同一个角色带几种忍术。这样既能沿用弹射操作，也能让玩家松手前多想一步，这一发要不要花能量。</p><p>当时是看着手里的原型做的取舍。到底有多少人愿意为一发弹射研究搭配，我还没有直接数据。</p><aside class="d-reference"><small><span>补充对照 · 2026.12</span> <a href="https://store.steampowered.com/app/1296610/Peglin/?l=english">Peglin ↗</a></small><p>Steam 英文评测超过 1 万条。我想对照的是弹射与遗物搭配。击钉和击退敌人的目标不同，评测数量说明不了玩家愿不愿意为击退放弃速度。</p></aside></div></div>
+</section>
+<section aria-labelledby="case-head-03" class="d-scene" id="case-03"><span class="d-anchor" id="ninja-system-title"></span><span class="d-anchor" id="system"></span>
+<div class="d-line st-intro"><header class="d-side"><p class="d-tag"><span>03</span>玩家如何选择</p>
+<h2 id="case-head-03">拿了断刀，还能照原来的路线打吗？</h2></header>
+<div class="d-copy"><p>我给角色留了三个忍术槽，每发最多组合两项。忍术消耗「蕾克拉」，普攻能回补。选好后再拖动瞄准，松手看敌人被推到哪儿。</p><p>打完再看奖励。图鉴里的「断刀」能加快发射速度，同时会减小撞击和击退力度。还想靠推人连撞，就得掂量这笔代价。下关照样拖动发射，刚才顺手的路线也得重新算一遍。</p></div></div>
+<section class="st-lesson st-ninja" id="study-ninja" data-study="ninja" aria-labelledby="study-ninja-title" hidden>
+<div class="st-heading"><div><small>遗物取舍  /  方向示意</small><h3 id="study-ninja-title">这条路线还能把敌人推到一起吗？</h3></div><div role="group" aria-label="选择遗物" class="st-switch"><button type="button" data-st-action="relic" data-st-value="0" aria-pressed="true">保留原状</button><button type="button" data-st-action="relic" data-st-value="1" aria-pressed="false">拿断刀</button></div></div>
+
+<div class="st-strike">
+<div class="st-diagram">
+<svg viewBox="0 0 530 208" role="img" aria-label="同一条瞄准线上，蓝色是出手位置，橙色是两个目标。虚线标出预期的击退范围，仅表示变化方向。">
+<defs><pattern id="st-grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" stroke="#ffffff22" fill="none"/></pattern></defs>
+<rect width="530" height="208" fill="url(#st-grid)"/>
+<path stroke="#dae4ff" stroke-width="2" d="M35 112H495" stroke-dasharray="6 7"/>
+<g fill="#ff965f" stroke="#142441" stroke-width="3"><circle cx="237" cy="112" r="24"/><circle cx="452" cy="112" r="24"/></g>
+<path d="M228 111h4m10 0h4m197 0h4m10 0h4" stroke="#142441" stroke-linecap="round" stroke-width="5"/>
+<circle cx="72" cy="112" r="22" fill="#86dbff" stroke="#142441" stroke-width="3"/>
+<path class="st-streak" d="M36 105h18m-22 7h18m-14 7h18" fill="none" stroke="#cafaff" stroke-width="3"/>
+<path d="M111 112h83l-10 -8m10 8-10 8" fill="none" stroke="#eafa51" stroke-width="4"/>
+<g class="st-push"><circle cx="400" cy="112" r="24" stroke="#eafa51" stroke-dasharray="5 4" stroke-width="3" fill="#eafa511e"/><path d="M373 105l8 7-8 7" stroke="#eafa51" stroke-width="3" fill="none"/></g>
+<path class="st-hitline" d="M275 112h102" stroke="#eafa51" stroke-width="3"/>
+<g fill="#fff" font-weight="600" font-size="19" text-anchor="middle"><text x="72" y="64">发射</text><text x="237" y="64">撞击</text><text x="452" y="64">下一目标</text><text x="346" y="178" fill="#eafa51" data-st-slot="push">原有击退</text></g>
+</svg></div>
+<dl class="st-deltas"><div><dt>发射速度</dt><dd data-st-slot="speed">原速</dd></div><div><dt>撞击力度</dt><dd data-st-slot="impact">原力度</dd></div><div><dt>击退力度</dt><dd data-st-slot="knock">原力度</dd></div></dl></div>
+
+<div class="st-caption"><div data-st-result="" role="status" aria-atomic="true">我想靠击退制造第二次碰撞，先看敌人之间的间距。图中虚线只标变化方向，具体落点要让实机来算。</div></div>
+</section>
+
+<details class="d-source st-extra"><summary>回看普攻、忍术与下一场战斗怎样衔接</summary><div class="d-media"><figure aria-labelledby="battle-flow-title" class="battle-flow">
+<figcaption id="battle-flow-title">一场战斗怎么打</figcaption>
+<div class="battle-tree">
+<div class="tree-node tree-hub"><strong>轮到你，选这一发怎么打</strong></div>
+<div class="tree-fork tree-fork-join">
+<div class="tree-node"><strong>普通攻击</strong><span>恢复施放忍术用的能量「蕾克拉」</span></div>
+<div class="tree-node"><strong>使用忍术</strong><span>花掉蕾克拉，打出选好的效果</span></div>
+</div>
+<div class="tree-node tree-hub tree-action"><strong>拖动瞄准，松手弹射</strong><span>看角度和反弹路线。撞中敌人能造成伤害，击退还可能引出下一次碰撞。</span></div>
+<div class="tree-fork tree-outcomes">
+<div class="tree-node"><strong>战斗继续</strong><span>敌人也会弹射攻击。等它行动完，你再选下一发。</span></div>
+<div class="tree-node"><strong>打赢这一关</strong><span>选奖励、看地图，决定下一站去哪儿。</span></div>
+</div>
+</div>
+</figure></div></details><div class="rule-details">
+<details open="">
+<summary>打赢之后，下一关会有什么不同？</summary>
+<div class="rule-content">
+<h3 id="growth-question">同一件奖励，换个打法就可能不想拿了</h3>
+<p>我把奖励和地图接在战斗后面。刚才那场如果靠击退把两个敌人撞到一起，领奖时，我就会多看一眼：这件东西会不会让敌人更难被推开？</p>
+<figure aria-labelledby="growth-flow-title" class="growth-flow">
+<figcaption id="growth-flow-title">从这一关到下一关</figcaption>
+<ol class="step-track">
+<li><strong>打赢</strong><span>结算这场战斗</span></li>
+<li><strong>挑奖励</strong><span>看角色能用什么</span></li>
+<li><strong>换搭配</strong><span>配好技能和遗物</span></li>
+<li><strong>选岔路</strong><span>沿地图上的连线走</span></li>
+<li><strong>再打一关</strong><span>试试新搭配</span></li>
+</ol>
+<p class="return-path">下一次挑奖励时，再看刚才这套打法缺什么。</p>
+</figure>
+<div class="rule-pair">
+<div>
+<h4 id="growth-rules-title">拿奖励前，先看两件事</h4>
+<dl class="compact-rules">
+<div><dt>谁能用？</dt><dd>技能有类别和角色限制。先看这个角色能不能装，再看能不能和已有忍术配在一起。</dd></div>
+<div><dt>花什么？</dt><dd>打架时花蕾克拉，普攻能补回来。逛商店时花金币，买什么要单独盘算。</dd></div>
+</dl>
+</div>
+<div>
+<h4 id="growth-example-title">比如，捡到「断刀」要不要拿？</h4>
+<p>按遗物图鉴的说明，断刀让球发射得更快，但撞击和击退的力道会变小。如果我指望把敌人推到一起再撞一次，光看「速度变快」就容易选错。</p>
+</div>
+</div>
+<div class="evidence-pair">
+<figure class="proof-card proof-relic">
+<a aria-label="放大遗物图鉴原图" href="/assets/ninja-war/ninja-relic-gallery-runtime.webp" rel="noopener noreferrer" target="_blank"><img alt="游戏内的遗物图鉴，列表中可见断刀的效果。" loading="lazy" src="/assets/ninja-war/ninja-relic-gallery-runtime.webp"/></a>
+<figcaption><strong>在图鉴里读断刀</strong><span>一件遗物同时改变发射速度和击退力度。</span><a href="/assets/ninja-war/ninja-relic-gallery-runtime.webp" rel="noopener noreferrer" target="_blank">看图鉴原图 ↗</a></figcaption>
+</figure>
+<figure class="proof-card proof-map">
+<a aria-label="放大爬塔路线原图" href="/assets/ninja-war/ninja-map-runtime.webp" rel="noopener noreferrer" target="_blank"><img alt="十八层爬塔地图，每一层的地点由线段连向下一层。" loading="lazy" src="/assets/ninja-war/ninja-map-runtime.webp"/></a>
+<figcaption><strong>在地图上选下一站</strong><span>只能沿连线往前走。选定一处，同一层的其他地点就锁住了。</span><a href="/assets/ninja-war/ninja-map-runtime.webp" rel="noopener noreferrer" target="_blank">看地图原图 ↗</a></figcaption>
+</figure>
+</div>
+<div class="rule-pair rule-checks">
+<div><h4 id="growth-qa-title">打开背包再回来，能领第二次吗？</h4><p>这是我会检查的一条路线。赢一场只发一次奖励；从背包回来，领过的东西应当仍是已领取，已经锁住的岔路也应当继续锁住。</p></div>
+<div><h4 id="growth-decision-title">我给每次选择写下要记住的事</h4><p>技能能给谁、商店花什么、选路后关掉哪些路，都由我拆成规则。程序同伴把运行时遇到的问题带回来，我们再一起核对，每加一种奖励也要记住它有没有被领走。</p></div>
+</div>
+</div>
+</details>
+<details>
+<summary>撞中之后，什么时候轮到下一个人？</summary>
+<div class="rule-content">
+<h3 id="combat-question">撞了谁，还能接着撞吗？</h3>
+<p>球撞墙会反弹，撞中敌人可能把它推到另一个敌人身上。我得分别写清每次接触该算谁的伤害，以及这次行动什么时候结束。</p>
+<h4 id="combat-rules-title">一次弹射的处理顺序</h4>
+<ol class="step-track plain-track">
+<li><strong>准备</strong><span>检查忍术和能量</span></li><li><strong>发射</strong><span>拖动瞄准，松手</span></li><li><strong>看撞到谁</strong><span>分清墙、敌人和友方</span></li><li><strong>处理接触</strong><span>按技能处理穿透、击退或下一次碰撞</span></li><li><strong>结束行动</strong><span>清掉到期效果，让下一方出手</span></li>
+</ol>
+<div class="rule-pair">
+<div>
+<h4 id="combat-example-title">技能「握握手，握握双手」</h4>
+<p>技能库里写的是一串动作。第一次撞中敌人，角色会把它抱起来。这时还能继续瞄准，时间一到才把敌人摔下去，造成范围伤害和眩晕。</p>
+<p>如果只写「撞中就扣血」，做游戏的人就不知道抱着敌人时还能做什么，或要在哪一刻放手。</p>
+</div>
+<figure class="proof-card proof-skill">
+<a aria-label="放大技能库原图" href="/assets/ninja-war/ninja-skill-library-runtime.webp" rel="noopener noreferrer" target="_blank"><img alt="技能库里的抱起和抱摔说明。" loading="lazy" src="/assets/ninja-war/ninja-skill-library-runtime.webp"/></a>
+<figcaption><strong>技能库里的原文</strong><span>可以对照第一次命中、抱起和抱摔的触发条件。</span><a href="/assets/ninja-war/ninja-skill-library-runtime.webp" rel="noopener noreferrer" target="_blank">看技能说明原图 ↗</a></figcaption>
+</figure>
+</div>
+<div class="rule-pair rule-checks">
+<div><h4 id="combat-qa-title">敌人打不到人怎么办？</h4><p>如果游戏非要等敌人命中才结束回合，找不到路时就会一直等。我写的要求是重新找目标，或者跳过这次行动，两种情况都要能继续往下走。</p></div>
+<div><h4 id="combat-decision-title">我给技能补上结束条件</h4><p>点了忍术，要先检查能量够不够。穿透结束后，要恢复正常碰撞。敌人被推去撞另一个目标，也要分清敌我。程序反馈异常后，我再把漏掉的情况补进规则。</p></div>
+</div>
+</div>
+</details>
+<details>
+<summary>从设置或背包返回，应该回到哪儿？</summary>
+<div class="rule-content">
+<h3 id="navigation-question">从哪儿进设置，就回到哪儿</h3>
+<p>如果刚在战斗中按了暂停，调完音量按「返回」时，敌人应该还停着。玩家再按「继续游戏」，这场战斗才往下走。</p>
+<div class="rule-pair">
+<div><h4 id="navigation-rules-title">同一个设置页，有两个来处</h4>
+<dl class="compact-rules"><div><dt>从标题进</dt><dd>关掉设置，回标题。</dd></div><div><dt>从战斗进</dt><dd>先暂停，再进设置。关掉设置，回暂停菜单；按「继续游戏」，回到刚才的战斗。</dd></div></dl>
+</div>
+<div><h4 id="navigation-example-title">领奖时也能先去看看背包</h4><p>回来要接着刚才的领奖步骤。游戏要分别记住换了什么、奖品领过没有、刚才选了哪条路。</p></div>
+</div>
+<div class="evidence-pair">
+<figure class="proof-card proof-pause">
+<a aria-label="放大暂停菜单原图" href="/assets/ninja-war/ninja-pause-runtime.webp" rel="noopener noreferrer" target="_blank"><img alt="游戏内的暂停菜单，列有设置与继续游戏等操作。" loading="lazy" src="/assets/ninja-war/ninja-pause-runtime.webp"/></a>
+<figcaption><strong>暂停菜单</strong><span>「游戏设置」和「返回游戏」各有入口。</span><a href="/assets/ninja-war/ninja-pause-runtime.webp" rel="noopener noreferrer" target="_blank">看暂停菜单原图 ↗</a></figcaption>
+</figure>
+<figure class="proof-card proof-menu">
+<a aria-label="放大游戏主菜单原图" href="/assets/ninja-war/ninja-menu-runtime.webp" rel="noopener noreferrer" target="_blank"><img alt="游戏主菜单上的开始游戏和游戏设置按钮。" loading="lazy" src="/assets/ninja-war/ninja-menu-runtime.webp"/></a>
+<figcaption><strong>主菜单</strong><span>玩家在开局之前也能改设置。</span><a href="/assets/ninja-war/ninja-menu-runtime.webp" rel="noopener noreferrer" target="_blank">看主菜单原图 ↗</a></figcaption>
+</figure>
+</div>
+<div class="rule-pair rule-checks">
+<div><h4 id="navigation-qa-title">手机上怎么按？</h4><p>手机上要能看见暂停按钮。屏幕小，就一次看一张奖励卡，滑动只负责翻看，点确认才算选中。</p></div>
+<div><h4 id="navigation-decision-title">我与程序同伴各做了什么</h4><p>我先列出玩家会经过哪些界面，程序同伴追问从每个入口返回会怎样。我们一起补全暂停、领奖和背包的来回路径。</p></div>
+</div>
+</div>
+</details>
+</div>
+</section>
+<section aria-labelledby="case-head-04" class="d-scene" id="case-04"><span class="d-anchor" id="ninja-result-title"></span><span class="d-anchor" id="result"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>04</span>我怎样验证</p>
+<h2 id="case-head-04">重开一局，能说明玩家看懂了吗？</h2></header>
+<div class="d-copy"><p>现场有人失败后主动重开，也有人希望命中特效更有劲。光凭这些，我看不出谁因为断刀改了打法。</p><p>我准备先让人打一遍，给一次挑遗物的机会，再摆回同样的阵形。记下候选遗物、选择、出手方向和连撞次数，打完请他指给我看，刚才想把谁推到哪儿。下一局换个站位，撤掉提示，看他会不会重新算路线。</p><aside class="d-probe"><b>下一轮我会单独看</b><p>我会单独看「断刀」确实出现在候选里的战斗。拿与不拿时，玩家预想的击退方向和敌人的实际落点能对上吗？</p></aside></div></div>
+</section>
+<section aria-labelledby="case-head-05" class="d-scene" id="case-05">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>05</span>我付出的代价</p>
+<h2 id="case-head-05">速度一快就总值得拿吗？</h2></header>
+<div class="d-copy"><p>要是各种站位下拿断刀都更容易过关，玩家就可以放心跳过击退那行字，我和程序反倒得多查穿透、击退和连续碰撞怎么结算。再调平衡前，我得先找出会让人放弃断刀的局面。</p></div></div>
+</section>
+<section aria-labelledby="case-head-06" class="d-scene" id="case-06"><span class="d-anchor" id="ninja-iteration-title"></span><span class="d-anchor" id="iteration"></span>
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>06</span>最小试玩</p>
+<h2 id="case-head-06">收成一个角色、两场战斗</h2></header>
+<div class="d-copy"><p>再做一次的话，先让初玩者打一场、领一次奖励，带着新搭配进第二场。只留少量忍术和遗物，先不扩地图。失败能重试，从背包返回不能重复领奖。等玩家能带着上一场的打算改下一发，再加内容。</p></div></div>
+<p class="d-links"><a href="https://www.taptap.cn/app/888530">打开 TapTap 团队试玩版 ↗</a></p>
+</section>
+<section aria-labelledby="case-head-07" class="d-scene" id="case-07">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>07</span>我会怎样改</p>
+<h2 id="case-head-07">先看球停在哪儿</h2></header>
+<div class="d-copy"><p>要是没注意到击退变弱，先让碰撞落点更清楚。看见了却不懂原因，再对照装备前后的位移。看懂了没想过别的搭配，就给一次换装重试。试过还只拿断刀，再查收益。每改一处，都回原站位复验。</p></div></div>
+</section>
+<section aria-labelledby="case-head-08" class="d-scene" id="case-08">
+<div class="d-line"><header class="d-side"><p class="d-tag"><span>08</span>我会带走什么</p>
+<h2 id="case-head-08">先打磨一发，再铺开一章</h2></header>
+<div class="d-copy"><p>我会保留让上一发影响下一次领奖的做法，也会更早停下新增系统。换到敌人分散、难有连撞机会的关卡，我得重新检查，拿击退换速度还值不值。</p></div></div>
+<details class="d-source"><summary>分工记录 · 从基础原型到返工和现场交付</summary><div class="d-original"><section aria-labelledby="ninja-ownership-title" data-block="" id="ownership">
+<h2 id="ninja-ownership-title">我们怎样分工</h2>
+<p>程序同伴提出并做出了基础弹射原型。我从第一轮测试和返工接手，主导了此后的玩法、成长规则和音效设计。玩法方向、界面流程和真机问题，我们一起讨论和检查。</p>
+<details class="case-support"><summary>查看工具分工、声音设置和验证范围</summary>
+<dl class="compact-rules">
+<div><dt>设计和实现</dt><dd>技能类别、角色限制、地图岔路、商店、遗物和附加属性由我设计。程序同伴反馈实现问题。我和他一起审 Codex 整理的指令，由我最终确认，程序同伴对接 TapMaker 完成代码修改、构建和发布。</dd></div>
+<div><dt>录音和音量</dt><dd>我和程序同伴真人录音。我给碰撞音效设置了至少 0.1 秒的触发间隔。最后一轮把背景音乐调到原音量的 80%，音效和配音调到 120%。</dd></div>
+<div><dt>截图与试玩</dt><dd>文中的地图、图鉴、技能库和菜单来自运行版本。上面的领奖、碰撞和返回情境是我检查规则时会走的步骤；这些步骤能否在整局里顺利接上、不同打法是否平衡，还需要连续试玩。</dd></div>
+</dl>
+</details>
+</section></div></details>
+</section>
+<nav aria-label="继续浏览" class="next-module"><a href="./riff-bounce.html">同一场 48 小时创作里的另一次转向：Riff Bounce →</a></nav></div></main>
 
 <footer class="rig-foot"><div><a href="/">DESIGN RIG</a><a href="/projects.html">游戏作品</a><a href="/resume.html">简历档案 ↗</a></div></footer><div aria-live="polite" class="rig-pending" hidden="" role="status"></div></body>
 </html>

@@ -1,0 +1,228 @@
+/* The same two pieces, orbit and paper edge run through the cover and article transitions. */
+:root {--rig-ease:cubic-bezier(.18,.77,.2,1);--rig-arc:cubic-bezier(.25,.63,.3,1)}
+.plate-index svg.rig-orbits {position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+.rig-orbits path {vector-effect:non-scaling-stroke}
+.rig-orbits .rig-stroke {opacity:.54;stroke-width:1}
+.rig-orbits .rig-stroke.second {opacity:.25}
+.rig-orbits .rig-comet {display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .plate-index:not(.rig-sleep) .rig-comet {
+   display:block;stroke:#fffde4;stroke-linecap:round;stroke-width:2.4;
+   stroke-dasharray:.04 .006 .004 .95;filter:drop-shadow(0 0 3px #fff);
+   animation:rig-comet 8s .42s cubic-bezier(.24,.55,.58,1) infinite both;
+ }
+ .plate-index .rig-stroke.second + .rig-comet {animation-delay:2.1s;stroke:#f0ff75}
+ @keyframes rig-comet {
+  0% {stroke-dashoffset:0;opacity:0}
+  3%,24% {opacity:1}
+  32%,100% {stroke-dashoffset:-1;opacity:0}
+ }
+ .page-index.on-entry .cover-index .eyebrow:before,.on-entry .cover-type .eyebrow:before {animation:rig-rule-in .5s var(--rig-ease) backwards;transform-origin:left}
+ @keyframes rig-rule-in {from{scale:0 1}}
+ .mast .main-nav a:after {transition:transform .25s var(--rig-ease)}
+ .mast .brand .logomark {transition:rotate .35s var(--rig-ease),scale .35s var(--rig-ease)}
+ .mast .brand:is(:hover,:focus-visible) .logomark {rotate:-10deg;scale:1.14}
+ .rig-land .chapter-visual img {animation:rig-settle-in .66s .12s var(--rig-ease) backwards}
+ @keyframes rig-settle-in {from{scale:.93;rotate:2deg;translate:0 14px}}
+}
+.rig-orbit-dashes {opacity:.55;stroke-dasharray:2 7}
+.rig-orbits .flare {transform-box:fill-box;transform-origin:center}
+.plate-index .orbit.o2 {opacity:.65}
+.cover-type .hero-actions .act.primary,.chapter-copy .chapter-actions a:first-child {position:relative;isolation:isolate;overflow:hidden}
+.rig-reader-line {position:fixed;inset:0 0 auto;z-index:20;height:3px;pointer-events:none;background:linear-gradient(90deg,#3149f2,#7bbff9 90%,#ddea19);transform-origin:0 0;transform:scaleX(var(--read-through,0))}
+.rig-playing .rig-reader-line {display:none}
+.cover-type h1#module-title>span {display:inline-block}
+:is(.rig-pick,.case-card) .screen-link {position:relative;isolation:isolate}
+[data-project] .screen-link img {transform-origin:50% 50%}
+[data-project] a:focus-visible {outline-color:var(--rig-blue)}
+.rig-art-tag {
+  position:absolute;bottom:0;left:0;display:flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--rig-action);color:#151e2d;padding:8px 19px 8px 12px;
+  font:700 13px/1.5 var(--rig-sans);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);
+  pointer-events:none;translate:0 110%
+}
+.rig-art-tag svg {width:21px;height:19px;overflow:visible}
+[data-project] .screen-link:focus-visible .rig-art-tag {translate:0 0}
+@media (hover:hover) and (pointer:fine) {
+ [data-project]:hover .rig-art-tag {translate:0 0}
+ [data-project]:hover h3 a {color:var(--rig-blue)}
+}
+@media (prefers-reduced-motion:no-preference) {
+ /* No click delays or artificial scroll. Each page can paint and accept navigation immediately. */
+ /* site.css owns the blue cut. Only the selected artwork rides above it. */
+ ::view-transition-group(atlas-art) {animation-duration:355ms;animation-timing-function:cubic-bezier(.29,.67,.2,1);z-index:3}
+ ::view-transition-old(atlas-art),::view-transition-new(atlas-art) {height:100%;width:100%;object-fit:cover;mix-blend-mode:normal}
+ ::view-transition-new(atlas-art) {animation:atlas-art-in .3s .025s ease-out both}
+ ::view-transition-old(atlas-art) {animation:atlas-art-out .31s ease both}
+ @keyframes atlas-art-in {from{opacity:0}to{opacity:1}}
+ @keyframes atlas-art-out {0%,30%{opacity:1}100%{opacity:0}}
+ .on-entry .plate-index.plate::after,.on-entry .plate-field.plate::after {content:none}
+ .page-index.on-entry .cover-index h1 {animation:none}
+ .page-index.on-entry .cover-index h1>span,.page-index.on-entry .cover-index h1 em {
+    display:inline-block;animation:atlas-title .59s var(--rig-ease) backwards
+ }
+ .page-index.on-entry .cover-index h1 em {animation-delay:75ms}
+ @keyframes atlas-title {from {translate:0 15px;opacity:.57;clip-path:inset(0 -10% 34% -10%)}to{translate:none;opacity:1;clip-path:inset(0 -10% -15% -10%)}}
+ .page-index.on-entry .cover-type .deck,.page-index.on-entry .cover-type .hero-actions {animation:atlas-copy .55s .14s var(--rig-ease) backwards}
+ .page-index.on-entry .cover-type .hero-actions {animation-delay:.19s}
+ @keyframes atlas-copy {from{translate:0 9px;opacity:.58}}
+ .on-entry .plate-index .form-ink {animation:atlas-ink .91s var(--rig-ease) backwards}
+ .on-entry .plate-index .form-chalk {animation:atlas-chalk .9s .06s var(--rig-ease) backwards}
+ @keyframes atlas-ink {0%{transform:translate(-13%,8%) rotate(-13deg);opacity:.6}70%{transform:translate(.7%,-.7%) rotate(.9deg)}100%{transform:none}}
+ @keyframes atlas-chalk {0%{transform:translate(13%,-9%) rotate(14deg);opacity:.5}73%{transform:translate(-.8%,.55%) rotate(-1.2deg)}100%{transform:none}}
+ .page-index.on-entry .plate-index .o1 {animation:atlas-moon .85s var(--rig-ease) backwards}
+ .page-index.on-entry .plate-index .o2 {transform-origin:50% 50%;animation:atlas-line .94s var(--rig-ease) backwards}
+ @keyframes atlas-moon {0%{scale:.38;translate:8% 10%}72%{scale:1.035;translate:0}100%{scale:1}}
+ @keyframes atlas-line {from{scale:.26 1;rotate:10deg;opacity:0}}
+ .on-entry .rig-orbits .rig-stroke {animation:atlas-trace 1.35s .06s var(--rig-arc) backwards;stroke-dasharray:1 1}
+ .on-entry .rig-orbits .rig-stroke.second {animation-delay:.2s}
+ @keyframes atlas-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ .on-entry .rig-constellation {animation:atlas-appear .92s .21s var(--rig-ease) backwards}
+ @keyframes atlas-appear {from{opacity:0;translate:0 6px}}
+ .plate-index .subject {translate:var(--rig-mx,0px) calc(var(--rig-my,0px) + var(--rig-y,0px));transition:translate .42s var(--rig-arc)}
+ .plate-index .rig-orbits {translate:calc(-.65 * var(--rig-mx,0px)) calc(-.65 * var(--rig-my,0px));transition:translate .48s var(--rig-ease)}
+ .plate-index .o1 {translate:0 calc(var(--rig-y,0px) * -.6);transition:translate .45s var(--rig-arc)}
+ .plate-index:is(:hover,:focus-within) .flare {animation:atlas-flare .61s var(--rig-ease)}
+ .plate-index:is(:hover,:focus-within) .flare+.flare {animation-delay:.1s}
+ @keyframes atlas-flare {45%{scale:1.63;rotate:48deg}100%{scale:1;rotate:90deg}}
+ .rig-land .chapter-copy>h1,.rig-land .chapter-copy>p:first-of-type {animation:atlas-copy .52s .065s var(--rig-ease) backwards}
+ .rig-land .chapter-visual:before {animation:atlas-disc .72s var(--rig-ease) backwards}
+ @keyframes atlas-disc {from{scale:.73;opacity:.45}to{scale:1;opacity:1}}
+ .rig-land .plate-projects .cube-moon,.rig-land .plate-research .research-moon {animation:atlas-disc .78s var(--rig-ease) backwards}
+ .rig-lift {animation:atlas-lift .54s var(--rig-ease) var(--arrival,0ms) backwards}
+ @keyframes atlas-lift {from{opacity:.44;translate:0 16px}to{opacity:1;translate:0 0}}
+ .dir,.row-main,.rig-try,.chapter-actions a,.act,.section-rail a {transition:color .2s ease,background-color .22s ease}
+ .dir-go,.rig-pick h3 span,.small-link span,.plain span,.row-main>span:last-child {transition:translate .24s var(--rig-ease)}
+ .dir:is(:hover,:focus-visible) .dir-go,.rig-pick h3 a:is(:hover,:focus-visible) span,
+ .plain:is(:hover,:focus-visible) span,.small-link:is(:hover,:focus-visible) span {translate:3px -3px}
+ .dir::before {content:"";position:absolute;inset:-1px 0 auto;height:3px;background:var(--rig-blue);scale:0 1;transform-origin:0;transition:scale .34s var(--rig-ease)}
+ .dir:is(:hover,:focus-visible)::before {scale:1 1}
+ .dir h3 {transition:translate .32s var(--rig-ease),color .18s ease}
+ .dir:is(:hover,:focus-visible) h3 {translate:0 -3px}
+ .cover-type .act.primary::before,.chapter-actions a:first-child::before {
+   content:"";position:absolute;inset:0;background:white;z-index:-1;transform:skewX(-22deg) translateX(-125%);transition:transform .35s var(--rig-ease)
+ }
+ .cover-type .act.primary:is(:hover,:focus-visible),.chapter-actions a:first-child:is(:hover,:focus-visible) {background:var(--rig-action);color:var(--rig-ink)}
+ .cover-type .act.primary:is(:hover,:focus-visible)::before,.chapter-actions a:first-child:is(:hover,:focus-visible)::before {transform:skewX(-22deg) translateX(0)}
+ .section-rail a[aria-current]::after {animation:atlas-tab .27s var(--rig-ease)}
+ @keyframes atlas-tab {from{scale:.22 1}}
+ [data-project] .screen-link img,.row-main img,.project-row img,.research-lead img {transition:scale .53s var(--rig-ease),translate .52s var(--rig-ease)}
+ .rig-art-tag {transition:translate .33s var(--rig-ease)}
+ [data-project]:is(:hover,:focus-within) .rig-art-tag svg {animation:atlas-stamp .5s .07s var(--rig-ease)}
+ @keyframes atlas-stamp {0%{scale:.55;rotate:-18deg}62%{scale:1.22;rotate:4deg}100%{scale:1;rotate:0deg}}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+ [data-project]:hover .screen-link img,[data-project] .screen-link:focus-visible img {
+   scale:1.055;translate:var(--art-x,0px) var(--art-y,0px)
+ }
+ .project-row:hover img {scale:1.035}
+}
+@media (prefers-reduced-motion:reduce) {
+ .rig-orbits .rig-stroke {opacity:.42}
+ .rig-reader-line {display:none}
+}
+@media(max-width:620px) {
+ .plate-index .rig-orbits {width:98%;left:1%}
+ .rig-orbits .flare {scale:1.3}
+}
+@media print {.rig-reader-line,.rig-art-tag,.rig-orbits {display:none!important}}
+
+/* UI Moments inspired local feedback, drawn for the existing Atlas plates. */
+.rig-field,.rig-trail,.rig-dial,.rig-slider {display:none;pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+ .cover-index .plate-index {pointer-events:auto}
+ .plate-index .rig-field {display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .plate-index.rig-sleep .floating-piece {animation-play-state:paused}
+ .plate-index .floating-piece::after {
+   content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+   mask:var(--cutout) center/contain no-repeat;
+   background:linear-gradient(115deg,transparent 30%,#b1e7ff42 40%,#ecffffcc 46%,transparent 48%,#a2caff55 50%,transparent 59%) no-repeat;
+   background-size:305% 100%;background-position:98% 0;
+ }
+ .plate-index .ink-piece {--cutout:url("./form-ink.webp")}
+ .plate-index .chalk-piece {--cutout:url("./form-chalk.webp")}
+ .plate-index .chalk-piece::after {background-image:linear-gradient(115deg,transparent 36%,#80a2ed52 42%,#fff 48%,#f2ff8d9c 52%,transparent 61%)}
+ .on-entry .plate-index:not(.rig-polished) .floating-piece::after {animation:rig-prism 1.08s .47s ease-in-out both}
+ .on-entry .plate-index:not(.rig-polished) .chalk-piece::after {animation-delay:.56s}
+ @keyframes rig-prism {0%{background-position:99% 0;opacity:0}22%{opacity:.86}65%{opacity:.68}100%{background-position:0 0;opacity:0}}
+ .plate-index .o1 {box-shadow:0 0 52px #dbfd7224,0 0 90px #8bcaff20}
+ .plate-index .o1::before {
+   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+   background:radial-gradient(circle at 30% 25%,#fff9887a,transparent 53%),linear-gradient(145deg,transparent 46%,#f7ffb224 46% 51%,transparent 51%);
+ }
+ .on-entry .rig-orbits .flare {animation:rig-spark .94s .29s var(--rig-ease) both}
+ .on-entry .rig-orbits .flare+.flare {animation-delay:.57s}
+ @keyframes rig-spark {0%{scale:.05;opacity:.05;rotate:-76deg}56%{scale:1.6;opacity:1}100%{scale:1;rotate:0deg}}
+ .section-rail>div.rig-tracked {position:relative}
+ .section-rail .rig-tracked a[aria-current] {box-shadow:none}
+ .section-rail .rig-tracked a[aria-current]::after {display:none}
+ .section-rail .rig-tracked .rig-slider {
+   display:block;position:absolute;left:0;bottom:0;height:3px;background:var(--rig-blue);
+   transform-origin:left;pointer-events:none
+ }
+ .section-rail .rig-slider::before {content:"";position:absolute;inset:-7px 0 3px;background:linear-gradient(transparent,#3250eb1b)}
+ .section-rail a,.chapter-actions a,.hero-actions a,[data-project] a[data-read],a.rig-try,.reading .rig-related a {position:relative}
+ .rig-press,.reading a .rig-press {
+   display:block;position:absolute!important;inset:0;overflow:hidden;pointer-events:none;
+   transform:none;translate:none!important;color:inherit;border:0;z-index:1
+ }
+ .rig-press i,.reading .rig-press i {
+   display:block;position:absolute;pointer-events:none;border:2px solid currentColor;
+   background:radial-gradient(circle,transparent 52%,currentColor 81%);border-radius:50%;opacity:0
+ }
+ .chapter-visual .rig-dial {
+   display:block;position:absolute;z-index:-1;top:7%;right:3%;width:min(64%,31vh);aspect-ratio:1;
+   border-radius:50%;pointer-events:none;transform:rotate(-18deg) scale(1.17);
+   background:repeating-conic-gradient(#d5eeff 0deg .5deg,transparent .5deg 4deg);
+   mask:radial-gradient(closest-side,transparent 92%,black 93% 99%,transparent 100%);opacity:.68
+ }
+ .rig-land .chapter-visual .rig-dial {animation:rig-dial-in .83s .035s var(--rig-ease) backwards}
+ @keyframes rig-dial-in {from{transform:rotate(-52deg) scale(.83);opacity:0}}
+ [data-project] .screen-link {overflow:hidden}
+ [data-project] .screen-link::after {
+   content:"";pointer-events:none;position:absolute;inset:0;opacity:0;
+   background:linear-gradient(110deg,transparent 30%,#c3e9ff19 39%,#fff7 46%,#faffc950 49%,transparent 62%);
+   transform:translateX(-90%);z-index:1
+ }
+ [data-project].rig-lift .screen-link::after {animation:rig-foil .74s calc(var(--arrival,0ms) + 80ms) cubic-bezier(.2,.6,.38,1) backwards}
+ @keyframes rig-foil {0%{transform:translateX(-76%);opacity:0}28%{opacity:.79}100%{transform:translateX(81%);opacity:0}}
+ [data-project] .rig-art-tag {z-index:3}
+ [data-project] .rig-trail {
+   display:block;position:absolute;right:0;top:0;z-index:2;pointer-events:none;
+   width:clamp(65px,25%,108px);padding:4px 8px 5px 14px;background:#142375ed;color:#eefb58;
+   clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);translate:0 -103%;transition:translate .29s var(--rig-ease)
+ }
+ .rig-trail svg {display:block;width:100%;height:auto}
+ .rig-trail path {stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset .18s}
+ .rig-trail :is(rect,circle) {fill:var(--rig-action);stroke-width:1;transform-box:fill-box;transform-origin:center}
+ [data-project] .screen-link:focus-visible .rig-trail {translate:0 0}
+ [data-project] .screen-link:focus-visible .rig-trail path {stroke-dashoffset:0;transition-duration:.54s}
+ .rig-related a {isolation:isolate}
+ .reading .rig-related a::before {
+   content:"";position:absolute;inset:0;background:linear-gradient(#223aca10,transparent);transform:scaleY(0);
+   transform-origin:top;transition:transform .32s var(--rig-ease);z-index:-1
+ }
+ .reading .rig-related a:is(:focus-visible,:hover)::before {transform:scaleY(1)}
+ .rig-receipt {animation:rig-verify .54s var(--rig-ease)}
+ @keyframes rig-verify {0%{box-shadow:inset 0 0 0 2px #2639bc;translate:0 3px}100%{box-shadow:inset 0 0 0 0 transparent;translate:0 0}}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+ .plate-index.rig-polished:hover .floating-piece::after {animation:rig-reflect .9s ease-out both}
+ @keyframes rig-reflect {0%{background-position:95% 0;opacity:0}35%{opacity:.54}100%{background-position:2% 0;opacity:0}}
+ [data-project] .screen-link {
+   transition:transform .42s var(--rig-ease),box-shadow .42s var(--rig-ease);
+   transform-origin:center
+ }
+ [data-project]:hover .screen-link {
+   transform:perspective(960px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) translateY(-3px);
+   box-shadow:0 11px 21px -12px #16276470,0 3px 0 var(--rig-blue)
+ }
+ [data-project]:hover .screen-link::after {animation:rig-foil .64s cubic-bezier(.32,.61,.43,1)}
+ [data-project]:hover .rig-trail {translate:0 0}
+ [data-project]:hover .rig-trail path {stroke-dashoffset:0;transition:stroke-dashoffset .58s .05s var(--rig-ease)}
+ [data-project]:hover .rig-trail :is(rect,circle) {animation:rig-blip .51s .14s backwards}
+ [data-project]:hover .rig-trail :is(rect,circle):last-child {animation-delay:.32s}
+ @keyframes rig-blip {from{scale:0}63%{scale:1.23}to{scale:1}}
+ .chapter-visual:hover .rig-dial {rotate:13deg}
+ .chapter-visual .rig-dial {transition:rotate .51s var(--rig-ease)}
+}
